@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 main{
-  width: 100vw;
-  height: 100vh;
-  background-image: radial-gradient(ellipse, #666666, #000000);
+
+
 }

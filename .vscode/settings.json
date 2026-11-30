@@ -13,6 +13,20 @@
             "name": "Test",
             "database": "Echtwerk",
             "username": "Test"
+        },
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 3306,
+            "driver": "MySQL",
+            "name": "Test",
+            "database": "EchtWerk",
+            "username": "Test"
         }
     ]
 }

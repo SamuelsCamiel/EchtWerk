@@ -1,11 +1,37 @@
-// import { Navbar } from "@/app/components/Frontend-Navbar";
-import './globals.css';
 
-export default function Home() {
+export default function App() {
   return (
+    
     <main>
-      <div className="Navbar">
-      </div>
+      <table>
+        <thead>
+        <tr>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        </tr>
+        <tr>
+        <th></th>
+        <th></th>
+        </tr>
+        <tr>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th>test</th>
+        </tr>
+        </thead>
+      </table>
     </main>
+
+    
   );
 }
