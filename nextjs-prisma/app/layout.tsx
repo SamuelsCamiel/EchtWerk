@@ -23,6 +23,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Start the connection to the tile server before the map asks for it */}
+        <link rel="preconnect" href="https://tiles.versatiles.org" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://tiles.versatiles.org" />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

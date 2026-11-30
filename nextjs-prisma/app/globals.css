@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
 /* GOOGLE FONTS */
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@900&family=Inter:wght@300;400;700;800&family=Michroma&display=swap');
+@font-face {
+  font-family: "Archivo Black";
+  src: url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@900&family=Inter:wght@300;400;700;800&family=Michroma&display=swap');
+}
 
 :root {
   /* Colours */
@@ -47,4 +50,25 @@ main {
     var(--secondary) 0%,
     var(--primary) 100%
   );
+}
+
+/* HOME LAYOUT: navbar floats on the left, map gets ~80% of the screen */
+.Home_Layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  padding-left: 15vw; /* room for the navbar */
+  overflow: hidden;
+}
+
+/* The map stays inside this box, however far you zoom in or out */
+.Map_Container {
+  position: relative;
+  flex: 0 0 auto;
+  width: 80vw;
+  height: 94vh;
+  overflow: hidden;
+  border-radius: 10px;
 }
