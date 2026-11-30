@@ -1,19 +1,35 @@
+
 "use client";
 
-import { Frontend_Navbar } from "./components/Frontend-Navbar";
 import dynamic from "next/dynamic";
-import "./globals.css";
+
+import { Frontend_Navbar } from "./components/Frontend-Navbar";
 import { opleidingen, labels } from "./components/Frontend.Navbar.Data";
 
-const MapView = dynamic(() => import("./components/Map"), {
-  ssr: false,
-  loading: () => <div className="Map_Container" />,
-});
+const MapView = dynamic(
+  () => import("./components/Map"),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="Map_Container"
+        aria-label="Kaart wordt geladen"
+        role="status"
+      >
+        Kaart laden...
+      </div>
+    ),
+  }
+);
 
-export default function App() {
+export default function HomePage() {
   return (
     <main className="Home_Layout">
-      <Frontend_Navbar opleidingen={opleidingen} labels={labels} />
+      <Frontend_Navbar
+        opleidingen={opleidingen}
+        labels={labels}
+      />
+
       <MapView />
     </main>
   );
