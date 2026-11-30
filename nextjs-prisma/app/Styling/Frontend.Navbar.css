@@ -1,101 +1,138 @@
 
-/* MAIN NAVBAR */
+/* ========================================
+   MAIN NAVBAR
+======================================== */
+
 .Frontend_Navbar_Body {
   position: fixed;
-  left: 0;
   top: 50%;
+  left: 0;
   transform: translateY(-50%);
+  z-index: 1000;
 
-  width: 15vw;
-  min-height: 90vh;
   display: flex;
   flex-direction: column;
+
+  width: 15vw;
+  min-width: 220px;
+  max-height: 90vh;
+  min-height: 90vh;
+
+  overflow: hidden;
 
   background: var(--primary);
   color: var(--white);
 
-  border-top: 3px solid var(--secondary);
-  border-bottom: 3px solid var(--secondary);
-  border-right: 3px solid var(--secondary);
+  border: 3px solid var(--secondary);
+  border-left: none;
   border-radius: 0 35px 35px 0;
 
-  overflow: hidden;
   font-family: var(--font-primary);
 }
 
-/* HEADER */
+/* ========================================
+   HEADER
+======================================== */
+
 .Frontend_Navbar_Header {
+  flex-shrink: 0;
   padding-bottom: 18px;
 }
 
 /* LOGO */
+
 .Frontend_Navbar_TopImage {
-  background: var(--glr-green);
   padding: 15px 20px 10px;
+  background: var(--glr-green);
   font-family: var(--font-extended);
 }
 
 .Frontend_Navbar_TopImage img {
   display: block;
-  width: 200px;
+  width: 100%;
+  max-width: 200px;
   height: auto;
   object-fit: contain;
 }
 
 /* INTRO TEXT */
+
 .Frontend_Navbar_TopText {
-  border-top: 2px dashed var(--secondary);
   padding: 0 8px;
+  border-top: 2px dashed var(--secondary);
 }
 
 .Frontend_Navbar_TopText h1 {
+  margin: 0;
+  color: var(--white);
+
   font-family: var(--font-heading);
   font-size: 17px;
   font-weight: 400;
   line-height: 1.2;
-  color: var(--white);
 }
 
 .Frontend_Navbar_TopText span {
   color: var(--glr-green);
 }
 
-/* FILTER SECTION */
+/* ========================================
+   FILTER SECTION
+======================================== */
+
 .Frontend_Navbar_Section {
-  padding: 10px 7px 25px;
   flex: 1;
   min-height: 0;
+
+  padding: 10px 7px 25px;
+
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 
 .Frontend_Navbar_Section h2 {
+  margin: 0 0 8px;
+
   font-family: var(--font-condensed);
   font-size: 27px;
-  margin: 0 0 8px;
   font-weight: 900;
 }
 
-/* FILTER TABS */
+/* ========================================
+   FILTER TABS
+======================================== */
+
 .Frontend_Navbar_FilterTabs {
   display: flex;
   align-items: center;
   gap: 20px;
+
   margin-bottom: 16px;
 }
 
 .Frontend_Navbar_FilterTabs button {
+  padding: 0;
+
   background: none;
   border: none;
+
   color: var(--white);
+
   font-family: var(--font-bold);
   font-size: 15px;
   font-weight: 700;
+
   cursor: pointer;
-  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.Frontend_Navbar_FilterTabs button:hover,
+.Frontend_Navbar_FilterTabs button.active {
+  color: var(--glr-green);
 }
 
 .Frontend_Navbar_FilterTabs button.active {
-  color: var(--glr-green);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -104,7 +141,10 @@
   color: var(--white);
 }
 
-/* FILTER LIST */
+/* ========================================
+   FILTER LIST
+======================================== */
+
 .Frontend_Navbar_FilterList {
   display: flex;
   flex-direction: column;
@@ -112,108 +152,183 @@
 }
 
 /* INDIVIDUAL FILTER */
+
 .Frontend_Navbar_FilterItem {
   display: flex;
   align-items: flex-start;
   gap: 15px;
-  cursor: pointer;
+
   min-width: 0;
+  cursor: pointer;
 }
 
 /* CHECKBOX */
+
 .Frontend_Navbar_FilterItem input {
   appearance: none;
   -webkit-appearance: none;
 
+  position: relative;
   flex-shrink: 0;
+
   width: 21px;
   height: 21px;
-
   margin: 0;
-  border: 2px solid var(--glr-green);
+
   background: transparent;
+  border: 2px solid var(--glr-green);
 
   cursor: pointer;
-  position: relative;
 }
 
 /* CHECKED CHECKBOX */
+
 .Frontend_Navbar_FilterItem input:checked {
   background: var(--primary);
 }
 
 .Frontend_Navbar_FilterItem input:checked::after {
   content: "✓";
+
   position: absolute;
+  top: -4px;
+  left: 1px;
 
   color: var(--glr-green);
+
   font-family: var(--font-bold);
   font-size: 20px;
   font-weight: 700;
-
-  left: 1px;
-  top: -4px;
 }
 
 /* FILTER NAME */
+
 .Frontend_Navbar_FilterName {
+  min-width: 0;
+
   color: var(--filter-color, var(--white));
+
   font-family: var(--font-primary);
   font-size: 16px;
   font-weight: 300;
   line-height: 1.4;
+
   overflow-wrap: anywhere;
 }
 
 /* EMPTY FILTER MESSAGE */
+
 .Frontend_Navbar_Empty {
   color: var(--secondary);
+
   font-family: var(--font-primary);
   font-size: 14px;
   font-weight: 300;
 }
 
-/* RESET BUTTON */
+/* ========================================
+   RESET BUTTON
+======================================== */
+
 .Frontend_Navbar_Reset {
+  margin-top: 25px;
+  padding: 6px 10px;
+
   background: var(--glr-green);
   color: var(--white);
 
   border: none;
-  outline: none;
   border-radius: 15px;
 
   font-family: var(--font-bold);
   font-size: 14px;
   font-weight: 700;
 
-  padding: 1px 10px;
-  margin-top: 25px;
-
   cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
-/* FOOTER */
+/* ========================================
+   FOOTER
+======================================== */
+
 .Frontend_Navbar_Footer {
-  border-top: 2px dashed var(--secondary);
-  padding: 8px 0;
   flex-shrink: 0;
+
+  padding: 8px 0;
+  border-top: 2px dashed var(--secondary);
 }
 
 /* LOGIN BUTTON */
+
 .Frontend_Navbar_Login {
+  margin: 0;
+  padding: 6px 14px;
+
   background: var(--glr-green);
   color: var(--white);
 
   border: none;
-  outline: none;
-  border-radius: 15px;  
+  border-radius: 15px;
 
   font-family: var(--font-bold);
   font-size: 14px;
   font-weight: 700;
 
-  padding: 1px 14px;
-  margin: 0;
-
   cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+/* ========================================
+   INTERACTION & ACCESSIBILITY
+======================================== */
+
+.Frontend_Navbar_Reset:hover,
+.Frontend_Navbar_Login:hover {
+  opacity: 0.85;
+}
+
+.Frontend_Navbar_Body button:focus-visible,
+.Frontend_Navbar_FilterItem input:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+.Frontend_Navbar_FilterItem input:checked::after {
+  pointer-events: none;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1200px) {
+  .Frontend_Navbar_Body {
+    width: 220px;
+  }
+
+  .Frontend_Navbar_TopText h1 {
+    font-size: 15px;
+  }
+
+  .Frontend_Navbar_FilterName {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .Frontend_Navbar_Body {
+    width: 200px;
+    min-width: 200px;
+    min-height: 0;
+    max-height: 85vh;
+  }
+
+  .Frontend_Navbar_TopImage {
+    padding: 12px;
+  }
+
+  .Frontend_Navbar_TopText h1 {
+    font-size: 14px;
+  }
 }

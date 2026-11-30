@@ -1,60 +1,66 @@
+
 'use client';
 
-import * as React from 'react';
 import { useState } from 'react';
 import '../Styling/Frontend.Navbar.css';
-import '../../public/GLR_Echtwerk_Logo.png'
 
-// The structure of the data received from the backend
+// Filter data received from the backend
 export interface FilterItem {
   id: number | string;
   name: string;
   color: string;
 }
 
-// Props that can be supplied by the parent component
+// Component props
 interface FrontendNavbarProps {
   opleidingen: FilterItem[];
   labels: FilterItem[];
 }
 
+type FilterTab = 'opleidingen' | 'labels';
+
 export function Frontend_Navbar({
   opleidingen,
   labels,
 }: FrontendNavbarProps) {
-
-  // Active filter category
-  const [activeTab, setActiveTab] = useState<'opleidingen' | 'labels'>('opleidingen');
+  // Active filter tab
+  const [activeTab, setActiveTab] = useState<FilterTab>('opleidingen');
 
   // Selected filters
-  const [selectedOpleidingen, setSelectedOpleidingen] = useState<(number | string)[]>([]);
-  const [selectedLabels, setSelectedLabels] = useState<(number | string)[]>([]);
+  const [selectedOpleidingen, setSelectedOpleidingen] = useState<
+    (number | string)[]
+  >([]);
 
-  // Determine which data to display
-  const currentFilters =
-    activeTab === 'opleidingen' ? opleidingen : labels;
+  const [selectedLabels, setSelectedLabels] = useState<
+    (number | string)[]
+  >([]);
 
-  const selectedFilters =
-    activeTab === 'opleidingen' ? selectedOpleidingen : selectedLabels;
+  // Get the active filters and their selections
+  const isOpleidingen = activeTab === 'opleidingen';
 
-  // Handle checkbox selection
+  const currentFilters = isOpleidingen ? opleidingen : labels;
+
+  const selectedFilters = isOpleidingen
+    ? selectedOpleidingen
+    : selectedLabels;
+
+  // Toggle filter selection
   const handleCheckboxChange = (id: number | string) => {
-    if (activeTab === 'opleidingen') {
-      setSelectedOpleidingen((previous) =>
-        previous.includes(id)
-          ? previous.filter((item) => item !== id)
-          : [...previous, id]
-      );
+    const updateSelection = (
+      previous: (number | string)[]
+    ) =>
+      previous.includes(id)
+        ? previous.filter((item) => item !== id)
+        : [...previous, id];
+
+    if (isOpleidingen) {
+      setSelectedOpleidingen(updateSelection);
     } else {
-      setSelectedLabels((previous) =>
-        previous.includes(id)
-          ? previous.filter((item) => item !== id)
-          : [...previous, id]
-      );
+      setSelectedLabels(updateSelection);
     }
   };
 
-  // Reset all selected filters
+  // Reset all filters
   const resetFilters = () => {
     setSelectedOpleidingen([]);
     setSelectedLabels([]);
@@ -67,7 +73,10 @@ export function Frontend_Navbar({
       <header className="Frontend_Navbar_Header">
 
         <div className="Frontend_Navbar_TopImage">
-          <img src="/GLR_Echtwerk_Logo.png" alt="GLR Echtwerk" />
+          <img
+            src="/GLR_Echtwerk_Logo.png"
+            alt="GLR Echtwerk"
+          />
         </div>
 
         <div className="Frontend_Navbar_TopText">
@@ -86,20 +95,32 @@ export function Frontend_Navbar({
         <h2>Filters:</h2>
 
         {/* FILTER TABS */}
-        <div className="Frontend_Navbar_FilterTabs">
+        <div
+          className="Frontend_Navbar_FilterTabs"
+          role="tablist"
+          aria-label="Filtercategorie"
+        >
 
           <button
-            className={activeTab === 'opleidingen' ? 'active' : ''}
+            id="tab-opleidingen"
+            className={isOpleidingen ? 'active' : ''}
+            role="tab"
+            aria-selected={isOpleidingen}
+            aria-controls="filter-list"
             onClick={() => setActiveTab('opleidingen')}
             type="button"
           >
             Opleidingen
           </button>
 
-          <span>•</span>
+          <span aria-hidden="true">•</span>
 
           <button
-            className={activeTab === 'labels' ? 'active' : ''}
+            id="tab-labels"
+            className={!isOpleidingen ? 'active' : ''}
+            role="tab"
+            aria-selected={!isOpleidingen}
+            aria-controls="filter-list"
             onClick={() => setActiveTab('labels')}
             type="button"
           >
@@ -108,32 +129,41 @@ export function Frontend_Navbar({
 
         </div>
 
-        {/* DYNAMIC FILTER LIST */}
-        <div className="Frontend_Navbar_FilterList">
+        {/* FILTER LIST */}
+        <div
+          className="Frontend_Navbar_FilterList"
+          id="filter-list"
+          role="tabpanel"
+          aria-labelledby={`tab-${activeTab}`}
+        >
 
-          {currentFilters.map((filter) => (
+          {currentFilters.length > 0 ? (
+            currentFilters.map((filter) => (
 
-            <label
-              key={filter.id}
-              className="Frontend_Navbar_FilterItem"
-              style={{ '--filter-color': filter.color } as React.CSSProperties}
-            >
+              <label
+                key={filter.id}
+                className="Frontend_Navbar_FilterItem"
+                style={
+                  {
+                    '--filter-color': filter.color,
+                  } as React.CSSProperties
+                }
+              >
 
-              <input
-                type="checkbox"
-                checked={selectedFilters.includes(filter.id)}
-                onChange={() => handleCheckboxChange(filter.id)}
-              />
+                <input
+                  type="checkbox"
+                  checked={selectedFilters.includes(filter.id)}
+                  onChange={() => handleCheckboxChange(filter.id)}
+                />
 
-              <span className="Frontend_Navbar_FilterName">
-                {filter.name}
-              </span>
+                <span className="Frontend_Navbar_FilterName">
+                  {filter.name}
+                </span>
 
-            </label>
+              </label>
 
-          ))}
-
-          {currentFilters.length === 0 && (
+            ))
+          ) : (
             <p className="Frontend_Navbar_Empty">
               Geen filters beschikbaar.
             </p>
@@ -157,7 +187,8 @@ export function Frontend_Navbar({
 
         <button
           className="Frontend_Navbar_Login"
-          type="button">
+          type="button"
+        >
           Inloggen →
         </button>
 
@@ -166,4 +197,3 @@ export function Frontend_Navbar({
     </div>
   );
 }
-
