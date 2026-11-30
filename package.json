@@ -5,7 +5,9 @@
     "tsx": "^4.23.15"
   },
   "dependencies": {
+    "@auth/prisma-adapter": "^2.11.3",
     "@prisma/client": "^7.10.1",
+    "@prisma/extension-accelerate": "^3.0.1",
     "mysql2": "^3.24.6"
   }
 }
