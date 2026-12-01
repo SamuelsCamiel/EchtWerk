@@ -31,6 +31,17 @@ export default function HomePage() {
       />
 
       <MapView />
+
+      <p className="Echtwerk_SiteLink">
+        Stuur je eigen project via{" "}
+        <a
+          href="https://www.glr.nl/echtwerk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          www.glr.nl/echtwerk
+        </a>
+      </p>
     </main>
   );
 }

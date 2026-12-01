@@ -80,6 +80,34 @@ main {
   border-radius: 10px;
 }
 
+.Echtwerk_SiteLink {
+  position: absolute;
+  bottom: 1vh;
+  left: calc(15vw + (100vw - 15vw) / 2);
+  z-index: 1001;
+
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  color: var(--white);
+
+  font-family: var(--font-bold);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.Echtwerk_SiteLink a {
+  color: var(--glr-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.Echtwerk_SiteLink a:hover,
+.Echtwerk_SiteLink a:focus-visible {
+  color: var(--white);
+}
+
 @media (max-width: 1200px) {
   .Home_Layout {
     padding-left: 220px;
@@ -87,6 +115,10 @@ main {
 
   .Map_Container {
     width: calc(100vw - 240px);
+  }
+
+  .Echtwerk_SiteLink {
+    left: calc(220px + (100vw - 220px) / 2);
   }
 }
 
@@ -99,5 +131,9 @@ main {
     width: calc(100vw - 220px);
     height: 100vh;
     border-radius: 0;
+  }
+
+  .Echtwerk_SiteLink {
+    left: calc(200px + (100vw - 200px) / 2);
   }
 }
