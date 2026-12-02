@@ -297,38 +297,3 @@
 .Frontend_Navbar_FilterItem input:checked::after {
   pointer-events: none;
 }
-
-/* ========================================
-   RESPONSIVE DESIGN
-======================================== */
-
-@media (max-width: 1200px) {
-  .Frontend_Navbar_Body {
-    width: 220px;
-  }
-
-  .Frontend_Navbar_TopText h1 {
-    font-size: 15px;
-  }
-
-  .Frontend_Navbar_FilterName {
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 768px) {
-  .Frontend_Navbar_Body {
-    width: 200px;
-    min-width: 200px;
-    min-height: 0;
-    max-height: 85vh;
-  }
-
-  .Frontend_Navbar_TopImage {
-    padding: 12px;
-  }
-
-  .Frontend_Navbar_TopText h1 {
-    font-size: 14px;
-  }
-}
