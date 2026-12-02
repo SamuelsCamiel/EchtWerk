@@ -80,6 +80,52 @@ main {
   border-radius: 10px;
 }
 
+.Language_Switcher {
+  position: fixed;
+  top: 32px;
+  right: 60px;
+  z-index: 1100;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.Language_Switcher_Button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+
+  background: transparent;
+  border: none;
+  color: var(--white);
+
+  font-family: var(--font-bold);
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.Language_Switcher_Button img {
+  display: block;
+  width: 30px;
+  height: 20px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.Language_Switcher_Button[aria-pressed="true"] {
+  color: var(--glr-green);
+}
+
+.Language_Switcher_Button:focus-visible {
+  outline: 2px solid var(--glr-green);
+  outline-offset: 3px;
+}
+
 @media (max-width: 1200px) {
   .Home_Layout {
     padding-left: 220px;
@@ -87,6 +133,10 @@ main {
 
   .Map_Container {
     width: calc(100vw - 240px);
+  }
+
+  .Language_Switcher {
+    right: 44px;
   }
 }
 

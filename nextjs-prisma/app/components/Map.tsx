@@ -6,6 +6,10 @@ import { setWorkerUrl } from "maplibre-gl";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
+interface MapViewProps {
+  onZoomChange: (zoom: number) => void;
+}
+
 // Configure the MapLibre worker.
 const workerUrl = new URL(
   "maplibre-gl/dist/maplibre-gl-worker.mjs",
@@ -14,7 +18,7 @@ const workerUrl = new URL(
 
 setWorkerUrl(workerUrl);
 
-export default function MapView() {
+export default function MapView({ onZoomChange }: MapViewProps) {
   return (
     <div className="Map_Container">
       <ReactMap
@@ -32,6 +36,7 @@ export default function MapView() {
         mapStyle="./map1.json"
         maxTileCacheSize={9000000}
         refreshExpiredTiles={false}
+        onMove={(event) => onZoomChange(event.viewState.zoom)}
       />
     </div>
   );
