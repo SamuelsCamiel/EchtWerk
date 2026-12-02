@@ -3,11 +3,12 @@
 
 import { useState } from 'react';
 import '../Styling/Frontend.Navbar.css';
+import type { Locale, LocalizedText, Translations } from '../translations';
 
 // Filter data received from the backend
 export interface FilterItem {
   id: number | string;
-  name: string;
+  name: LocalizedText;
   color: string;
 }
 
@@ -15,6 +16,8 @@ export interface FilterItem {
 interface FrontendNavbarProps {
   opleidingen: FilterItem[];
   labels: FilterItem[];
+  locale: Locale;
+  messages: Translations;
 }
 
 type FilterTab = 'opleidingen' | 'labels';
@@ -22,6 +25,8 @@ type FilterTab = 'opleidingen' | 'labels';
 export function Frontend_Navbar({
   opleidingen,
   labels,
+  locale,
+  messages,
 }: FrontendNavbarProps) {
   // Active filter tab
   const [activeTab, setActiveTab] = useState<FilterTab>('opleidingen');
@@ -75,15 +80,15 @@ export function Frontend_Navbar({
         <div className="Frontend_Navbar_TopImage">
           <img
             src="/GLR_Echtwerk_Logo.png"
-            alt="GLR Echtwerk"
+            alt={messages.logoAlt}
           />
         </div>
 
         <div className="Frontend_Navbar_TopText">
           <h1>
-            Jouw <span>creatieve</span> toekomst begint hier!
-            Kies je richting en ontdek welke plek bij jouw
-            <span> talent </span>past.
+            {messages.introStart} <span>{messages.introHighlight}</span>
+            {messages.introMiddle} <span>{messages.introTalent}</span>
+            {messages.introEnd}
           </h1>
         </div>
 
@@ -92,13 +97,13 @@ export function Frontend_Navbar({
       {/* FILTER SECTION */}
       <section className="Frontend_Navbar_Section">
 
-        <h2>Filters:</h2>
+        <h2>{messages.filtersHeading}</h2>
 
         {/* FILTER TABS */}
         <div
           className="Frontend_Navbar_FilterTabs"
           role="tablist"
-          aria-label="Filtercategorie"
+          aria-label={messages.filterCategories}
         >
 
           <button
@@ -110,7 +115,7 @@ export function Frontend_Navbar({
             onClick={() => setActiveTab('opleidingen')}
             type="button"
           >
-            Opleidingen
+            {messages.courses}
           </button>
 
           <span aria-hidden="true">•</span>
@@ -124,7 +129,7 @@ export function Frontend_Navbar({
             onClick={() => setActiveTab('labels')}
             type="button"
           >
-            Labels
+            {messages.labels}
           </button>
 
         </div>
@@ -157,7 +162,7 @@ export function Frontend_Navbar({
                 />
 
                 <span className="Frontend_Navbar_FilterName">
-                  {filter.name}
+                  {filter.name[locale]}
                 </span>
 
               </label>
@@ -165,7 +170,7 @@ export function Frontend_Navbar({
             ))
           ) : (
             <p className="Frontend_Navbar_Empty">
-              Geen filters beschikbaar.
+              {messages.noFilters}
             </p>
           )}
 
@@ -177,7 +182,7 @@ export function Frontend_Navbar({
           onClick={resetFilters}
           type="button"
         >
-          Reset filters
+          {messages.resetFilters}
         </button>
 
       </section>
@@ -189,7 +194,7 @@ export function Frontend_Navbar({
           className="Frontend_Navbar_Login"
           type="button"
         >
-          Inloggen →
+          {messages.login}
         </button>
 
       </footer>

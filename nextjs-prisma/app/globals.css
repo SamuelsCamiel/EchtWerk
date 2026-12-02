@@ -69,15 +69,73 @@ main {
   overflow: hidden;
 }
 
-.Map_Container {
+.Map_Frame {
   position: relative;
   flex: 0 0 auto;
 
   width: 80vw;
   height: 94vh;
+}
+
+.Map_Container {
+  position: relative;
+  width: 100%;
+  height: 100%;
 
   overflow: hidden;
   border-radius: 10px;
+}
+
+.Language_Switcher {
+  position: absolute;
+  top: clamp(8px, 2vh, 20px);
+  right: clamp(8px, 2vw, 20px);
+  z-index: 1100;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.Language_Switcher_Button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+
+  background: transparent;
+  border: none;
+  color: var(--white);
+
+  font-family: var(--font-bold);
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.Language_Switcher_Button img {
+  display: block;
+  width: 30px;
+  height: 20px;
+  object-fit: cover;
+  border: 1px solid var(--primary);
+  border-radius: 2px;
+}
+
+.Language_Switcher_Button span {
+  -webkit-text-stroke: 0.75px var(--primary);
+  paint-order: stroke fill;
+}
+
+.Language_Switcher_Button[aria-pressed="true"] {
+  color: var(--glr-green);
+}
+
+.Language_Switcher_Button:focus-visible {
+  outline: 2px solid var(--glr-green);
+  outline-offset: 3px;
 }
 
 .Echtwerk_SiteLink {
@@ -113,7 +171,7 @@ main {
     padding-left: 220px;
   }
 
-  .Map_Container {
+  .Map_Frame {
     width: calc(100vw - 240px);
   }
 
@@ -127,13 +185,33 @@ main {
     padding-left: 200px;
   }
 
-  .Map_Container {
+  .Map_Frame {
     width: calc(100vw - 220px);
     height: 100vh;
+  }
+
+  .Map_Container {
     border-radius: 0;
   }
 
   .Echtwerk_SiteLink {
     left: calc(200px + (100vw - 200px) / 2);
+  }
+}
+
+@media (max-width: 480px) {
+  .Language_Switcher {
+    gap: 6px;
+  }
+
+  .Language_Switcher_Button {
+    gap: 2px;
+    padding: 3px 4px;
+    font-size: 13px;
+  }
+
+  .Language_Switcher_Button img {
+    width: 26px;
+    height: 17px;
   }
 }
