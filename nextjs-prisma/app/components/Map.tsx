@@ -1,20 +1,38 @@
+
 "use client";
 
+import ReactMap from "react-map-gl/maplibre";
+import { setWorkerUrl } from "maplibre-gl";
+
 import "maplibre-gl/dist/maplibre-gl.css";
-import Map, { Marker } from "react-map-gl/maplibre";
 
-export type Pin = { id: number; title: string | null; lat: number; lng: number };
+// Configure the MapLibre worker.
+const workerUrl = new URL(
+  "maplibre-gl/dist/maplibre-gl-worker.mjs",
+  import.meta.url
+).toString();
 
-export default function PinMap({ pins }: { pins: Pin[] }) {
+setWorkerUrl(workerUrl);
+
+export default function MapView() {
   return (
-    <Map
-      initialViewState={{ longitude: 10, latitude: 51, zoom: 4 }}
-      style={{ width: "100%", height: "100%" }}
-      mapStyle="https://demotiles.maplibre.org/style.json"
-    >
-      {pins.map((p) => (
-        <Marker key={p.id} longitude={p.lng} latitude={p.lat} />
-      ))}
-    </Map>
+    <div className="Map_Container">
+      <ReactMap
+        initialViewState={{
+          longitude: 4.488208488130745,
+          latitude: 51.88916870965964,
+          zoom: 12,
+        }}
+        minZoom={3}
+        maxZoom={20}
+        style={{
+          width: "100%",
+          height: "100%",
+        }}
+        mapStyle="./map1.json"
+        maxTileCacheSize={9000000}
+        refreshExpiredTiles={false}
+      />
+    </div>
   );
 }

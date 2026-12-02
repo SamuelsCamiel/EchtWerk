@@ -1,7 +1,103 @@
 @import "tailwindcss";
 
-main{
-  width: 100vw;
-  height: 100vh;
-  background-image: radial-gradient(ellipse, #666666, #000000);
+/* GOOGLE FONTS */
+@font-face {
+  font-family: "Archivo Black";
+  src: url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@900&family=Inter:wght@300;400;700;800&family=Michroma&display=swap');
+}
+
+:root {
+  /* COLORS */
+  --primary: #000000;
+  --secondary: #666666;
+  --glr-green: #8fe507;
+  --white: #ffffff;
+
+  /* FONTS */
+  --font-primary: "Inter", sans-serif;
+  --font-heading: "Archivo Black", sans-serif;
+  --font-bold: "Inter", sans-serif;
+  --font-extended: "Michroma", sans-serif;
+  --font-condensed: "Barlow Condensed", sans-serif;
+
+  /* SPACING */
+  --spacing-small: 8px;
+  --spacing-medium: 16px;
+  --spacing-large: 32px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: var(--primary);
+}
+
+main {
+  width: 100%;
+  min-height: 100vh;
+
+  background: radial-gradient(
+    ellipse at center,
+    var(--secondary) 0%,
+    var(--primary) 100%
+  );
+}
+
+.Home_Layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding-left: 15vw;
+
+  overflow: hidden;
+}
+
+.Map_Container {
+  position: relative;
+  flex: 0 0 auto;
+
+  width: 80vw;
+  height: 94vh;
+
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+@media (max-width: 1200px) {
+  .Home_Layout {
+    padding-left: 220px;
+  }
+
+  .Map_Container {
+    width: calc(100vw - 240px);
+  }
+}
+
+@media (max-width: 768px) {
+  .Home_Layout {
+    padding-left: 200px;
+  }
+
+  .Map_Container {
+    width: calc(100vw - 220px);
+    height: 100vh;
+    border-radius: 0;
+  }
 }
