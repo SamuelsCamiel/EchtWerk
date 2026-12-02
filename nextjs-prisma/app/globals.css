@@ -82,8 +82,8 @@ main {
 
 .Language_Switcher {
   position: fixed;
-  top: 32px;
-  right: 60px;
+  top: clamp(8px, 2vh, 32px);
+  right: clamp(8px, 2vw, 60px);
   z-index: 1100;
 
   display: flex;
@@ -135,9 +135,6 @@ main {
     width: calc(100vw - 240px);
   }
 
-  .Language_Switcher {
-    right: 44px;
-  }
 }
 
 @media (max-width: 768px) {
@@ -149,5 +146,22 @@ main {
     width: calc(100vw - 220px);
     height: 100vh;
     border-radius: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .Language_Switcher {
+    gap: 6px;
+  }
+
+  .Language_Switcher_Button {
+    gap: 2px;
+    padding: 3px 4px;
+    font-size: 13px;
+  }
+
+  .Language_Switcher_Button img {
+    width: 26px;
+    height: 17px;
   }
 }
