@@ -1,0 +1,156 @@
+/* ========================================
+   MAIN NAVBAR
+======================================== */
+
+.Backend_Navbar_Body {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+
+  display: flex;
+  flex-direction: column;
+
+  width: 15vw;
+  min-width: 220px;
+  max-height: 90vh;
+  min-height: 90vh;
+
+  overflow: hidden;
+
+  background: var(--primary);
+  color: var(--white);
+
+  border: 3px solid var(--secondary);
+  border-left: none;
+  border-radius: 0 35px 35px 0;
+
+  font-family: var(--font-primary);
+}
+
+/* ========================================
+   HEADER (green with zigzag bottom edge)
+======================================== */
+
+.Backend_Navbar_Header {
+  position: relative;
+  flex-shrink: 0;
+  margin-bottom: 30px;
+  border-bottom: 2px dashed var(--secondary);
+}
+
+.Backend_Navbar_TopImage {
+  padding: 15px 20px 10px;
+  background: var(--glr-green);
+  font-family: var(--font-extended);
+}
+
+.Backend_Navbar_TopImage img {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ========================================
+   NAV SECTION
+======================================== */
+
+.Backend_Navbar_Section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  padding-top: 20px;
+  overflow-y: auto;
+}
+
+.Backend_Navbar_Item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* GREEN PILL BUTTON */
+
+.Backend_Navbar_Button {
+  width: 66%;
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--glr-green);
+  color: var(--white);
+
+  border: none;
+  border-radius: 0 20px 20px 0;
+
+  font-family: var(--font-bold);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.Backend_Navbar_Button:hover {
+  opacity: 0.85;
+}
+
+/* DESCRIPTION TEXT */
+
+.Backend_Navbar_Text {
+  margin: 0;
+  padding: 0 4px;
+
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.Backend_Navbar_Text span {
+  color: var(--glr-green);
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.Backend_Navbar_Footer {
+  flex-shrink: 0;
+  padding: 8px 10px;
+  border-top: 2px dashed var(--secondary);
+}
+
+/* LOGOUT BUTTON */
+
+.Backend_Navbar_Logout {
+  margin: 0;
+  padding: 3px 12px;
+
+  background: var(--red);
+  color: var(--white);
+
+  border: none;
+  border-radius: 15px;
+
+  font-family: var(--font-bold);
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.Backend_Navbar_Logout:hover {
+  opacity: 0.85;
+}

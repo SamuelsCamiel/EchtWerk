@@ -1,9 +1,14 @@
 
-'use client';
+"use client";
 
-import { useState } from 'react';
-import '../Styling/Frontend.Navbar.css';
-import type { Locale, LocalizedText, Translations } from '../translations';
+import { useState, type CSSProperties } from "react";
+import "../Styling/Frontend.Navbar.css";
+import type {
+  Locale,
+  LocalizedText,
+  Translations,
+} from "../translations";
+import { LoginModal } from "./Login-Modal";
 
 // Filter data received from the backend
 export interface FilterItem {
@@ -20,7 +25,7 @@ interface FrontendNavbarProps {
   messages: Translations;
 }
 
-type FilterTab = 'opleidingen' | 'labels';
+type FilterTab = "opleidingen" | "labels";
 
 export function Frontend_Navbar({
   opleidingen,
@@ -28,20 +33,19 @@ export function Frontend_Navbar({
   locale,
   messages,
 }: FrontendNavbarProps) {
-  // Active filter tab
-  const [activeTab, setActiveTab] = useState<FilterTab>('opleidingen');
+  const [activeTab, setActiveTab] =
+    useState<FilterTab>("opleidingen");
 
-  // Selected filters
-  const [selectedOpleidingen, setSelectedOpleidingen] = useState<
-    (number | string)[]
-  >([]);
+  const [selectedOpleidingen, setSelectedOpleidingen] =
+    useState<(number | string)[]>([]);
 
-  const [selectedLabels, setSelectedLabels] = useState<
-    (number | string)[]
-  >([]);
+  const [selectedLabels, setSelectedLabels] =
+    useState<(number | string)[]>([]);
 
-  // Get the active filters and their selections
-  const isOpleidingen = activeTab === 'opleidingen';
+  // Login modal
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+
+  const isOpleidingen = activeTab === "opleidingen";
 
   const currentFilters = isOpleidingen ? opleidingen : labels;
 
@@ -51,9 +55,7 @@ export function Frontend_Navbar({
 
   // Toggle filter selection
   const handleCheckboxChange = (id: number | string) => {
-    const updateSelection = (
-      previous: (number | string)[]
-    ) =>
+    const updateSelection = (previous: (number | string)[]) =>
       previous.includes(id)
         ? previous.filter((item) => item !== id)
         : [...previous, id];
@@ -72,133 +74,131 @@ export function Frontend_Navbar({
   };
 
   return (
-    <div className="Frontend_Navbar_Body">
+    <>
+      <div className="Frontend_Navbar_Body">
 
-      {/* HEADER */}
-      <header className="Frontend_Navbar_Header">
+        {/* HEADER */}
+        <header className="Frontend_Navbar_Header">
+          <div className="Frontend_Navbar_TopImage">
+            <img
+              src="/GLR_Echtwerk_Logo.png"
+              alt={messages.logoAlt}
+            />
+          </div>
 
-        <div className="Frontend_Navbar_TopImage">
-          <img
-            src="/GLR_Echtwerk_Logo.png"
-            alt={messages.logoAlt}
-          />
-        </div>
+          <div className="Frontend_Navbar_TopText">
+            <h1>
+              {messages.introStart}{" "}
+              <span>{messages.introHighlight}</span>
+              {messages.introMiddle}{" "}
+              <span>{messages.introTalent}</span>
+              {messages.introEnd}
+            </h1>
+          </div>
+        </header>
 
-        <div className="Frontend_Navbar_TopText">
-          <h1>
-            {messages.introStart} <span>{messages.introHighlight}</span>
-            {messages.introMiddle} <span>{messages.introTalent}</span>
-            {messages.introEnd}
-          </h1>
-        </div>
+        {/* FILTER SECTION */}
+        <section className="Frontend_Navbar_Section">
+          <h2>{messages.filtersHeading}</h2>
 
-      </header>
+          {/* FILTER TABS */}
+          <div
+            className="Frontend_Navbar_FilterTabs"
+            role="tablist"
+            aria-label={messages.filterCategories}
+          >
+            <button
+              id="tab-opleidingen"
+              className={isOpleidingen ? "active" : ""}
+              role="tab"
+              aria-selected={isOpleidingen}
+              aria-controls="filter-list"
+              onClick={() => setActiveTab("opleidingen")}
+              type="button"
+            >
+              {messages.courses}
+            </button>
 
-      {/* FILTER SECTION */}
-      <section className="Frontend_Navbar_Section">
+            <span aria-hidden="true">•</span>
 
-        <h2>{messages.filtersHeading}</h2>
+            <button
+              id="tab-labels"
+              className={!isOpleidingen ? "active" : ""}
+              role="tab"
+              aria-selected={!isOpleidingen}
+              aria-controls="filter-list"
+              onClick={() => setActiveTab("labels")}
+              type="button"
+            >
+              {messages.labels}
+            </button>
+          </div>
 
-        {/* FILTER TABS */}
-        <div
-          className="Frontend_Navbar_FilterTabs"
-          role="tablist"
-          aria-label={messages.filterCategories}
-        >
+          {/* FILTER LIST */}
+          <div
+            className="Frontend_Navbar_FilterList"
+            id="filter-list"
+            role="tabpanel"
+            aria-labelledby={`tab-${activeTab}`}
+          >
+            {currentFilters.length > 0 ? (
+              currentFilters.map((filter) => (
+                <label
+                  key={filter.id}
+                  className="Frontend_Navbar_FilterItem"
+                  style={
+                    {
+                      "--filter-color": filter.color,
+                    } as CSSProperties
+                  }
+                >
+                  <input
+                    type="checkbox"
+                    checked={selectedFilters.includes(filter.id)}
+                    onChange={() =>
+                      handleCheckboxChange(filter.id)
+                    }
+                  />
 
+                  <span className="Frontend_Navbar_FilterName">
+                    {filter.name[locale]}
+                  </span>
+                </label>
+              ))
+            ) : (
+              <p className="Frontend_Navbar_Empty">
+                {messages.noFilters}
+              </p>
+            )}
+          </div>
+
+          {/* RESET BUTTON */}
           <button
-            id="tab-opleidingen"
-            className={isOpleidingen ? 'active' : ''}
-            role="tab"
-            aria-selected={isOpleidingen}
-            aria-controls="filter-list"
-            onClick={() => setActiveTab('opleidingen')}
+            className="Frontend_Navbar_Reset"
+            onClick={resetFilters}
             type="button"
           >
-            {messages.courses}
+            {messages.resetFilters}
           </button>
+        </section>
 
-          <span aria-hidden="true">•</span>
-
+        {/* FOOTER */}
+        <footer className="Frontend_Navbar_Footer">
           <button
-            id="tab-labels"
-            className={!isOpleidingen ? 'active' : ''}
-            role="tab"
-            aria-selected={!isOpleidingen}
-            aria-controls="filter-list"
-            onClick={() => setActiveTab('labels')}
+            className="Frontend_Navbar_Login"
+            onClick={() => setIsLoginOpen(true)}
             type="button"
           >
-            {messages.labels}
+            {messages.login} →
           </button>
+        </footer>
+      </div>
 
-        </div>
-
-        {/* FILTER LIST */}
-        <div
-          className="Frontend_Navbar_FilterList"
-          id="filter-list"
-          role="tabpanel"
-          aria-labelledby={`tab-${activeTab}`}
-        >
-
-          {currentFilters.length > 0 ? (
-            currentFilters.map((filter) => (
-
-              <label
-                key={filter.id}
-                className="Frontend_Navbar_FilterItem"
-                style={
-                  {
-                    '--filter-color': filter.color,
-                  } as React.CSSProperties
-                }
-              >
-
-                <input
-                  type="checkbox"
-                  checked={selectedFilters.includes(filter.id)}
-                  onChange={() => handleCheckboxChange(filter.id)}
-                />
-
-                <span className="Frontend_Navbar_FilterName">
-                  {filter.name[locale]}
-                </span>
-
-              </label>
-
-            ))
-          ) : (
-            <p className="Frontend_Navbar_Empty">
-              {messages.noFilters}
-            </p>
-          )}
-
-        </div>
-
-        {/* RESET BUTTON */}
-        <button
-          className="Frontend_Navbar_Reset"
-          onClick={resetFilters}
-          type="button"
-        >
-          {messages.resetFilters}
-        </button>
-
-      </section>
-
-      {/* FOOTER */}
-      <footer className="Frontend_Navbar_Footer">
-
-        <button
-          className="Frontend_Navbar_Login"
-          type="button"
-        >
-          {messages.login}
-        </button>
-
-      </footer>
-
-    </div>
+      {/* LOGIN MODAL */}
+      <LoginModal
+        isOpen={isLoginOpen}
+        onClose={() => setIsLoginOpen(false)}
+      />
+    </>
   );
 }
