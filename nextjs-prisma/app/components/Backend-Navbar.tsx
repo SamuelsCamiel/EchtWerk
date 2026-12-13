@@ -1,6 +1,7 @@
 'use client';
 
 import '../Styling/Backend.Navbar.css';
+import { signOut } from "next-auth/react";
 
 const NAV_ITEMS = [
   { label: 'Pinpoints' },
@@ -37,7 +38,11 @@ export function BackendNavbar() {
 
       {/* FOOTER */}
       <footer className="Backend_Navbar_Footer">
-        <button type="button" onClick={() => {location.href = '/';}} className="Backend_Navbar_Logout">
+        <button
+          type="button"
+          onClick={() => signOut({ callbackUrl: "/" })}
+          className="Backend_Navbar_Logout"
+        >
           Uitloggen →
         </button>
       </footer>

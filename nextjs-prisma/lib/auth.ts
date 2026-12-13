@@ -1,0 +1,92 @@
+import type { NextAuthOptions } from "next-auth";
+import CredentialsProvider from "next-auth/providers/credentials";
+import { compare } from "bcryptjs";
+import { prisma } from "@/lib/prisma";
+
+export const authOptions: NextAuthOptions = {
+  session: {
+    strategy: "jwt",
+  },
+
+  pages: {
+    signIn: "/",
+  },
+
+  providers: [
+    CredentialsProvider({
+      name: "Credentials",
+
+      credentials: {
+        identifier: {
+          label: "Gebruikersnaam of e-mailadres",
+          type: "text",
+        },
+        password: {
+          label: "Wachtwoord",
+          type: "password",
+        },
+      },
+
+      async authorize(credentials) {
+        const identifier = credentials?.identifier?.trim();
+        const password = credentials?.password;
+
+        if (!identifier || !password) {
+          return null;
+        }
+
+        const account = await prisma.account.findFirst({
+          where: {
+            OR: [
+              { Username: identifier },
+              { Email: identifier },
+            ],
+          },
+          include: {
+            PermissionsId: true,
+          },
+        });
+
+        if (!account) {
+          return null;
+        }
+
+        const passwordIsValid = await compare(
+          password,
+          account.Password
+        );
+
+        if (!passwordIsValid) {
+          return null;
+        }
+
+        return {
+          id: String(account.id),
+          name: account.Username,
+          email: account.Email,
+          role: account.PermissionsId.PermissionsDesc,
+        };
+      },
+    }),
+  ],
+
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+        token.role = user.role;
+      }
+
+      return token;
+    },
+
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.id = token.id as string;
+        session.user.role = token.role as string;
+      }
+
+      return session;
+    },
+  },
+};

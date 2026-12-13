@@ -1,0 +1,275 @@
+
+/* ========================================
+   LOGIN OVERLAY
+======================================== */
+
+.Login_Modal_Overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+/* ========================================
+   LOGIN MODAL
+======================================== */
+
+.Login_Modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 440px;
+
+  overflow: hidden;
+
+  background: var(--primary);
+  color: var(--white);
+
+  border: 2px solid var(--secondary);
+  border-radius: 25px;
+
+  font-family: var(--font-primary);
+
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* CLOSE BUTTON */
+
+.Login_Modal_Close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  background: var(--primary);
+  color: var(--white);
+
+  border: 1px solid var(--secondary);
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.Login_Modal_Close:hover {
+  color: var(--glr-green);
+  border-color: var(--glr-green);
+}
+
+/* ========================================
+   LOGO
+======================================== */
+
+.Login_Modal_Logo {
+  display: flex;
+  justify-content: center;
+
+  padding: 25px 55px;
+
+  background: var(--glr-green);
+}
+
+.Login_Modal_Logo img {
+  display: block;
+
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* ========================================
+   FORM CONTENT
+======================================== */
+
+.Login_Modal_Content {
+  padding: 30px;
+}
+
+.Login_Modal_Content h2 {
+  margin: 0 0 8px;
+
+  color: var(--white);
+
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.Login_Modal_Description {
+  margin: 0 0 25px;
+
+  color: #bdbdbd;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.Login_Modal_Content form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.Login_Modal_Content label {
+  margin-top: 8px;
+
+  color: var(--white);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.Login_Modal_Content input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 13px 14px;
+
+  background: #171717;
+  color: var(--white);
+
+  border: 1px solid var(--secondary);
+  border-radius: 10px;
+
+  font-family: var(--font-primary);
+  font-size: 14px;
+}
+
+.Login_Modal_Content input::placeholder {
+  color: #858585;
+}
+
+.Login_Modal_Content input:focus {
+  outline: 2px solid var(--glr-green);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   PASSWORD INPUT
+======================================== */
+
+.Login_Modal_Password {
+  display: flex;
+  align-items: center;
+
+  background: #171717;
+
+  border: 1px solid var(--secondary);
+  border-radius: 10px;
+}
+
+.Login_Modal_Password:focus-within {
+  outline: 2px solid var(--glr-green);
+  outline-offset: 2px;
+}
+
+.Login_Modal_Password input {
+  flex: 1;
+
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.Login_Modal_Password input:focus {
+  outline: none;
+}
+
+.Login_Modal_Password button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 10px;
+  padding: 5px;
+
+  background: transparent;
+  color: #bdbdbd;
+
+  border: none;
+  cursor: pointer;
+}
+
+.Login_Modal_Password button:hover {
+  color: var(--glr-green);
+}
+
+/* ========================================
+   LOGIN NOTICE
+======================================== */
+
+.Login_Modal_Notice {
+  margin: 8px 0;
+
+  color: var(--glr-green);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   SUBMIT BUTTON
+======================================== */
+
+.Login_Modal_Submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 18px;
+  padding: 13px 18px;
+
+  background: var(--glr-green);
+  color: var(--primary);
+
+  border: none;
+  border-radius: 12px;
+
+  font-family: var(--font-bold);
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.Login_Modal_Submit:hover {
+  opacity: 0.85;
+}
+
+.Login_Modal button:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   SMALL SCREENS
+======================================== */
+
+@media (max-width: 480px) {
+  .Login_Modal_Content {
+    padding: 24px 20px;
+  }
+
+  .Login_Modal_Content h2 {
+    font-size: 26px;
+  }
+}
