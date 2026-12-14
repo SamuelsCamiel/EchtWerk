@@ -189,7 +189,7 @@ export function Frontend_Navbar({
             onClick={() => setIsLoginOpen(true)}
             type="button"
           >
-            {messages.login} →
+            {messages.login}
           </button>
         </footer>
       </div>
