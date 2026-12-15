@@ -208,6 +208,7 @@ main {
   margin: 0;
   max-width: calc(100vw - 24px);
   color: var(--white);
+  white-space: nowrap;
 
   font-family: var(--font-bold);
   font-size: clamp(11px, 1.1vw, 14px);
@@ -243,6 +244,12 @@ main {
     padding-left: 0;
   }
 
+  .Echtwerk_SiteLink {
+    padding: 4px 8px;
+    background: var(--primary);
+    border-radius: 6px;
+  }
+
   .Map_Frame {
     width: 100vw;
     height: 100vh;
@@ -275,6 +282,7 @@ main {
   .Echtwerk_SiteLink {
     left: calc(50% + 50px);
     max-width: calc(100vw - 112px);
+    font-size: clamp(8px, 2.5vw, 11px);
   }
 
   .Language_Switcher {
