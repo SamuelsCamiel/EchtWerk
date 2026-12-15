@@ -30,9 +30,9 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         const identifier = credentials?.identifier?.trim();
         const password = credentials?.password;
-
         if (!identifier || !password) {
           return null;
+
         }
 
         const account = await prisma.account.findFirst({
@@ -45,9 +45,13 @@ export const authOptions: NextAuthOptions = {
           include: {
             PermissionsId: true,
           },
+        }).catch((error) => {
+          console.error("Error fetching account:", error);
+          return null;
         });
 
         if (!account) {
+
           return null;
         }
 

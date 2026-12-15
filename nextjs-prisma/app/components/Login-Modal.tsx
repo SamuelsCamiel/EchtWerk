@@ -46,6 +46,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
     setIsLoading(true);
 
     try {
+
       const result = await signIn("credentials", {
         identifier,
         password,
@@ -63,6 +64,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
     } catch {
       setNotice("Er is iets misgegaan. Probeer het opnieuw.");
     } finally {
+      console.log("Login attempt finished");
       setIsLoading(false);
     }
   };
