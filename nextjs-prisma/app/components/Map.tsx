@@ -27,7 +27,7 @@ export default function MapView({ onZoomChange }: MapViewProps) {
           latitude: 51.88916870965964,
           zoom: 12,
         }}
-        minZoom={3}
+        minZoom={1.5}
         maxZoom={20}
         style={{
           width: "100%",

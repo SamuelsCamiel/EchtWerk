@@ -37,6 +37,7 @@ const MapView = dynamic(
 export default function HomePage() {
   const [locale, setLocale] = useState<Locale>("nl");
   const [zoom, setZoom] = useState(12);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const messages = translations[locale];
 
   useEffect(() => {
@@ -51,6 +52,8 @@ export default function HomePage() {
           labels={labels}
           locale={locale}
           messages={messages}
+          isMenuOpen={isMenuOpen}
+          onMenuOpenChange={setIsMenuOpen}
         />
 
         <div className="Map_Frame">
@@ -96,16 +99,18 @@ export default function HomePage() {
           )}
         </div>
 
-        <p className="Echtwerk_SiteLink">
-          {messages.ctaLead}{" "}
-          <a
-            href="https://www.glr.nl/echtwerk"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {messages.ctaLink}
-          </a>
-        </p>
+        {!isMenuOpen && (
+          <p className="Echtwerk_SiteLink">
+            {messages.ctaLead}{" "}
+            <a
+              href="https://www.glr.nl/echtwerk"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {messages.ctaLink}
+            </a>
+          </p>
+        )}
       </main>
     </LocaleContext.Provider>
   );

@@ -137,19 +137,21 @@ main {
 }
 
 .Echtwerk_SiteLink {
-  position: absolute;
-  bottom: 1vh;
-  left: calc(15vw + (100vw - 15vw) / 2);
+  position: fixed;
+  bottom: clamp(8px, 2vh, 20px);
+  left: 50%;
   z-index: 1001;
 
   transform: translateX(-50%);
   margin: 0;
-  white-space: nowrap;
+  max-width: calc(100vw - 24px);
   color: var(--white);
 
   font-family: var(--font-bold);
-  font-size: 14px;
+  font-size: clamp(11px, 1.1vw, 14px);
   font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .Echtwerk_SiteLink a {
@@ -172,33 +174,47 @@ main {
   .Map_Frame {
     width: calc(100vw - 240px);
   }
-
-  .Echtwerk_SiteLink {
-    left: calc(220px + (100vw - 220px) / 2);
-  }
 }
-
 
 @media (max-width: 768px) {
   .Home_Layout {
-    padding-left: 200px;
+    padding-left: 0;
   }
 
   .Map_Frame {
-    width: calc(100vw - 220px);
+    width: 100vw;
     height: 100vh;
+    height: 100dvh;
   }
 
   .Map_Container {
     border-radius: 0;
   }
 
-  .Echtwerk_SiteLink {
-    left: calc(200px + (100vw - 200px) / 2);
+  .Language_Switcher {
+    top: auto;
+    right: auto;
+    bottom: clamp(8px, 2vh, 20px);
+    left: clamp(8px, 2vw, 20px);
+  }
+}
+
+@media (pointer: coarse) {
+  .Language_Switcher {
+    position: fixed;
+    top: auto;
+    right: auto;
+    bottom: clamp(8px, 2vh, 20px);
+    left: clamp(8px, 2vw, 20px);
   }
 }
 
 @media (max-width: 480px) {
+  .Echtwerk_SiteLink {
+    left: calc(50% + 50px);
+    max-width: calc(100vw - 112px);
+  }
+
   .Language_Switcher {
     gap: 6px;
   }

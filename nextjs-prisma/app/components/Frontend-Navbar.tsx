@@ -23,6 +23,8 @@ interface FrontendNavbarProps {
   labels: FilterItem[];
   locale: Locale;
   messages: Translations;
+  isMenuOpen: boolean;
+  onMenuOpenChange: (isOpen: boolean) => void;
 }
 
 type FilterTab = "opleidingen" | "labels";
@@ -32,6 +34,8 @@ export function Frontend_Navbar({
   labels,
   locale,
   messages,
+  isMenuOpen,
+  onMenuOpenChange,
 }: FrontendNavbarProps) {
   const [activeTab, setActiveTab] =
     useState<FilterTab>("opleidingen");
@@ -75,7 +79,36 @@ export function Frontend_Navbar({
 
   return (
     <>
-      <div className="Frontend_Navbar_Body">
+      <div className="Frontend_Navbar_MobileLogo">
+        <img src="/GLR_Echtwerk_Logo.png" alt={messages.logoAlt} />
+      </div>
+
+      <button
+        type="button"
+        className={`Frontend_Navbar_MenuToggle${isMenuOpen ? " is-open" : ""}`}
+        aria-controls="frontend-navigation"
+        aria-expanded={isMenuOpen}
+        aria-label={isMenuOpen ? 'Menu sluiten' : 'Menu openen'}
+        onClick={() => onMenuOpenChange(!isMenuOpen)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
+      {isMenuOpen && (
+        <button
+          type="button"
+          className="Frontend_Navbar_Backdrop"
+          aria-label="Menu sluiten"
+          onClick={() => onMenuOpenChange(false)}
+        />
+      )}
+
+      <div
+        className={`Frontend_Navbar_Body${isMenuOpen ? " is-open" : ""}`}
+        id="frontend-navigation"
+      >
 
         {/* HEADER */}
         <header className="Frontend_Navbar_Header">
