@@ -12,93 +12,37 @@ datasource db {
   provider = "mysql"
 }
 
-model User {
-  id            String          @id @default(cuid())
-  name          String?
-  username      String?         @unique
-  email         String?         @unique
-  emailVerified DateTime?
-  image         String?
-  accounts      Account[]
-  sessions      Session[]
-  // Optional for WebAuthn support
-  Authenticator Authenticator[]
 
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
-  pinPoints PinPoints?
-}
 
 model Account {
-  id                       String  @id @default(cuid())
-  userId                   String  @unique
-  type                     String
-  provider                 String
-  providerAccountId        String
-  refresh_token            String? @db.Text
-  access_token             String? @db.Text
-  expires_at               Int?
-  token_type               String?
-  scope                    String?
-  id_token                 String? @db.Text
-  session_state            String?
-  refresh_token_expires_in Int?
-  user                     User?   @relation(fields: [userId], references: [id])
+  id            Int       @id @default(autoincrement())
+  Username      String    @db.VarChar(191)
+  Email         String    @db.VarChar(191)
+  Password      String    @db.VarChar(191)
+  permissionsId Int
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([provider, providerAccountId])
-  @@index([userId])
+  permissions   Permissions @relation(fields: [permissionsId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  PinPoints     PinPoints?
 }
 
-model Session {
-  id           String   @id @default(cuid())
-  sessionToken String   @unique
-  userId       String
-  expires      DateTime
-  user         User     @relation(fields: [userId], references: [id])
+model Permissions {
+  id             Int       @id @default(autoincrement())
+  PermissionsDesc String   @db.VarChar(191)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([userId])
-}
-
-model VerificationToken {
-  identifier String
-  token      String
-  expires    DateTime
-
-  @@unique([identifier, token])
-}
-
-// Optional for WebAuthn support
-model Authenticator {
-  credentialID         String  @unique
-  userId               String
-  providerAccountId    String
-  credentialPublicKey  String
-  counter              Int
-  credentialDeviceType String
-  credentialBackedUp   Boolean
-  transports           String?
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@id([userId, credentialID])
+  accounts       Account[]
 }
 
 model PinPoints {
-  id          Int    @id @default(autoincrement())
-  Title       String
-  Description String
-  ShortDesc   String
-  CompName    String
-  StudentName String
-  Course      String
-  FilterKleur String
-  FilterNaam  String
-  userId      String @unique
-  UserId      User   @relation(fields: [userId], references: [id])
+  id           Int     @id @default(autoincrement())
+  Title        String  @db.VarChar(191)
+  Description  String  @db.VarChar(191)
+  ShortDesc    String  @db.VarChar(191)
+  CompName     String  @db.VarChar(191)
+  StudentName  String  @db.VarChar(191)
+  Course       String  @db.VarChar(191)
+  FilterKleur  String  @db.VarChar(191)
+  FilterNaam   String  @db.VarChar(191)
+  accountId    Int     @unique
+
+  account      Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 }
