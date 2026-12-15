@@ -43,7 +43,7 @@ export const authOptions: NextAuthOptions = {
             ],
           },
           include: {
-            PermissionsId: true,
+            permissions: true,
           },
         }).catch((error) => {
           console.error("Error fetching account:", error);
@@ -68,7 +68,7 @@ export const authOptions: NextAuthOptions = {
           id: String(account.id),
           name: account.Username,
           email: account.Email,
-          role: account.PermissionsId.PermissionsDesc,
+          role: account.permissions?.PermissionsDesc,
         };
       },
     }),
