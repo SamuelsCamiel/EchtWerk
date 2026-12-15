@@ -62,6 +62,12 @@
   border-top: 2px dashed var(--secondary);
 }
 
+@media (min-width: 769px) {
+  .Frontend_Navbar_TopText {
+    padding-top: 40px;
+  }
+}
+
 .Frontend_Navbar_TopText h1 {
   margin: 0;
   color: var(--white);

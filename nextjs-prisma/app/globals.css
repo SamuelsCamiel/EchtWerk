@@ -185,9 +185,22 @@ main {
   outline-offset: 3px;
 }
 
+@media (min-width: 769px) {
+  .Language_Switcher_Button {
+    gap: 4px;
+    padding: 6px 8px;
+    font-size: 17px;
+  }
+
+  .Language_Switcher_Button img {
+    width: 36px;
+    height: 24px;
+  }
+}
+
 .Echtwerk_SiteLink {
   position: fixed;
-  bottom: clamp(8px, 2vh, 20px);
+  bottom: calc(clamp(8px, 2vh, 20px) - 10px);
   left: 50%;
   z-index: 1001;
 
