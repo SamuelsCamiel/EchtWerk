@@ -1,6 +1,28 @@
-/* GOOGLE FONTS (must come before other rules) */
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@900&family=Inter:wght@300;400;700;800&family=Michroma&display=swap");
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Sequel Black";
+  src: local("Sequel Sans Black"), local("Sequel Sans Heavy"), local("Sequel");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nimbus Sans";
+  src: local("Nimbus Sans"), local("Nimbus Sans L"), local("NimbusSans-Regular");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nimbus Sans";
+  src: local("Nimbus Sans Black"), local("Nimbus Sans Bold"), local("Nimbus Sans L Bold");
+  font-style: normal;
+  font-weight: 800 900;
+  font-display: swap;
+}
 
 :root {
   /* COLORS */
@@ -12,11 +34,13 @@
   --red: #ff0000;
 
   /* FONTS */
-  --font-primary: "Inter", sans-serif;
-  --font-heading: "Archivo Black", sans-serif;
-  --font-bold: "Archivo Black", sans-serif;
-  --font-extended: "Michroma", sans-serif;
-  --font-condensed: "Barlow Condensed", sans-serif;
+  --font-primary: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Sequel Black", "Arial Black", Arial, sans-serif;
+  --font-bold: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-arial: Arial, "Helvetica Neue", sans-serif;
+  --font-extended: "Sequel Black", "Arial Black", Arial, sans-serif;
+  --font-condensed: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
 
   /* SPACING */
   --spacing-small: 8px;
@@ -41,6 +65,31 @@ body {
 body {
   font-family: var(--font-primary);
   background: var(--primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-bold);
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
 main {

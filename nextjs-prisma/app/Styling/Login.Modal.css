@@ -107,9 +107,10 @@
 
   color: var(--white);
 
-  font-family: var(--font-heading);
+  font-family: var(--font-bold);
   font-size: 30px;
-  font-weight: 400;
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
 .Login_Modal_Description {

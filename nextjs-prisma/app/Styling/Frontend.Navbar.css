@@ -68,8 +68,9 @@
 
   font-family: var(--font-heading);
   font-size: 17px;
-  font-weight: 400;
+  font-weight: 900;
   line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .Frontend_Navbar_TopText span {
@@ -94,9 +95,10 @@
 .Frontend_Navbar_Section h2 {
   margin: 0 0 8px;
 
-  font-family: var(--font-condensed);
+  font-family: var(--font-bold);
   font-size: 27px;
   font-weight: 900;
+  text-transform: uppercase;
 }
 
 /* ========================================
@@ -121,7 +123,8 @@
 
   font-family: var(--font-bold);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 900;
+  text-transform: uppercase;
 
   cursor: pointer;
   transition: color 0.2s ease;
