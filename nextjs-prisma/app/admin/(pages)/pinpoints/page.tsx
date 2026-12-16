@@ -1,18 +1,34 @@
+import { Suspense } from "react";
+import { io } from "next/cache";
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
 import CrudTable from "@/app/components/CrudTable";
 import { prisma } from "@/lib/prisma";
 
 export const instant = false;
 
-export default async function Backend() {
-  const columns = [
-    { label: "Pinpoint", key: "title" },
-    { label: "Omschrijving", key: "description" },
-    { label: "Student", key: "student" },
-    { label: "Opleiding", key: "course" },
-    { label: "Label", key: "label" },
-  ];
+const columns = [
+  { label: "Pinpoint", key: "title" },
+  { label: "Omschrijving", key: "description" },
+  { label: "Student", key: "student" },
+  { label: "Opleiding", key: "course" },
+  { label: "Label", key: "label" },
+];
 
+export default function Backend() {
+  return (
+    <main className="admin-layout">
+      <BackendNavbar />
+      <div className="admin-content">
+        <Suspense fallback={<PinPointsFallback />}>
+          <PinPointsTable />
+        </Suspense>
+      </div>
+    </main>
+  );
+}
+
+async function PinPointsTable() {
+  await io();
   const pinPoints = await prisma.pinPoints.findMany({
     where: { archivedAt: null },
     select: {
@@ -36,19 +52,40 @@ export default async function Backend() {
   );
 
   return (
-    <main className="admin-layout">
+    <CrudTable
+      title="Pinpoints"
+      columns={columns}
+      data={data}
+      showAddButtons
+    />
+  );
+}
 
-      <BackendNavbar />
-
-      <div className="admin-content">
-        <CrudTable
-          title="Pinpoints"
-          columns={columns}
-          data={data}
-          showAddButtons
-        />
+function PinPointsFallback() {
+  return (
+    <div className="crud-container" aria-busy="true">
+      <div className="crud-header">
+        <h1 className="crud-title">Pinpoints</h1>
       </div>
-
-    </main>
+      <div className="crud-table-wrapper">
+        <table className="crud-table">
+          <thead>
+            <tr>
+              {columns.map((column) => (
+                <th key={column.key}>{column.label}</th>
+              ))}
+              <th>Acties</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colSpan={columns.length + 1} role="status">
+                Pinpoints laden...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
