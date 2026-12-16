@@ -18,7 +18,7 @@ const NAV_ITEMS = [
   },
   {
     label: 'Filters',
-    href: '/admin/opleidingen',
+    href: '/admin/course',
     description: (
       <>
         Beheer de beschikbare <span>filters</span> voor opleidingen en labels.
@@ -27,7 +27,7 @@ const NAV_ITEMS = [
   },
   {
     label: 'Admin overview',
-    href: '/admin/adminoverview',
+    href: '/admin/account',
     description: (
       <>
         Bekijk het <span>overzicht</span> van de verschillende onderdelen in de
