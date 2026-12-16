@@ -1,4 +1,3 @@
-
 /* ========================================
    CRUD CONTAINER
 ======================================== */
@@ -216,6 +215,10 @@
   align-self: flex-start;
 }
 
+/* ========================================
+   ARCHIVE CONFIRMATION MODAL
+======================================== */
+
 .archive-confirmation-overlay {
   position: fixed;
   inset: 0;
@@ -302,6 +305,10 @@
   text-align: center;
 }
 
+/* ========================================
+   ADD USER FORM
+======================================== */
+
 .add-user-form {
   display: flex;
   flex-direction: column;
@@ -364,6 +371,10 @@
   outline-offset: 3px;
 }
 
+/* ========================================
+   ARCHIVE CONFIRMATION CONTENT
+======================================== */
+
 .archive-confirmation-content p {
   margin: 0;
   font-size: 16px;
@@ -411,12 +422,56 @@
 }
 
 /* ========================================
+   NAVIGATIELINKS OPLEIDINGEN / LABELS
+======================================== */
+
+.crud-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  margin: 10px 0 20px;
+}
+
+.crud-navigation a {
+  position: relative;
+  text-decoration: none;
+  color: var(--glr-green);
+  font-family: var(--font-bold);
+  font-size: 16px;
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  transition: font-size 0.2s ease;
+}
+
+.crud-navigation a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--glr-green);
+  transition: width 0.25s ease;
+}
+
+.crud-navigation a:hover {
+  font-size: 18px;
+}
+
+.crud-navigation a:hover::after {
+  width: 100%;
+}
+
+/* ========================================
    KEYBOARD FOCUS
 ======================================== */
 
 .crud-actions button:focus-visible,
 .crud-add:focus-visible,
-.crud-add-top:focus-visible {
+.crud-add-top:focus-visible,
+.crud-navigation a:focus-visible {
   outline: 2px solid var(--glr-green);
   outline-offset: 3px;
 }
@@ -470,5 +525,17 @@
 
   .archive-confirmation-actions {
     flex-direction: column;
+  }
+
+  .crud-navigation {
+    gap: 25px;
+  }
+
+  .crud-navigation a {
+    font-size: 14px;
+  }
+
+  .crud-navigation a:hover {
+    font-size: 16px;
   }
 }

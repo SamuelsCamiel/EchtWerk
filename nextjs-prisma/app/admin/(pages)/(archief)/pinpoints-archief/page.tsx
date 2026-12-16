@@ -1,27 +1,15 @@
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
 import CrudTable from "@/app/components/CrudTable";
 
 export const instant = false;
 
 export default async function Backend() {
-  const session = await getServerSession(authOptions);
-
-  if (!session?.user) {
-    redirect("/");
-  }
-
-  if (session.user.role !== "Admin") {
-    redirect("/");
-  }
-
   // Temporary column definitions
   const columns = [
     { label: "Naam", key: "name" },
     { label: "Email", key: "email" },
-    { label: "Wachtwoord", key: "wachtwoord"},
+    { label: "Wachtwoord", key: "wachtwoord" },
     { label: "Rol", key: "role" },
   ];
 
@@ -31,31 +19,41 @@ export default async function Backend() {
       id: 1,
       name: "Jan",
       email: "jan@test.nl",
-      wachtwoord: '#fh6bnbr00weviwrb3nrf',
+      wachtwoord: "#fh6bnbr00weviwrb3nrf",
       role: "Admin",
     },
     {
       id: 2,
       name: "Piet",
       email: "piet@test.nl",
-      wachtwoord : '&$#HTNjrhbe489*3',
+      wachtwoord: "&$#HTNjrhbe489*3",
       role: "Administrator",
     },
   ];
 
-return (
-  <main className="admin-layout">
+  return (
+    <main className="admin-layout">
 
-    <BackendNavbar />
+      <BackendNavbar />
 
-    <div className="admin-content">
-      <CrudTable
-        title="Admin Gebruikers"
-        columns={columns}
-        data={data}
-      />
-    </div>
+      <div className="admin-content">
+        <CrudTable
+          title="Opleidingen"
+          columns={columns}
+          data={data}
+          navigationLinks={[
+            {
+              label: "Opleidingen",
+              href: "/admin/opleidingen",
+            },
+            {
+              label: "Labels",
+              href: "/admin/labels",
+            },
+          ]}
+        />
+      </div>
 
-  </main>
-);
+    </main>
+  );
 }

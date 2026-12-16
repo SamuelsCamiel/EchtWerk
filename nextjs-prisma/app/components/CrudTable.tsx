@@ -22,6 +22,12 @@ interface CrudTableProps {
     password: string;
     role: string;
   }) => void;
+
+  // Optionele navigatielinks
+  navigationLinks?: {
+    label: string;
+    href: string;
+  }[];
 }
 
 export default function CrudTable({
@@ -31,6 +37,7 @@ export default function CrudTable({
   onUpdate,
   onArchive,
   onAdd,
+  navigationLinks = [],
 }: CrudTableProps) {
   const [archiveItem, setArchiveItem] = useState<CrudTableRow | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -52,24 +59,34 @@ export default function CrudTable({
   return (
     <div className="crud-container">
 
-{/* HEADER: CENTERED TITLE + ADD BUTTON */}
-<div className="crud-header">
-  <h1 className="crud-title">{title}</h1>
+      {/* HEADER: CENTERED TITLE + ADD BUTTON */}
+      <div className="crud-header">
+        <h1 className="crud-title">{title}</h1>
 
-  <button
-    className="crud-add-top"
-    onClick={() => setIsAddOpen(true)}
-    title="Toevoegen"
-    aria-label="Toevoegen"
-  >
-    <Plus size={24} />
-  </button>
-</div>
+        <button
+          className="crud-add-top"
+          onClick={() => setIsAddOpen(true)}
+          title="Toevoegen"
+          aria-label="Toevoegen"
+        >
+          <Plus size={24} />
+        </button>
+      </div>
+
+      {/* OPTIONELE NAVIGATIELINKS */}
+      {navigationLinks.length > 0 && (
+        <nav className="crud-navigation">
+          {navigationLinks.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )}
 
       {/* TABLE */}
       <div className="crud-table-wrapper">
         <table className="crud-table">
-
           <thead>
             <tr>
               {columns.map((column, index) => (
@@ -83,7 +100,6 @@ export default function CrudTable({
           <tbody>
             {data.map((item, index) => (
               <tr key={item.id ?? index}>
-
                 {columns.map((column, colIndex) => (
                   <td key={colIndex}>
                     {item[column.key]}
@@ -120,10 +136,10 @@ export default function CrudTable({
               </tr>
             )}
           </tbody>
-
         </table>
       </div>
 
+      {/* ARCHIVE CONFIRMATION */}
       {archiveItem !== null && (
         <div
           className="archive-confirmation-overlay"
@@ -160,6 +176,7 @@ export default function CrudTable({
                 >
                   Ja
                 </button>
+
                 <button
                   type="button"
                   className="archive-confirmation-no"
@@ -184,6 +201,7 @@ export default function CrudTable({
         Toevoegen
       </button>
 
+      {/* ADD MODAL */}
       {isAddOpen && (
         <div
           className="archive-confirmation-overlay"
@@ -201,6 +219,7 @@ export default function CrudTable({
           >
             <header className="archive-confirmation-header">
               <h2 id="add-user-title">Gebruiker toevoegen</h2>
+
               <button
                 type="button"
                 className="add-user-modal-close"
@@ -217,8 +236,14 @@ export default function CrudTable({
             >
               <label>
                 Naam gebruiker:
-                <input name="name" type="text" autoComplete="name" required />
+                <input
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                />
               </label>
+
               <label>
                 Email:
                 <input
@@ -228,6 +253,7 @@ export default function CrudTable({
                   required
                 />
               </label>
+
               <label>
                 Wachtwoord:
                 <input
@@ -237,6 +263,7 @@ export default function CrudTable({
                   required
                 />
               </label>
+
               <label>
                 Rol:
                 <select name="role" defaultValue="" required>
@@ -247,6 +274,7 @@ export default function CrudTable({
                   <option value="Beheerder">Beheerder</option>
                 </select>
               </label>
+
               <button className="add-user-submit" type="submit">
                 Toevoegen
               </button>
