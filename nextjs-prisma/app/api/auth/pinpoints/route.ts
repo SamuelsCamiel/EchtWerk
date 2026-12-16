@@ -17,9 +17,9 @@ export async function POST(request: Request) {
     ShortDesc,
     CompName,
     StudentName,
-    Course,
     accountId,
     courseId,
+    labelId,
   } = body;
  
   const newPinpoint = await prisma.pinPoints.create({
