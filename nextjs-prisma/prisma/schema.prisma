@@ -12,37 +12,43 @@ datasource db {
   provider = "mysql"
 }
 
-
-
 model Account {
-  id            Int       @id @default(autoincrement())
-  Username      String    @db.VarChar(191)
-  Email         String    @db.VarChar(191)
-  Password      String    @db.VarChar(191)
+  id            Int    @id @default(autoincrement())
+  Username      String @db.VarChar(191)
+  Email         String @db.VarChar(191)
+  Password      String @db.VarChar(191)
   permissionsId Int
 
-  permissions   Permissions @relation(fields: [permissionsId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  PinPoints     PinPoints?
+  permissions Permissions @relation(fields: [permissionsId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  PinPoints   PinPoints?
 }
 
 model Permissions {
-  id             Int       @id @default(autoincrement())
-  PermissionsDesc String   @db.VarChar(191)
+  id              Int    @id @default(autoincrement())
+  PermissionsDesc String @db.VarChar(191)
 
-  accounts       Account[]
+  accounts Account[]
 }
 
 model PinPoints {
-  id           Int     @id @default(autoincrement())
-  Title        String  @db.VarChar(191)
-  Description  String  @db.VarChar(191)
-  ShortDesc    String  @db.VarChar(191)
-  CompName     String  @db.VarChar(191)
-  StudentName  String  @db.VarChar(191)
-  Course       String  @db.VarChar(191)
-  FilterKleur  String  @db.VarChar(191)
-  FilterNaam   String  @db.VarChar(191)
-  accountId    Int     @unique
+  id          Int    @id @default(autoincrement())
+  Title       String @db.VarChar(191)
+  Description String @db.VarChar(191)
+  ShortDesc   String @db.VarChar(191)
+  CompName    String @db.VarChar(191)
+  StudentName String @db.VarChar(191)
+  Course      String @db.VarChar(191)
+  accountId   Int    @unique
+  courseId    Int    @unique
 
-  account      Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  course  Course  @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+}
+
+model Course {
+  id          Int    @id @default(autoincrement())
+  FilterColor String @db.VarChar(191)
+  FilterName  String @db.VarChar(191)
+  accountId   Int    @unique
+  pinPoints PinPoints?
 }
