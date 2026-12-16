@@ -1,8 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../app/generated/prisma"
@@ -20,7 +18,7 @@ model Account {
   permissionsId Int
 
   permissions Permissions @relation(fields: [permissionsId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  PinPoints   PinPoints?
+  PinPoints   PinPoints[]
 }
 
 model Permissions {
@@ -37,9 +35,9 @@ model PinPoints {
   ShortDesc   String @db.VarChar(191)
   CompName    String @db.VarChar(191)
   StudentName String @db.VarChar(191)
-  accountId   Int    @unique
-  courseId    Int    @unique
-  labelId     Int    @unique
+  accountId   Int
+  courseId    Int
+  labelId     Int
 
   account Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   course  Course  @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
@@ -50,14 +48,16 @@ model Course {
   id          Int    @id @default(autoincrement())
   FilterColor String @db.VarChar(191)
   FilterName  String @db.VarChar(191)
-  accountId   Int    @unique
-  pinPoints PinPoints?
+  accountId   Int
+
+  pinPoints PinPoints[]
 }
 
 model Label {
-  id          Int    @id @default(autoincrement())
+  id         Int    @id @default(autoincrement())
   LabelColor String @db.VarChar(191)
   LabelName  String @db.VarChar(191)
-  accountId   Int    @unique
-  pinPoints PinPoints?
+  accountId  Int
+
+  pinPoints PinPoints[]
 }
