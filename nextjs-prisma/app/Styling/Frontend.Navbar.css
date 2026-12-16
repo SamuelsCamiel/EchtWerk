@@ -257,6 +257,18 @@
   transition: opacity 0.2s ease;
 }
 
+.Frontend_Navbar_ResetAll {
+  margin-top: 10px;
+}
+
+.Frontend_Navbar_ResetButtons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+}
+
 /* ========================================
    FOOTER
 ======================================== */
@@ -451,7 +463,34 @@
   }
 
   .Frontend_Navbar_Section {
+    display: flex;
+    flex-direction: column;
     padding-top: 4px;
+  }
+
+  .Frontend_Navbar_FilterList {
+    flex: 1 0 auto;
+  }
+
+  .Frontend_Navbar_Reset,
+  .Frontend_Navbar_ResetAll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .Frontend_Navbar_ResetButtons {
+    align-self: flex-start;
+    align-items: stretch;
+  }
+
+  .Frontend_Navbar_ResetAll {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
   }
 
   .Frontend_Navbar_Footer {

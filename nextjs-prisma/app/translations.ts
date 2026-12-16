@@ -14,6 +14,9 @@ export interface Translations {
   labels: string;
   noFilters: string;
   resetFilters: string;
+  resetMapAndFilters: string;
+  idleResetHeading: string;
+  idleResetDescription: string;
   login: string;
   languageSwitcher: string;
   mapLoading: string;
@@ -36,6 +39,9 @@ export const translations: Record<Locale, Translations> = {
     labels: "Labels",
     noFilters: "Geen filters beschikbaar.",
     resetFilters: "Reset filters",
+    resetMapAndFilters: "Reset kaart en filters",
+    idleResetHeading: "Automatische reset",
+    idleResetDescription: "De kaart en filters worden automatisch teruggezet.",
     login: "Inloggen →",
     languageSwitcher: "Taal kiezen",
     mapLoading: "Kaart laden...",
@@ -56,6 +62,9 @@ export const translations: Record<Locale, Translations> = {
     labels: "Labels",
     noFilters: "No filters available.",
     resetFilters: "Reset filters",
+    resetMapAndFilters: "Reset map and filters",
+    idleResetHeading: "Automatische reset",
+    idleResetDescription: "De kaart en filters worden automatisch teruggezet.",
     login: "Log in →",
     languageSwitcher: "Choose language",
     mapLoading: "Loading map...",
