@@ -56,3 +56,23 @@ export async function POST(request: Request) {
     return json({ error: "Account aanmaken mislukt" }, 500);
   }
 }
+
+export async function archive(id: number) {
+  return prisma.pinPoints.update({
+    where: { id },
+    data: {
+      isArchived: true,
+      archivedAt: new Date(),
+    },
+  });
+}
+
+export async function unarchive(id: number) {
+  return prisma.pinPoints.update({
+    where: { id },
+    data: {
+      isArchived: false,
+      archivedAt: null,
+    },
+  });
+}
