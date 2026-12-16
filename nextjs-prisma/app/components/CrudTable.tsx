@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { CrudConfirmationModal } from "./CrudConfirmationModal";
-import { CrudEditModal } from "./CrudEditModal";
+import { CrudEditModal, type CrudFormField } from "./CrudEditModal";
 import "../Styling/crud-table.css";
 
 interface CrudTableRow extends Record<string, ReactNode> {
@@ -23,6 +23,9 @@ interface CrudTableProps {
   title: string;
   columns?: { label: string; key: string }[];
   data?: CrudTableRow[];
+  apiEndpoint?: string;
+  apiFieldMap?: Record<string, string>;
+  formFields?: CrudFormField[];
 
   // Bepaalt welke actieknoppen worden getoond
   actionMode?: CrudActionMode;
@@ -48,6 +51,9 @@ export default function CrudTable({
   title,
   columns = [],
   data = [],
+  apiEndpoint,
+  apiFieldMap = {},
+  formFields,
   actionMode = "default",
   onUpdate,
   onArchive,
@@ -61,6 +67,152 @@ export default function CrudTable({
   const [deleteItem, setDeleteItem] = useState<CrudTableRow | null>(null);
   const [editItem, setEditItem] = useState<CrudTableRow | null>(null);
   const [restoreItem, setRestoreItem] = useState<CrudTableRow | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const editableFields =
+    formFields ??
+    columns.map(({ key, label }) => ({ key, label, type: "text" as const }));
+
+  const sendRequest = async (
+    method: "POST" | "PUT" | "DELETE",
+    payload: Record<string, unknown>,
+  ) => {
+    if (!apiEndpoint) {
+      throw new Error("Voor deze tabel is geen API-route ingesteld.");
+    }
+
+    const response = await fetch(apiEndpoint, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const responseBody: unknown = await response.json();
+
+    if (!response.ok) {
+      const message =
+        typeof responseBody === "object" &&
+        responseBody !== null &&
+        "error" in responseBody &&
+        typeof responseBody.error === "string"
+          ? responseBody.error
+          : `De aanvraag is mislukt (${response.status}).`;
+      throw new Error(message);
+    }
+
+    return responseBody;
+  };
+
+  const toApiPayload = (item: CrudTableRow) =>
+    Object.fromEntries(
+      editableFields.flatMap(({ key }) => {
+        const value = item[key];
+        if (value === undefined || value === null || value === "") {
+          return [];
+        }
+        return [[apiFieldMap[key] ?? key, value]];
+      }),
+    );
+
+  const handleCreate = async (item: CrudTableRow) => {
+    setSaving(true);
+    setError(null);
+    try {
+      const created = await sendRequest("POST", toApiPayload(item));
+      const createdId =
+        typeof created === "object" &&
+        created !== null &&
+        "id" in created &&
+        (typeof created.id === "number" || typeof created.id === "string")
+          ? created.id
+          : undefined;
+      if (createdId === undefined) {
+        throw new Error("De API heeft geen ID teruggegeven voor het nieuwe item.");
+      }
+      setTableData((currentData) => [...currentData, { ...item, id: createdId }]);
+      setCreating(false);
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Toevoegen is mislukt.",
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleUpdate = async (item: CrudTableRow) => {
+    if (item.id === undefined) {
+      setError("Dit item kan niet worden bijgewerkt omdat het geen ID heeft.");
+      return;
+    }
+    setSaving(true);
+    setError(null);
+    try {
+      await sendRequest("PUT", { Id: item.id, ...toApiPayload(item) });
+      setTableData((currentData) =>
+        currentData.map((currentItem) =>
+          currentItem.id === item.id ? item : currentItem,
+        ),
+      );
+      onUpdate?.(item);
+      setEditItem(null);
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Bijwerken is mislukt.",
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleConfirmation = async (
+    item: CrudTableRow,
+    action: "archive" | "restore" | "delete",
+  ) => {
+    if (item.id === undefined) {
+      setError("Dit item kan niet worden aangepast omdat het geen ID heeft.");
+      return;
+    }
+    setSaving(true);
+    setError(null);
+    try {
+      if (action === "delete") {
+        await sendRequest("DELETE", { Id: item.id });
+      } else {
+        await sendRequest("PUT", {
+          Id: item.id,
+          archivedAt: action === "archive" ? new Date().toISOString() : null,
+        });
+      }
+
+      setTableData((currentData) =>
+        currentData.filter((currentItem) => currentItem.id !== item.id),
+      );
+      if (action === "archive") {
+        onArchive?.(item);
+        setArchiveItem(null);
+      } else if (action === "restore") {
+        onRestore?.(item);
+        setRestoreItem(null);
+      } else {
+        onDelete?.(item);
+        setDeleteItem(null);
+      }
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "De actie is mislukt.",
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <div className="crud-container">
@@ -75,6 +227,10 @@ export default function CrudTable({
             className="crud-add-top"
             title="Toevoegen"
             aria-label="Toevoegen"
+            onClick={() => {
+              setError(null);
+              setCreating(true);
+            }}
           >
             <Plus size={24} />
           </button>
@@ -93,6 +249,11 @@ export default function CrudTable({
       )}
 
       {/* TABLE */}
+      {error && (
+        <p className="crud-error" role="alert">
+          {error}
+        </p>
+      )}
       <div className="crud-table-wrapper">
         <table className="crud-table">
           <thead>
@@ -180,10 +341,9 @@ export default function CrudTable({
         <CrudConfirmationModal
           variant="archive"
           onCancel={() => setArchiveItem(null)}
-          onConfirm={() => {
-            onArchive?.(archiveItem);
-            setArchiveItem(null);
-          }}
+          onConfirm={() => void handleConfirmation(archiveItem, "archive")}
+          disabled={saving}
+          error={error}
         />
       )}
 
@@ -191,13 +351,9 @@ export default function CrudTable({
         <CrudConfirmationModal
           variant="delete"
           onCancel={() => setDeleteItem(null)}
-          onConfirm={() => {
-            onDelete?.(deleteItem);
-            setTableData((currentData) =>
-              currentData.filter((item) => item !== deleteItem)
-            );
-            setDeleteItem(null);
-          }}
+          onConfirm={() => void handleConfirmation(deleteItem, "delete")}
+          disabled={saving}
+          error={error}
         />
       )}
 
@@ -205,13 +361,9 @@ export default function CrudTable({
         <CrudConfirmationModal
           variant="restore"
           onCancel={() => setRestoreItem(null)}
-          onConfirm={() => {
-            onRestore?.(restoreItem);
-            setTableData((currentData) =>
-              currentData.filter((item) => item !== restoreItem)
-            );
-            setRestoreItem(null);
-          }}
+          onConfirm={() => void handleConfirmation(restoreItem, "restore")}
+          disabled={saving}
+          error={error}
         />
       )}
 
@@ -219,16 +371,25 @@ export default function CrudTable({
         <CrudEditModal
           item={editItem}
           columns={columns}
+          fields={editableFields}
+          error={error}
+          saving={saving}
           onClose={() => setEditItem(null)}
-          onSave={(updatedItem) => {
-            setTableData((currentData) =>
-              currentData.map((item) =>
-                item === editItem ? updatedItem : item
-              )
-            );
-            onUpdate?.(updatedItem);
-            setEditItem(null);
-          }}
+          onSave={(updatedItem) => void handleUpdate(updatedItem)}
+          mode="update"
+        />
+      )}
+
+      {creating && (
+        <CrudEditModal
+          item={{}}
+          columns={columns}
+          fields={editableFields}
+          error={error}
+          saving={saving}
+          onClose={() => setCreating(false)}
+          onSave={(newItem) => void handleCreate(newItem)}
+          mode="create"
         />
       )}
 
@@ -238,6 +399,10 @@ export default function CrudTable({
           className="crud-add crud-add-bottom"
           title="Toevoegen"
           aria-label="Toevoegen"
+          onClick={() => {
+            setError(null);
+            setCreating(true);
+          }}
         >
           <Plus size={20} />
           Toevoegen

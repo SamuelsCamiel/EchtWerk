@@ -49,6 +49,7 @@ async function ArchivedCourses() {
       title="Opleidingen archief"
       columns={columns}
       data={data}
+      apiEndpoint="/api/auth/course"
       actionMode="archive"
       navigationLinks={[
         {

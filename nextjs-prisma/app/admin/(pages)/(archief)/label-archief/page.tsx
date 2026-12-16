@@ -32,6 +32,7 @@ export default async function Backend() {
           title="Labels archief"
           columns={columns}
           data={data}
+          apiEndpoint="/api/auth/label"
           actionMode="archive"
           navigationLinks={[
             {

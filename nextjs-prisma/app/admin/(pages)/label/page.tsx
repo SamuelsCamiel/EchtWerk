@@ -33,6 +33,12 @@ export default async function Backend() {
           title="Labels"
           columns={columns}
           data={data}
+          apiEndpoint="/api/auth/label"
+          apiFieldMap={{ name: "LabelName", color: "LabelColor" }}
+          formFields={[
+            { key: "name", label: "Naam", required: true },
+            { key: "color", label: "Kleur", type: "color", required: true },
+          ]}
           showAddButtons
           navigationLinks={[
             {

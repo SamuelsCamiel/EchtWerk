@@ -7,9 +7,22 @@ interface EditableRow extends Record<string, ReactNode> {
   id?: number | string;
 }
 
+export interface CrudFormField {
+  key: string;
+  label: string;
+  type?: "text" | "email" | "password" | "color" | "number" | "select";
+  required?: boolean;
+  displayKey?: string;
+  options?: { label: string; value: string | number }[];
+}
+
 interface CrudEditModalProps {
   item: EditableRow;
   columns: { label: string; key: string }[];
+  fields?: CrudFormField[];
+  mode?: "create" | "update";
+  error?: string | null;
+  saving?: boolean;
   onClose: () => void;
   onSave: (item: EditableRow) => void;
 }
@@ -17,6 +30,10 @@ interface CrudEditModalProps {
 export function CrudEditModal({
   item,
   columns,
+  fields,
+  mode = "update",
+  error,
+  saving = false,
   onClose,
   onSave,
 }: CrudEditModalProps) {
@@ -26,31 +43,37 @@ export function CrudEditModal({
     const formData = new FormData(event.currentTarget);
     const updatedItem = { ...item };
 
-    columns.forEach(({ key }) => {
-      const currentValue = item[key];
-
-      if (typeof currentValue !== "string" && typeof currentValue !== "number") {
-        return;
-      }
-
+    const editableFields: CrudFormField[] =
+      fields ??
+      columns.map(({ key, label }) => ({ key, label, type: "text" as const }));
+    editableFields.forEach(({ key, type, displayKey, options }) => {
       const nextValue = String(formData.get(key) ?? "");
-      const isPasswordField = /password|wachtwoord/i.test(key);
+      const isPasswordField = type === "password" || /password|wachtwoord/i.test(key);
 
       if (isPasswordField && nextValue === "") {
         return;
       }
 
-      updatedItem[key] = nextValue;
+      updatedItem[key] = type === "number" ? Number(nextValue) : nextValue;
+      if (displayKey) {
+        updatedItem[displayKey] = options?.find(
+          (option) => String(option.value) === nextValue,
+        )?.label;
+      }
     });
 
     onSave(updatedItem);
   };
 
+  const editableFields: CrudFormField[] =
+    fields ??
+    columns.map(({ key, label }) => ({ key, label, type: "text" as const }));
+
   return (
     <div
       className="archive-confirmation-overlay"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) {
+        if (!saving && event.target === event.currentTarget) {
           onClose();
         }
       }}
@@ -62,13 +85,16 @@ export function CrudEditModal({
         aria-labelledby="edit-item-title"
       >
         <header className="archive-confirmation-header">
-          <h2 id="edit-item-title">Gegevens bewerken</h2>
+          <h2 id="edit-item-title">
+            {mode === "create" ? "Gegevens toevoegen" : "Gegevens bewerken"}
+          </h2>
 
           <button
             type="button"
             className="add-user-modal-close"
             onClick={onClose}
             aria-label="Sluiten"
+            disabled={saving}
           >
             <X size={24} />
           </button>
@@ -78,43 +104,62 @@ export function CrudEditModal({
           className="archive-confirmation-content add-user-form"
           onSubmit={handleSubmit}
         >
-          {columns
-            .filter(({ key }) => {
-              const value = item[key];
-              return typeof value === "string" || typeof value === "number";
-            })
-            .map(({ key, label }) => {
+          {error && (
+            <p className="crud-error" role="alert">
+              {error}
+            </p>
+          )}
+          {editableFields.map(({ key, label, type = "text", required, options }) => {
               const currentValue = item[key];
-              const isPasswordField = /password|wachtwoord/i.test(key);
-              const inputType = /email/i.test(key)
-                ? "email"
-                : isPasswordField
-                  ? "password"
-                  : "text";
+              const isPasswordField = type === "password";
+              const inputType = type === "select" ? undefined : type;
+              const isRequired =
+                required ?? (!isPasswordField || mode === "create");
 
               return (
                 <label key={key}>
                   {label}:
-                  <input
-                    name={key}
-                    type={inputType}
-                    defaultValue={isPasswordField ? "" : String(currentValue)}
-                    placeholder={
-                      isPasswordField
-                        ? "Laat leeg om het wachtwoord te behouden"
-                        : undefined
-                    }
-                    autoComplete={
-                      isPasswordField ? "new-password" : undefined
-                    }
-                    required={!isPasswordField}
-                  />
+                  {type === "select" ? (
+                    <select
+                      name={key}
+                      defaultValue={currentValue == null ? "" : String(currentValue)}
+                      required={isRequired}
+                    >
+                      <option value="" disabled>
+                        Kies {label.toLowerCase()}
+                      </option>
+                      {options?.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      name={key}
+                      type={inputType}
+                      defaultValue={
+                        isPasswordField || currentValue == null
+                          ? ""
+                          : String(currentValue)
+                      }
+                      placeholder={
+                        isPasswordField && mode === "update"
+                          ? "Laat leeg om het wachtwoord te behouden"
+                          : undefined
+                      }
+                      autoComplete={
+                        isPasswordField ? "new-password" : undefined
+                      }
+                      required={isRequired}
+                    />
+                  )}
                 </label>
               );
             })}
 
-          <button className="add-user-submit" type="submit">
-            Opslaan
+          <button className="add-user-submit" type="submit" disabled={saving}>
+            {saving ? "Opslaan..." : "Opslaan"}
           </button>
         </form>
       </section>

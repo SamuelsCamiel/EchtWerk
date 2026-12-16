@@ -47,6 +47,7 @@ export default async function Backend() {
           title="Pinpoints archief"
           columns={columns}
           data={data}
+          apiEndpoint="/api/auth/pinpoints"
           actionMode="archive"
           navigationLinks={[
             {

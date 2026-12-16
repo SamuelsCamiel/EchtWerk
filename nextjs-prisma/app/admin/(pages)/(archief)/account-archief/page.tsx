@@ -39,6 +39,7 @@ export default async function Backend() {
           title="Admin archief"
           columns={columns}
           data={data}
+          apiEndpoint="/api/auth/account"
           actionMode="archive"
           navigationLinks={[
             {

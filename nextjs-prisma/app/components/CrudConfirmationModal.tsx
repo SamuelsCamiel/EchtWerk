@@ -8,6 +8,8 @@ interface CrudConfirmationModalProps {
   variant: ConfirmationVariant;
   onConfirm: () => void;
   onCancel: () => void;
+  disabled?: boolean;
+  error?: string | null;
 }
 
 const confirmationContent: Record<
@@ -39,6 +41,8 @@ export function CrudConfirmationModal({
   variant,
   onConfirm,
   onCancel,
+  disabled = false,
+  error,
 }: CrudConfirmationModalProps) {
   const titleId = useId();
   const descriptionId = useId();
@@ -84,12 +88,18 @@ export function CrudConfirmationModal({
 
         <div className="archive-confirmation-content">
           <p id={descriptionId}>{content.description}</p>
+          {error && (
+            <p className="crud-error" role="alert">
+              {error}
+            </p>
+          )}
 
           <div className="archive-confirmation-actions">
             <button
               type="button"
               className={confirmButtonClass}
               onClick={onConfirm}
+              disabled={disabled}
             >
               {content.confirmLabel}
             </button>
@@ -98,6 +108,7 @@ export function CrudConfirmationModal({
               type="button"
               className={cancelButtonClass}
               onClick={onCancel}
+              disabled={disabled}
             >
               {content.cancelLabel}
             </button>

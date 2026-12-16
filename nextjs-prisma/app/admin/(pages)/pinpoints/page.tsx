@@ -30,23 +30,52 @@ export default function Backend() {
 async function PinPointsTable() {
   await connection();
 
-  const pinPoints = await prisma.pinPoints.findMany({
+  const [pinPoints, courses, labels] = await Promise.all([
+    prisma.pinPoints.findMany({
     where: { archivedAt: null },
     select: {
       id: true,
       Title: true,
       Description: true,
+      ShortDesc: true,
+      CompName: true,
       StudentName: true,
+      courseId: true,
+      labelId: true,
       course: { select: { FilterName: true } },
       label: { select: { LabelName: true } },
     },
-  });
+    }),
+    prisma.course.findMany({
+      where: { archivedAt: null },
+      select: { id: true, FilterName: true },
+    }),
+    prisma.label.findMany({
+      where: { archivedAt: null },
+      select: { id: true, LabelName: true },
+    }),
+  ]);
   const data = pinPoints.map(
-    ({ id, Title, Description, StudentName, course, label }) => ({
+    ({
+      id,
+      Title,
+      Description,
+      ShortDesc,
+      CompName,
+      StudentName,
+      courseId,
+      labelId,
+      course,
+      label,
+    }) => ({
       id,
       title: Title,
       description: Description,
+      shortDesc: ShortDesc,
+      compName: CompName,
       student: StudentName,
+      courseId,
+      labelId,
       course: course.FilterName,
       label: label.LabelName,
     }),
@@ -57,6 +86,45 @@ async function PinPointsTable() {
       title="Pinpoints"
       columns={columns}
       data={data}
+      apiEndpoint="/api/auth/pinpoints"
+      apiFieldMap={{
+        title: "Title",
+        description: "Description",
+        shortDesc: "ShortDesc",
+        compName: "CompName",
+        student: "StudentName",
+        courseId: "courseId",
+        labelId: "labelId",
+      }}
+      formFields={[
+        { key: "title", label: "Pinpoint", required: true },
+        { key: "description", label: "Omschrijving", required: true },
+        { key: "shortDesc", label: "Korte omschrijving", required: true },
+        { key: "compName", label: "Componentnaam", required: true },
+        { key: "student", label: "Student", required: true },
+        {
+          key: "courseId",
+          label: "Opleiding",
+          type: "select",
+          required: true,
+          displayKey: "course",
+          options: courses.map(({ id, FilterName }) => ({
+            value: id,
+            label: FilterName,
+          })),
+        },
+        {
+          key: "labelId",
+          label: "Label",
+          type: "select",
+          required: true,
+          displayKey: "label",
+          options: labels.map(({ id, LabelName }) => ({
+            value: id,
+            label: LabelName,
+          })),
+        },
+      ]}
       showAddButtons
     />
   );

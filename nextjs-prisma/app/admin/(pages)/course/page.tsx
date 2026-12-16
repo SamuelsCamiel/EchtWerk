@@ -33,6 +33,12 @@ export default async function Backend() {
           title="Opleidingen"
           columns={columns}
           data={data}
+          apiEndpoint="/api/auth/course"
+          apiFieldMap={{ name: "FilterName", color: "FilterColor" }}
+          formFields={[
+            { key: "name", label: "Naam", required: true },
+            { key: "color", label: "Kleur", type: "color", required: true },
+          ]}
           showAddButtons
           navigationLinks={[
             {
