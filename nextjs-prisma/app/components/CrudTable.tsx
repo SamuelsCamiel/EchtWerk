@@ -62,6 +62,9 @@ export default function CrudTable({
 }: CrudTableProps) {
   const [archiveItem, setArchiveItem] = useState<CrudTableRow | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [tableData, setTableData] = useState(data);
+  const [deleteItem, setDeleteItem] = useState<CrudTableRow | null>(null);
+  const [editItem, setEditItem] = useState<CrudTableRow | null>(null);
 
   const handleAddSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -76,6 +79,40 @@ export default function CrudTable({
     });
 
     setIsAddOpen(false);
+  };
+
+  const handleUpdateSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (editItem === null) {
+      return;
+    }
+
+    const formData = new FormData(event.currentTarget);
+    const updatedItem = { ...editItem };
+
+    columns.forEach(({ key }) => {
+      const currentValue = editItem[key];
+
+      if (typeof currentValue !== "string" && typeof currentValue !== "number") {
+        return;
+      }
+
+      const nextValue = String(formData.get(key) ?? "");
+      const isPasswordField = /password|wachtwoord/i.test(key);
+
+      if (isPasswordField && nextValue === "") {
+        return;
+      }
+
+      updatedItem[key] = nextValue;
+    });
+
+    setTableData((currentData) =>
+      currentData.map((item) => (item === editItem ? updatedItem : item))
+    );
+    onUpdate?.(updatedItem);
+    setEditItem(null);
   };
 
   return (
@@ -122,7 +159,7 @@ export default function CrudTable({
           </thead>
 
           <tbody>
-            {data.map((item, index) => (
+            {tableData.map((item, index) => (
               <tr key={item.id ?? index}>
                 {columns.map((column, colIndex) => (
                   <td key={colIndex}>
@@ -137,7 +174,7 @@ export default function CrudTable({
                     <>
                       <button
                         className="crud-update"
-                        onClick={() => onUpdate?.(item)}
+                        onClick={() => setEditItem(item)}
                         title="Bewerken"
                         aria-label="Bewerken"
                       >
@@ -168,7 +205,7 @@ export default function CrudTable({
 
                       <button
                         className="crud-delete"
-                        onClick={() => onDelete?.(item)}
+                        onClick={() => setDeleteItem(item)}
                         title="Verwijderen"
                         aria-label="Verwijderen"
                       >
@@ -181,7 +218,7 @@ export default function CrudTable({
               </tr>
             ))}
 
-            {data.length === 0 && (
+            {tableData.length === 0 && (
               <tr>
                 <td colSpan={columns.length + 1}>
                   Geen gegevens gevonden.
@@ -209,7 +246,7 @@ export default function CrudTable({
             aria-labelledby="archive-confirmation-title"
             aria-describedby="archive-confirmation-description"
           >
-            <header className="archive-confirmation-header">
+            <header className="archive-confirmation-header archive-action-header">
               <h2 id="archive-confirmation-title">
                 Archiveren
               </h2>
@@ -241,6 +278,135 @@ export default function CrudTable({
                 </button>
               </div>
             </div>
+          </section>
+        </div>
+      )}
+
+      {deleteItem !== null && (
+        <div
+          className="archive-confirmation-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setDeleteItem(null);
+            }
+          }}
+        >
+          <section
+            className="archive-confirmation"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-confirmation-title"
+            aria-describedby="delete-confirmation-description"
+          >
+            <header className="archive-confirmation-header delete-confirmation-header">
+              <h2 id="delete-confirmation-title">Verwijderen</h2>
+            </header>
+
+            <div className="archive-confirmation-content">
+              <p id="delete-confirmation-description">
+                Weet je zeker dat je dit item permanent wilt verwijderen? Deze
+                actie kan niet ongedaan worden gemaakt.
+              </p>
+
+              <div className="archive-confirmation-actions">
+                <button
+                  type="button"
+                  className="delete-confirmation-yes"
+                  onClick={() => {
+                    onDelete?.(deleteItem);
+                    setTableData((currentData) =>
+                      currentData.filter((item) => item !== deleteItem)
+                    );
+                    setDeleteItem(null);
+                  }}
+                >
+                  Ja, verwijderen
+                </button>
+
+                <button
+                  type="button"
+                  className="delete-confirmation-cancel"
+                  onClick={() => setDeleteItem(null)}
+                >
+                  Annuleren
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {editItem !== null && (
+        <div
+          className="archive-confirmation-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setEditItem(null);
+            }
+          }}
+        >
+          <section
+            className="archive-confirmation add-user-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="edit-item-title"
+          >
+            <header className="archive-confirmation-header">
+              <h2 id="edit-item-title">Gegevens bewerken</h2>
+
+              <button
+                type="button"
+                className="add-user-modal-close"
+                onClick={() => setEditItem(null)}
+                aria-label="Sluiten"
+              >
+                <X size={24} />
+              </button>
+            </header>
+
+            <form
+              className="archive-confirmation-content add-user-form"
+              onSubmit={handleUpdateSubmit}
+            >
+              {columns
+                .filter(({ key }) => {
+                  const value = editItem[key];
+                  return typeof value === "string" || typeof value === "number";
+                })
+                .map(({ key, label }) => {
+                  const currentValue = editItem[key];
+                  const isPasswordField = /password|wachtwoord/i.test(key);
+                  const inputType = /email/i.test(key)
+                    ? "email"
+                    : isPasswordField
+                      ? "password"
+                      : "text";
+
+                  return (
+                    <label key={key}>
+                      {label}:
+                      <input
+                        name={key}
+                        type={inputType}
+                        defaultValue={isPasswordField ? "" : String(currentValue)}
+                        placeholder={
+                          isPasswordField
+                            ? "Laat leeg om het wachtwoord te behouden"
+                            : undefined
+                        }
+                        autoComplete={
+                          isPasswordField ? "new-password" : undefined
+                        }
+                        required={!isPasswordField}
+                      />
+                    </label>
+                  );
+                })}
+
+              <button className="add-user-submit" type="submit">
+                Opslaan
+              </button>
+            </form>
           </section>
         </div>
       )}

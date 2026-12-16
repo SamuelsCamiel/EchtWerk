@@ -294,6 +294,16 @@
   text-transform: uppercase;
 }
 
+.archive-action-header {
+  background: #FDE474;
+  color: var(--primary);
+}
+
+.delete-confirmation-header {
+  background: var(--glr-red);
+  color: var(--white);
+}
+
 .add-user-modal .archive-confirmation-header {
   padding-right: 60px;
   padding-left: 60px;
@@ -445,6 +455,18 @@
   background: var(--glr-red);
   color: var(--white);
   border-color: var(--glr-red);
+}
+
+.archive-confirmation-actions .delete-confirmation-yes {
+  background: var(--glr-red);
+  color: var(--white);
+  border-color: var(--glr-red);
+}
+
+.archive-confirmation-actions .delete-confirmation-cancel {
+  background: var(--secondary);
+  color: var(--white);
+  border-color: var(--secondary);
 }
 
 .archive-confirmation-actions button:focus-visible {
