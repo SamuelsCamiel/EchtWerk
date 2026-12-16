@@ -216,6 +216,200 @@
   align-self: flex-start;
 }
 
+.archive-confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.archive-confirmation {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  overflow: hidden;
+
+  background: var(--primary);
+  color: var(--white);
+  border: 2px solid var(--secondary);
+  border-radius: 25px;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.55);
+  font-family: var(--font-primary);
+}
+
+.archive-confirmation-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--glr-green);
+  color: var(--primary);
+  text-align: center;
+}
+
+.archive-confirmation-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.add-user-modal .archive-confirmation-header {
+  padding-right: 60px;
+  padding-left: 60px;
+}
+
+.add-user-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  background: var(--primary);
+  color: var(--white);
+  border: 1px solid var(--secondary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.add-user-modal-close:hover {
+  color: var(--glr-green);
+  border-color: var(--glr-green);
+}
+
+.add-user-modal-close:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+.archive-confirmation-content {
+  padding: 28px;
+  text-align: center;
+}
+
+.add-user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.add-user-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.add-user-form input,
+.add-user-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+
+  background: #171717;
+  color: var(--white);
+  border: 1px solid var(--secondary);
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 14px;
+}
+
+.add-user-form input:focus,
+.add-user-form select:focus {
+  outline: 2px solid var(--glr-green);
+  outline-offset: 2px;
+}
+
+.add-user-submit {
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 11px 18px;
+
+  background: var(--glr-green);
+  color: var(--primary);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: var(--font-bold);
+  font-size: 14px;
+  font-weight: 700;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.add-user-submit:hover {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+}
+
+.add-user-submit:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.archive-confirmation-content p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.archive-confirmation-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.archive-confirmation-actions button {
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid var(--glr-green);
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: var(--font-bold);
+  font-size: 14px;
+  font-weight: 700;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.archive-confirmation-actions button:hover {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+}
+
+.archive-confirmation-yes {
+  background: var(--glr-green);
+  color: var(--white);
+}
+
+.archive-confirmation-actions .archive-confirmation-no {
+  background: var(--glr-red);
+  color: var(--white);
+  border-color: var(--glr-red);
+}
+
+.archive-confirmation-actions button:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
 /* ========================================
    KEYBOARD FOCUS
 ======================================== */
@@ -268,5 +462,13 @@
   .crud-actions button {
     width: 30px;
     height: 30px;
+  }
+
+  .archive-confirmation-content {
+    padding: 24px 20px;
+  }
+
+  .archive-confirmation-actions {
+    flex-direction: column;
   }
 }
