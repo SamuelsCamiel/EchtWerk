@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 // import { Navbar } from "@/app/components/Backend-Navbar";
 import '../globals.css';
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
@@ -11,3 +12,5 @@ export default function Backend() {
     </main>
   );
 }
+=======
+>>>>>>> Stashed changes
