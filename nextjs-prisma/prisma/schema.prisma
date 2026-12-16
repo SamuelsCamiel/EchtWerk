@@ -1,8 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../app/generated/prisma"
@@ -13,15 +11,15 @@ datasource db {
 }
 
 model Account {
-  id            Int    @id @default(autoincrement())
-  Username      String @db.VarChar(191)
-  Email         String @db.VarChar(191)
-  Password      String @db.VarChar(191)
-  archivedAt DateTime?
+  id            Int       @id @default(autoincrement())
+  Username      String    @db.VarChar(191)
+  Email         String    @db.VarChar(191)
+  Password      String    @db.VarChar(191)
+  archivedAt    DateTime?
 
   permissionsId Int
-  permissions Permissions @relation(fields: [permissionsId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  PinPoints   PinPoints?
+  permissions   Permissions @relation(fields: [permissionsId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  PinPoints     PinPoints[]
 }
 
 model Permissions {
@@ -32,18 +30,18 @@ model Permissions {
 }
 
 model PinPoints {
-  id          Int    @id @default(autoincrement())
-  Title       String @db.VarChar(191)
-  Description String @db.VarChar(191)
-  ShortDesc   String @db.VarChar(191)
-  CompName    String @db.VarChar(191)
-  StudentName String @db.VarChar(191)
-  archivedAt DateTime?
-  accountId   Int    @unique
-  courseId    Int    @unique
-  labelId     Int    @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          Int       @id @default(autoincrement())
+  Title       String    @db.VarChar(191)
+  Description String    @db.VarChar(191)
+  ShortDesc   String    @db.VarChar(191)
+  CompName    String    @db.VarChar(191)
+  StudentName String    @db.VarChar(191)
+  archivedAt  DateTime?
+  accountId   Int
+  courseId    Int
+  labelId     Int
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
   account Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   course  Course  @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
@@ -51,25 +49,25 @@ model PinPoints {
 }
 
 model Course {
-  id          Int    @id @default(autoincrement())
-  FilterColor String @db.VarChar(191)
-  FilterName  String @db.VarChar(191)
-  archivedAt DateTime?
-  accountId   Int    @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          Int       @id @default(autoincrement())
+  FilterColor String    @db.VarChar(191)
+  FilterName  String    @db.VarChar(191)
+  archivedAt  DateTime?
+  accountId   Int
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
-  pinPoints PinPoints?
+  pinPoints PinPoints[]
 }
 
 model Label {
-  id          Int    @id @default(autoincrement())
-  LabelColor String @db.VarChar(191)
-  LabelName  String @db.VarChar(191)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         Int       @id @default(autoincrement())
+  LabelColor String    @db.VarChar(191)
+  LabelName  String    @db.VarChar(191)
   archivedAt DateTime?
+  accountId  Int
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 
-  accountId   Int    @unique
-  pinPoints PinPoints?
+  pinPoints PinPoints[]
 }
