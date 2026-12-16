@@ -1,11 +1,12 @@
 import { prisma } from "@/lib/prisma"
  
-export async function GET(request: Request) {
-  const label = await prisma.label.findMany();
-  return new Response(JSON.stringify(label), {
-    status: 200,
-    headers: { 'Content-Type': 'application/json' }
+export async function GET() {
+  const labels = await prisma.label.findMany({
+    where: { archivedAt: null },
+    select: { id: true, LabelName: true, LabelColor: true },
+    orderBy: { LabelName: "asc" },
   });
+  return Response.json(labels);
 }
  
 export async function POST(request: Request) {
@@ -21,8 +22,8 @@ export async function POST(request: Request) {
  
   const newLabel = await prisma.label.create({
     data: {
-  LabelColor,
-  LabelName,
+    LabelColor,
+    LabelName,
   archivedAt,
   accountId,
   createdAt,
@@ -41,23 +42,24 @@ export async function PUT(request: Request) {
   const body = await request.json();
   const {
   Id,
-  labelColor,
-  labelName,
+  LabelColor,
+  LabelName,
   archivedAt,
   createdAt,
   updatedAt,
   } = body;
 
 
-  const updatelabels = await prisma.label.update({
-  where: { id: Number(Id) },
-  data: {  
-  labelColor, 
-  labelName,
-  archivedAt,
-  createdAt,
-  updatedAt,
+  const updatedLabels = await prisma.label.update({
+    where: { id: Number(Id) },
+    data: {
+      LabelColor,
+      LabelName,
+      archivedAt,
+      createdAt,
+      updatedAt,
     },
   });
 
+  return Response.json(updatedLabels);
 }

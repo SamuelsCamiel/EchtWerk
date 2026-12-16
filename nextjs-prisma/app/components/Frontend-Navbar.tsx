@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import "../Styling/Frontend.Navbar.css";
 import type { Translations } from "../translations";
 import { LoginModal } from "./Login-Modal";
@@ -15,8 +15,6 @@ export interface FilterItem {
 
 // Component props
 interface FrontendNavbarProps {
-  opleidingen: FilterItem[];
-  labels: FilterItem[];
   messages: Translations;
   isMenuOpen: boolean;
   onMenuOpenChange: (isOpen: boolean) => void;
@@ -26,15 +24,63 @@ interface FrontendNavbarProps {
 
 type FilterTab = "opleidingen" | "labels";
 
+interface CourseFilterRecord {
+  id: number;
+  FilterName: string;
+  FilterColor: string;
+}
+
+interface LabelFilterRecord {
+  id: number;
+  LabelName: string;
+  LabelColor: string;
+}
+
+function isCourseFilterResponse(value: unknown): value is CourseFilterRecord[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item) =>
+        typeof item === "object" &&
+        item !== null &&
+        "id" in item &&
+        typeof item.id === "number" &&
+        "FilterName" in item &&
+        typeof item.FilterName === "string" &&
+        "FilterColor" in item &&
+        typeof item.FilterColor === "string",
+    )
+  );
+}
+
+function isLabelFilterResponse(value: unknown): value is LabelFilterRecord[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item) =>
+        typeof item === "object" &&
+        item !== null &&
+        "id" in item &&
+        typeof item.id === "number" &&
+        "LabelName" in item &&
+        typeof item.LabelName === "string" &&
+        "LabelColor" in item &&
+        typeof item.LabelColor === "string",
+    )
+  );
+}
+
 export function Frontend_Navbar({
-  opleidingen,
-  labels,
   messages,
   isMenuOpen,
   onMenuOpenChange,
   onFilterSelectionChange,
   onResetAll,
 }: FrontendNavbarProps) {
+  const [opleidingen, setOpleidingen] = useState<FilterItem[]>([]);
+  const [labels, setLabels] = useState<FilterItem[]>([]);
+  const [isLoadingFilters, setIsLoadingFilters] = useState(true);
+  const [filterLoadError, setFilterLoadError] = useState<string | null>(null);
   const [activeTab, setActiveTab] =
     useState<FilterTab>("opleidingen");
 
@@ -46,6 +92,71 @@ export function Frontend_Navbar({
 
   // Login modal
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadFilters = async () => {
+      try {
+        const [coursesResponse, labelsResponse] = await Promise.all([
+          fetch("/api/auth/course"),
+          fetch("/api/auth/labels"),
+        ]);
+        if (!coursesResponse.ok || !labelsResponse.ok) {
+          const failedResponse = !coursesResponse.ok
+            ? coursesResponse
+            : labelsResponse;
+          throw new Error(`Filters laden is mislukt (${failedResponse.status}).`);
+        }
+
+        const [coursesData, labelsData]: [unknown, unknown] = await Promise.all([
+          coursesResponse.json(),
+          labelsResponse.json(),
+        ]);
+        if (
+          !isCourseFilterResponse(coursesData) ||
+          !isLabelFilterResponse(labelsData)
+        ) {
+          throw new Error("De server heeft ongeldige filtergegevens teruggegeven.");
+        }
+
+        if (isMounted) {
+          setOpleidingen(
+            coursesData.map(({ id, FilterName, FilterColor }) => ({
+              id,
+              name: FilterName,
+              color: FilterColor,
+            })),
+          );
+          setLabels(
+            labelsData.map(({ id, LabelName, LabelColor }) => ({
+              id,
+              name: LabelName,
+              color: LabelColor,
+            })),
+          );
+          setFilterLoadError(null);
+        }
+      } catch (error) {
+        if (isMounted) {
+          setFilterLoadError(
+            error instanceof Error
+              ? error.message
+              : "Opleidingen en labels konden niet worden geladen.",
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoadingFilters(false);
+        }
+      }
+    };
+
+    void loadFilters();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const isOpleidingen = activeTab === "opleidingen";
 
@@ -190,7 +301,15 @@ export function Frontend_Navbar({
             role="tabpanel"
             aria-labelledby={`tab-${activeTab}`}
           >
-            {currentFilters.length > 0 ? (
+            {filterLoadError ? (
+              <p className="Frontend_Navbar_Empty" role="alert">
+                {filterLoadError}
+              </p>
+            ) : isLoadingFilters ? (
+              <p className="Frontend_Navbar_Empty" role="status">
+                Filters laden...
+              </p>
+            ) : currentFilters.length > 0 ? (
               currentFilters.map((filter) => (
                 <label
                   key={filter.id}

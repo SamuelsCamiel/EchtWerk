@@ -2,10 +2,11 @@ import { prisma } from "@/lib/prisma";
 import { isNonEmptyString, json, readBody, requireAdmin } from "@/lib/api-auth";
 
 export async function GET() {
-  const auth = await requireAdmin();
-  if (!auth.ok) return auth.response;
-
-  const courses = await prisma.course.findMany();
+  const courses = await prisma.course.findMany({
+    where: { archivedAt: null },
+    select: { id: true, FilterName: true, FilterColor: true },
+    orderBy: { FilterName: "asc" },
+  });
   return json(courses);
 }
 

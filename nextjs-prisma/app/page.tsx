@@ -14,7 +14,6 @@ import {
 
 import { Frontend_Navbar } from "./components/Frontend-Navbar";
 import { IdleResetModal } from "./components/Idle-Reset-Modal";
-import { opleidingen, labels } from "./components/Frontend.Navbar.Data";
 import { translations, type Locale } from "./translations";
 
 const LocaleContext = createContext<Locale>("nl");
@@ -137,8 +136,6 @@ export default function HomePage() {
       <main className="Home_Layout">
         <Frontend_Navbar
           key={resetKey}
-          opleidingen={opleidingen}
-          labels={labels}
           messages={messages}
           isMenuOpen={isMenuOpen}
           onMenuOpenChange={setIsMenuOpen}
