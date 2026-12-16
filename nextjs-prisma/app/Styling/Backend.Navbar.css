@@ -108,8 +108,7 @@
 
 .Backend_Navbar_Text {
   margin: 0;
-  margin-left: -2px;
-  padding: 0;
+  padding-left: 8px;
 
   color: var(--white);
   font-family: var(--font-primary);
@@ -120,6 +119,7 @@
 
 .Backend_Navbar_Text span {
   color: var(--glr-green);
+  font-weight: 700;
 }
 
 /* ========================================

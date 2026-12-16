@@ -86,7 +86,7 @@
 
 .Frontend_Navbar_IntroContinuation {
   display: block;
-  margin-top: 6px;
+  margin-top: 16px;
   font-family: var(--font-bold);
   font-size: 20px;
   font-weight: 700;
@@ -101,7 +101,7 @@
   flex: 1;
   min-height: 0;
 
-  padding: 10px 7px 25px;
+  padding: 14px 7px 30px;
 
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -109,7 +109,7 @@
 }
 
 .Frontend_Navbar_Section h2 {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
 
   font-family: var(--font-bold);
   font-size: 24px;
@@ -124,9 +124,9 @@
 .Frontend_Navbar_FilterTabs {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 32px;
 
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .Frontend_Navbar_FilterTabs button {
@@ -167,7 +167,7 @@
 .Frontend_Navbar_FilterList {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 20px;
 }
 
 /* INDIVIDUAL FILTER */
@@ -175,7 +175,7 @@
 .Frontend_Navbar_FilterItem {
   display: flex;
   align-items: flex-start;
-  gap: 15px;
+  gap: 18px;
 
   min-width: 0;
   cursor: pointer;
@@ -250,7 +250,7 @@
 ======================================== */
 
 .Frontend_Navbar_Reset {
-  margin-top: 25px;
+  margin-top: 34px;
   padding: 6px 10px;
 
   background: var(--glr-green);
@@ -269,7 +269,7 @@
 }
 
 .Frontend_Navbar_ResetAll {
-  margin-top: 10px;
+  margin-top: 38px;
 }
 
 .Frontend_Navbar_ResetButtons {
@@ -462,7 +462,7 @@
   }
 
   .Frontend_Navbar_Header {
-    padding-top: 84px;
+    padding-top: 100px;
     padding-bottom: 4px;
   }
 
@@ -477,7 +477,7 @@
   .Frontend_Navbar_Section {
     display: flex;
     flex-direction: column;
-    padding-top: 4px;
+    padding-top: 8px;
   }
 
   .Frontend_Navbar_FilterList {
