@@ -37,6 +37,8 @@ model PinPoints {
   CompName    String    @db.VarChar(191)
   StudentName String    @db.VarChar(191)
   archivedAt  DateTime?
+  langitude 
+  longitude
   accountId   Int
   courseId    Int
   labelId     Int
