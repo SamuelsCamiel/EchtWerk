@@ -1,15 +1,17 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import {
   Pencil,
   Archive,
   Plus,
-  X,
   RotateCcw,
   Trash2,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { AddUserModal } from "./AddUserModal";
+import { CrudConfirmationModal } from "./CrudConfirmationModal";
+import { CrudEditModal } from "./CrudEditModal";
 import "../Styling/crud-table.css";
 
 interface CrudTableRow extends Record<string, ReactNode> {
@@ -66,55 +68,6 @@ export default function CrudTable({
   const [deleteItem, setDeleteItem] = useState<CrudTableRow | null>(null);
   const [editItem, setEditItem] = useState<CrudTableRow | null>(null);
   const [restoreItem, setRestoreItem] = useState<CrudTableRow | null>(null);
-
-  const handleAddSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-
-    onAdd?.({
-      name: String(formData.get("name")),
-      email: String(formData.get("email")),
-      password: String(formData.get("password")),
-      role: String(formData.get("role")),
-    });
-
-    setIsAddOpen(false);
-  };
-
-  const handleUpdateSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    if (editItem === null) {
-      return;
-    }
-
-    const formData = new FormData(event.currentTarget);
-    const updatedItem = { ...editItem };
-
-    columns.forEach(({ key }) => {
-      const currentValue = editItem[key];
-
-      if (typeof currentValue !== "string" && typeof currentValue !== "number") {
-        return;
-      }
-
-      const nextValue = String(formData.get(key) ?? "");
-      const isPasswordField = /password|wachtwoord/i.test(key);
-
-      if (isPasswordField && nextValue === "") {
-        return;
-      }
-
-      updatedItem[key] = nextValue;
-    });
-
-    setTableData((currentData) =>
-      currentData.map((item) => (item === editItem ? updatedItem : item))
-    );
-    onUpdate?.(updatedItem);
-    setEditItem(null);
-  };
 
   return (
     <div className="crud-container">
@@ -230,239 +183,60 @@ export default function CrudTable({
         </table>
       </div>
 
-      {/* ARCHIVE CONFIRMATION */}
       {archiveItem !== null && (
-        <div
-          className="archive-confirmation-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setArchiveItem(null);
-            }
+        <CrudConfirmationModal
+          variant="archive"
+          onCancel={() => setArchiveItem(null)}
+          onConfirm={() => {
+            onArchive?.(archiveItem);
+            setArchiveItem(null);
           }}
-        >
-          <section
-            className="archive-confirmation"
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="archive-confirmation-title"
-            aria-describedby="archive-confirmation-description"
-          >
-            <header className="archive-confirmation-header archive-action-header">
-              <h2 id="archive-confirmation-title">
-                Archiveren
-              </h2>
-            </header>
-
-            <div className="archive-confirmation-content">
-              <p id="archive-confirmation-description">
-                Weet je zeker dat je dit wilt archiveren?
-              </p>
-
-              <div className="archive-confirmation-actions">
-                <button
-                  type="button"
-                  className="archive-confirmation-yes"
-                  onClick={() => {
-                    onArchive?.(archiveItem);
-                    setArchiveItem(null);
-                  }}
-                >
-                  Ja
-                </button>
-
-                <button
-                  type="button"
-                  className="archive-confirmation-no"
-                  onClick={() => setArchiveItem(null)}
-                >
-                  Nee, terug
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
+        />
       )}
 
       {deleteItem !== null && (
-        <div
-          className="archive-confirmation-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setDeleteItem(null);
-            }
+        <CrudConfirmationModal
+          variant="delete"
+          onCancel={() => setDeleteItem(null)}
+          onConfirm={() => {
+            onDelete?.(deleteItem);
+            setTableData((currentData) =>
+              currentData.filter((item) => item !== deleteItem)
+            );
+            setDeleteItem(null);
           }}
-        >
-          <section
-            className="archive-confirmation"
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="delete-confirmation-title"
-            aria-describedby="delete-confirmation-description"
-          >
-            <header className="archive-confirmation-header delete-confirmation-header">
-              <h2 id="delete-confirmation-title">Verwijderen</h2>
-            </header>
-
-            <div className="archive-confirmation-content">
-              <p id="delete-confirmation-description">
-                Weet je zeker dat je dit item permanent wilt verwijderen? Deze
-                actie kan niet ongedaan worden gemaakt.
-              </p>
-
-              <div className="archive-confirmation-actions">
-                <button
-                  type="button"
-                  className="delete-confirmation-yes"
-                  onClick={() => {
-                    onDelete?.(deleteItem);
-                    setTableData((currentData) =>
-                      currentData.filter((item) => item !== deleteItem)
-                    );
-                    setDeleteItem(null);
-                  }}
-                >
-                  Ja, verwijderen
-                </button>
-
-                <button
-                  type="button"
-                  className="delete-confirmation-cancel"
-                  onClick={() => setDeleteItem(null)}
-                >
-                  Annuleren
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
+        />
       )}
 
       {restoreItem !== null && (
-        <div
-          className="archive-confirmation-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setRestoreItem(null);
-            }
+        <CrudConfirmationModal
+          variant="restore"
+          onCancel={() => setRestoreItem(null)}
+          onConfirm={() => {
+            onRestore?.(restoreItem);
+            setTableData((currentData) =>
+              currentData.filter((item) => item !== restoreItem)
+            );
+            setRestoreItem(null);
           }}
-        >
-          <section
-            className="archive-confirmation"
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="restore-confirmation-title"
-            aria-describedby="restore-confirmation-description"
-          >
-            <header className="archive-confirmation-header">
-              <h2 id="restore-confirmation-title">Terugzetten</h2>
-            </header>
-
-            <div className="archive-confirmation-content">
-              <p id="restore-confirmation-description">
-                Weet je zeker dat je dit item wilt terugzetten?
-              </p>
-
-              <div className="archive-confirmation-actions">
-                <button
-                  type="button"
-                  className="archive-confirmation-yes"
-                  onClick={() => {
-                    onRestore?.(restoreItem);
-                    setTableData((currentData) =>
-                      currentData.filter((item) => item !== restoreItem)
-                    );
-                    setRestoreItem(null);
-                  }}
-                >
-                  Ja, terugzetten
-                </button>
-
-                <button
-                  type="button"
-                  className="restore-confirmation-cancel"
-                  onClick={() => setRestoreItem(null)}
-                >
-                  Annuleren
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
+        />
       )}
 
       {editItem !== null && (
-        <div
-          className="archive-confirmation-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setEditItem(null);
-            }
+        <CrudEditModal
+          item={editItem}
+          columns={columns}
+          onClose={() => setEditItem(null)}
+          onSave={(updatedItem) => {
+            setTableData((currentData) =>
+              currentData.map((item) =>
+                item === editItem ? updatedItem : item
+              )
+            );
+            onUpdate?.(updatedItem);
+            setEditItem(null);
           }}
-        >
-          <section
-            className="archive-confirmation add-user-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="edit-item-title"
-          >
-            <header className="archive-confirmation-header">
-              <h2 id="edit-item-title">Gegevens bewerken</h2>
-
-              <button
-                type="button"
-                className="add-user-modal-close"
-                onClick={() => setEditItem(null)}
-                aria-label="Sluiten"
-              >
-                <X size={24} />
-              </button>
-            </header>
-
-            <form
-              className="archive-confirmation-content add-user-form"
-              onSubmit={handleUpdateSubmit}
-            >
-              {columns
-                .filter(({ key }) => {
-                  const value = editItem[key];
-                  return typeof value === "string" || typeof value === "number";
-                })
-                .map(({ key, label }) => {
-                  const currentValue = editItem[key];
-                  const isPasswordField = /password|wachtwoord/i.test(key);
-                  const inputType = /email/i.test(key)
-                    ? "email"
-                    : isPasswordField
-                      ? "password"
-                      : "text";
-
-                  return (
-                    <label key={key}>
-                      {label}:
-                      <input
-                        name={key}
-                        type={inputType}
-                        defaultValue={isPasswordField ? "" : String(currentValue)}
-                        placeholder={
-                          isPasswordField
-                            ? "Laat leeg om het wachtwoord te behouden"
-                            : undefined
-                        }
-                        autoComplete={
-                          isPasswordField ? "new-password" : undefined
-                        }
-                        required={!isPasswordField}
-                      />
-                    </label>
-                  );
-                })}
-
-              <button className="add-user-submit" type="submit">
-                Opslaan
-              </button>
-            </form>
-          </section>
-        </div>
+        />
       )}
 
       {/* BOTTOM ADD BUTTON */}
@@ -478,91 +252,14 @@ export default function CrudTable({
         </button>
       )}
 
-      {/* ADD MODAL */}
       {isAddOpen && (
-        <div
-          className="archive-confirmation-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setIsAddOpen(false);
-            }
+        <AddUserModal
+          onClose={() => setIsAddOpen(false)}
+          onSubmit={(item) => {
+            onAdd?.(item);
+            setIsAddOpen(false);
           }}
-        >
-          <section
-            className="archive-confirmation add-user-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="add-user-title"
-          >
-            <header className="archive-confirmation-header">
-              <h2 id="add-user-title">
-                Gebruiker toevoegen
-              </h2>
-
-              <button
-                type="button"
-                className="add-user-modal-close"
-                onClick={() => setIsAddOpen(false)}
-                aria-label="Sluiten"
-              >
-                <X size={24} />
-              </button>
-            </header>
-
-            <form
-              className="archive-confirmation-content add-user-form"
-              onSubmit={handleAddSubmit}
-            >
-              <label>
-                Naam gebruiker:
-                <input
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                />
-              </label>
-
-              <label>
-                Email:
-                <input
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                />
-              </label>
-
-              <label>
-                Wachtwoord:
-                <input
-                  name="password"
-                  type="password"
-                  autoComplete="new-password"
-                  required
-                />
-              </label>
-
-              <label>
-                Rol:
-                <select name="role" defaultValue="" required>
-                  <option value="" disabled>
-                    Kies een rol
-                  </option>
-                  <option value="Admin">Admin</option>
-                  <option value="Beheerder">Beheerder</option>
-                </select>
-              </label>
-
-              <button
-                className="add-user-submit"
-                type="submit"
-              >
-                Toevoegen
-              </button>
-            </form>
-          </section>
-        </div>
+        />
       )}
 
     </div>
