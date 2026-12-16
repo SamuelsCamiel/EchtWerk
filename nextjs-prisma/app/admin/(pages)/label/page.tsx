@@ -1,35 +1,24 @@
-import { redirect } from "next/navigation";
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
 import CrudTable from "@/app/components/CrudTable";
+import { prisma } from "@/lib/prisma";
 
 export const instant = false;
 
 export default async function Backend() {
-  // Temporary column definitions
   const columns = [
     { label: "Naam", key: "name" },
-    { label: "Email", key: "email" },
-    { label: "Wachtwoord", key: "wachtwoord" },
-    { label: "Rol", key: "role" },
+    { label: "Kleur", key: "color" },
   ];
 
-  // Temporary example data
-  const data = [
-    {
-      id: 1,
-      name: "Jan",
-      email: "jan@test.nl",
-      wachtwoord: "#fh6bnbr00weviwrb3nrf",
-      role: "Admin",
-    },
-    {
-      id: 2,
-      name: "Piet",
-      email: "piet@test.nl",
-      wachtwoord: "&$#HTNjrhbe489*3",
-      role: "Administrator",
-    },
-  ];
+  const labels = await prisma.label.findMany({
+    where: { archivedAt: null },
+    select: { id: true, LabelName: true, LabelColor: true },
+  });
+  const data = labels.map(({ id, LabelName, LabelColor }) => ({
+    id,
+    name: LabelName,
+    color: LabelColor,
+  }));
 
   return (
     <main className="admin-layout">
@@ -38,9 +27,10 @@ export default async function Backend() {
 
       <div className="admin-content">
         <CrudTable
-          title="Opleidingen"
+          title="Labels"
           columns={columns}
           data={data}
+          showAddButtons
           navigationLinks={[
             {
               label: "Opleidingen",

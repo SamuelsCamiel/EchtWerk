@@ -1,43 +1,39 @@
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
 import CrudTable from "@/app/components/CrudTable";
+import { prisma } from "@/lib/prisma";
 
 export const instant = false;
 
 export default async function Backend() {
-  // Kolommen
   const columns = [
-    { label: "Naam", key: "name" },
-    { label: "Email", key: "email" },
-    { label: "Wachtwoord", key: "wachtwoord" },
-    { label: "Rol", key: "role" },
+    { label: "Pinpoint", key: "title" },
+    { label: "Omschrijving", key: "description" },
+    { label: "Student", key: "student" },
+    { label: "Opleiding", key: "course" },
+    { label: "Label", key: "label" },
   ];
 
-  // Tijdelijke voorbeelddata
-  const data = [
-    {
-      id: 1,
-      name: "Jan",
-      email: "jan@test.nl",
-      wachtwoord: "********",
-      role: "Admin",
+  const pinPoints = await prisma.pinPoints.findMany({
+    where: { archivedAt: { not: null } },
+    select: {
+      id: true,
+      Title: true,
+      Description: true,
+      StudentName: true,
+      course: { select: { FilterName: true } },
+      label: { select: { LabelName: true } },
     },
-    {
-      id: 2,
-      name: "Piet",
-      email: "piet@test.nl",
-      wachtwoord: "********",
-      role: "Administrator",
-    },
-  ];
-
-  // Tijdelijke functies
-  const handleRestore = (item: { id?: number | string }) => {
-    console.log("Admin terugzetten:", item.id);
-  };
-
-  const handleDelete = (item: { id?: number | string }) => {
-    console.log("Admin verwijderen:", item.id);
-  };
+  });
+  const data = pinPoints.map(
+    ({ id, Title, Description, StudentName, course, label }) => ({
+      id,
+      title: Title,
+      description: Description,
+      student: StudentName,
+      course: course.FilterName,
+      label: label.LabelName,
+    }),
+  );
 
   return (
     <main className="admin-layout">
@@ -45,7 +41,7 @@ export default async function Backend() {
 
       <div className="admin-content">
         <CrudTable
-          title="Admin archief"
+          title="Pinpoints archief"
           columns={columns}
           data={data}
           actionMode="archive"

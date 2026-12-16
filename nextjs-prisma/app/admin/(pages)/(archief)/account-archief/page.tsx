@@ -1,43 +1,31 @@
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
 import CrudTable from "@/app/components/CrudTable";
+import { prisma } from "@/lib/prisma";
 
 export const instant = false;
 
 export default async function Backend() {
-  // Kolommen
   const columns = [
     { label: "Naam", key: "name" },
     { label: "Email", key: "email" },
-    { label: "Wachtwoord", key: "wachtwoord" },
     { label: "Rol", key: "role" },
   ];
 
-  // Tijdelijke voorbeelddata
-  const data = [
-    {
-      id: 1,
-      name: "Jan",
-      email: "jan@test.nl",
-      wachtwoord: "********",
-      role: "Admin",
+  const accounts = await prisma.account.findMany({
+    where: { archivedAt: { not: null } },
+    select: {
+      id: true,
+      Username: true,
+      Email: true,
+      permissions: { select: { PermissionsDesc: true } },
     },
-    {
-      id: 2,
-      name: "Piet",
-      email: "piet@test.nl",
-      wachtwoord: "********",
-      role: "Administrator",
-    },
-  ];
-
-  // Tijdelijke functies
-  const handleRestore = (item: { id?: number | string }) => {
-    console.log("Admin terugzetten:", item.id);
-  };
-
-  const handleDelete = (item: { id?: number | string }) => {
-    console.log("Admin verwijderen:", item.id);
-  };
+  });
+  const data = accounts.map(({ id, Username, Email, permissions }) => ({
+    id,
+    name: Username,
+    email: Email,
+    role: permissions.PermissionsDesc,
+  }));
 
   return (
     <main className="admin-layout">
