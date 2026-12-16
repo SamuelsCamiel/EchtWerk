@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
 import CrudTable from "@/app/components/CrudTable";
 import { prisma } from "@/lib/prisma";
@@ -5,6 +6,8 @@ import { prisma } from "@/lib/prisma";
 export const instant = false;
 
 export default async function Backend() {
+  await connection();
+
   const columns = [
     { label: "Naam", key: "name" },
     { label: "Kleur", key: "color" },

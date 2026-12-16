@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { io } from "next/cache";
+import { connection } from "next/server";
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
 import CrudTable from "@/app/components/CrudTable";
 import { prisma } from "@/lib/prisma";
@@ -28,7 +28,8 @@ export default function Backend() {
 }
 
 async function PinPointsTable() {
-  await io();
+  await connection();
+
   const pinPoints = await prisma.pinPoints.findMany({
     where: { archivedAt: null },
     select: {
