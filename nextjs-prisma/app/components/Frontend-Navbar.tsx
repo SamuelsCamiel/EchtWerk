@@ -3,17 +3,13 @@
 
 import { useState, type CSSProperties } from "react";
 import "../Styling/Frontend.Navbar.css";
-import type {
-  Locale,
-  LocalizedText,
-  Translations,
-} from "../translations";
+import type { Translations } from "../translations";
 import { LoginModal } from "./Login-Modal";
 
 // Filter data received from the backend
 export interface FilterItem {
   id: number | string;
-  name: LocalizedText;
+  name: string;
   color: string;
 }
 
@@ -21,7 +17,6 @@ export interface FilterItem {
 interface FrontendNavbarProps {
   opleidingen: FilterItem[];
   labels: FilterItem[];
-  locale: Locale;
   messages: Translations;
   isMenuOpen: boolean;
   onMenuOpenChange: (isOpen: boolean) => void;
@@ -34,7 +29,6 @@ type FilterTab = "opleidingen" | "labels";
 export function Frontend_Navbar({
   opleidingen,
   labels,
-  locale,
   messages,
   isMenuOpen,
   onMenuOpenChange,
@@ -216,7 +210,7 @@ export function Frontend_Navbar({
                   />
 
                   <span className="Frontend_Navbar_FilterName">
-                    {filter.name[locale]}
+                    {filter.name}
                   </span>
                 </label>
               ))

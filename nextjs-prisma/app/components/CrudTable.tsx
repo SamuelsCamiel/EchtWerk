@@ -9,6 +9,8 @@ import {
   Trash2,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { CrudConfirmationModal } from "./CrudConfirmationModal";
+import { CrudEditModal } from "./CrudEditModal";
 import "../Styling/crud-table.css";
 
 interface CrudTableRow extends Record<string, ReactNode> {
@@ -55,6 +57,10 @@ export default function CrudTable({
   navigationLinks = [],
 }: CrudTableProps) {
   const [archiveItem, setArchiveItem] = useState<CrudTableRow | null>(null);
+  const [tableData, setTableData] = useState(data);
+  const [deleteItem, setDeleteItem] = useState<CrudTableRow | null>(null);
+  const [editItem, setEditItem] = useState<CrudTableRow | null>(null);
+  const [restoreItem, setRestoreItem] = useState<CrudTableRow | null>(null);
 
   return (
     <div className="crud-container">
@@ -100,7 +106,7 @@ export default function CrudTable({
           </thead>
 
           <tbody>
-            {data.map((item, index) => (
+            {tableData.map((item, index) => (
               <tr key={item.id ?? index}>
                 {columns.map((column, colIndex) => (
                   <td key={colIndex}>
@@ -115,7 +121,7 @@ export default function CrudTable({
                     <>
                       <button
                         className="crud-update"
-                        onClick={() => onUpdate?.(item)}
+                        onClick={() => setEditItem(item)}
                         title="Bewerken"
                         aria-label="Bewerken"
                       >
@@ -137,7 +143,7 @@ export default function CrudTable({
                     <>
                       <button
                         className="crud-restore"
-                        onClick={() => onRestore?.(item)}
+                        onClick={() => setRestoreItem(item)}
                         title="Terugzetten"
                         aria-label="Terugzetten"
                       >
@@ -146,7 +152,7 @@ export default function CrudTable({
 
                       <button
                         className="crud-delete"
-                        onClick={() => onDelete?.(item)}
+                        onClick={() => setDeleteItem(item)}
                         title="Verwijderen"
                         aria-label="Verwijderen"
                       >
@@ -159,7 +165,7 @@ export default function CrudTable({
               </tr>
             ))}
 
-            {data.length === 0 && (
+            {tableData.length === 0 && (
               <tr>
                 <td colSpan={columns.length + 1}>
                   Geen gegevens gevonden.
@@ -170,57 +176,60 @@ export default function CrudTable({
         </table>
       </div>
 
-      {/* ARCHIVE CONFIRMATION */}
       {archiveItem !== null && (
-        <div
-          className="archive-confirmation-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setArchiveItem(null);
-            }
+        <CrudConfirmationModal
+          variant="archive"
+          onCancel={() => setArchiveItem(null)}
+          onConfirm={() => {
+            onArchive?.(archiveItem);
+            setArchiveItem(null);
           }}
-        >
-          <section
-            className="archive-confirmation"
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="archive-confirmation-title"
-            aria-describedby="archive-confirmation-description"
-          >
-            <header className="archive-confirmation-header">
-              <h2 id="archive-confirmation-title">
-                Archiveren
-              </h2>
-            </header>
+        />
+      )}
 
-            <div className="archive-confirmation-content">
-              <p id="archive-confirmation-description">
-                Weet je zeker dat je dit wilt archiveren?
-              </p>
+      {deleteItem !== null && (
+        <CrudConfirmationModal
+          variant="delete"
+          onCancel={() => setDeleteItem(null)}
+          onConfirm={() => {
+            onDelete?.(deleteItem);
+            setTableData((currentData) =>
+              currentData.filter((item) => item !== deleteItem)
+            );
+            setDeleteItem(null);
+          }}
+        />
+      )}
 
-              <div className="archive-confirmation-actions">
-                <button
-                  type="button"
-                  className="archive-confirmation-yes"
-                  onClick={() => {
-                    onArchive?.(archiveItem);
-                    setArchiveItem(null);
-                  }}
-                >
-                  Ja
-                </button>
+      {restoreItem !== null && (
+        <CrudConfirmationModal
+          variant="restore"
+          onCancel={() => setRestoreItem(null)}
+          onConfirm={() => {
+            onRestore?.(restoreItem);
+            setTableData((currentData) =>
+              currentData.filter((item) => item !== restoreItem)
+            );
+            setRestoreItem(null);
+          }}
+        />
+      )}
 
-                <button
-                  type="button"
-                  className="archive-confirmation-no"
-                  onClick={() => setArchiveItem(null)}
-                >
-                  Nee, terug
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
+      {editItem !== null && (
+        <CrudEditModal
+          item={editItem}
+          columns={columns}
+          onClose={() => setEditItem(null)}
+          onSave={(updatedItem) => {
+            setTableData((currentData) =>
+              currentData.map((item) =>
+                item === editItem ? updatedItem : item
+              )
+            );
+            onUpdate?.(updatedItem);
+            setEditItem(null);
+          }}
+        />
       )}
 
       {showAddButtons && (
