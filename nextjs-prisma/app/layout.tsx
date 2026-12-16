@@ -1,6 +1,23 @@
 
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const nimbusSans = localFont({
+  src: [
+    { path: "./fonts/nimbus-sans-regular.otf", weight: "400" },
+    { path: "./fonts/nimbus-sans-bold.otf", weight: "700" },
+  ],
+  variable: "--font-nimbus-sans",
+  display: "swap",
+});
+
+const sequelBlack = localFont({
+  src: "./fonts/sequel100-black-105.ttf",
+  variable: "--font-sequel-black",
+  weight: "900",
+  display: "swap",
+});
 
 // ========================================
 // PAGE METADATA
@@ -24,7 +41,10 @@ export default function RootLayout({
   children,
 }: RootLayoutProps) {
   return (
-    <html lang="nl">
+    <html
+      lang="nl"
+      className={`${nimbusSans.variable} ${sequelBlack.variable}`}
+    >
       <head>
         {/* Optimize connection to the MapLibre tile server */}
         <link

@@ -18,7 +18,13 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project uses [`next/font/local`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to load its local font files.
+
+## Font credits
+
+- **Nimbus Sans Regular** — © 2006, 2010 (URW)++ Design & Development.
+- **Nimbus Sans Bold** — © 2014 (URW)++ Design & Development.
+- **Sequel100Black-105** — © 2017 Oliver Jeschke, OGJ Type Design.
 
 ## Learn More
 

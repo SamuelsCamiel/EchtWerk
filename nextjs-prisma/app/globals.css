@@ -1,29 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Sequel Black";
-  src: local("Sequel Sans Black"), local("Sequel Sans Heavy"), local("Sequel");
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Nimbus Sans";
-  src: local("Nimbus Sans"), local("Nimbus Sans L"), local("NimbusSans-Regular");
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Nimbus Sans";
-  src: local("Nimbus Sans Black"), local("Nimbus Sans Bold"), local("Nimbus Sans L Bold");
-  font-style: normal;
-  font-weight: 800 900;
-  font-display: swap;
-}
-
 :root {
   /* COLORS */
   --primary: #000000;
@@ -34,14 +10,17 @@
   --red: #ff0000;
 
   /* FONTS */
-  --font-primary: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-heading: "Sequel Black", "Arial Black", Arial, sans-serif;
-  --font-bold: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-primary: var(--font-nimbus-sans, "Nimbus Sans"), "Helvetica Neue", Arial,
+    sans-serif;
+  --font-heading: var(--font-sequel-black, "Sequel Black"), "Arial Black", Arial,
+    sans-serif;
+  --font-bold: var(--font-nimbus-sans, "Nimbus Sans"), "Helvetica Neue", Arial,
+    sans-serif;
+  --font-body: var(--font-nimbus-sans, "Nimbus Sans"), "Helvetica Neue", Arial,
+    sans-serif;
   --font-arial: Arial, "Helvetica Neue", sans-serif;
-  --font-extended: "Sequel Black", "Arial Black", Arial, sans-serif;
-  --font-condensed: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
-
+  --font-extended: var(--font-sequel-black, "Sequel Black"), "Arial Black",
+    Arial, sans-serif;
   /* SPACING */
   --spacing-small: 8px;
   --spacing-medium: 16px;
@@ -64,6 +43,7 @@ body {
 
 body {
   font-family: var(--font-primary);
+  font-size: 18px;
   background: var(--primary);
 }
 
@@ -88,7 +68,7 @@ h4,
 h5,
 h6 {
   font-family: var(--font-bold);
-  font-weight: 900;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
