@@ -45,7 +45,8 @@ const MapView = dynamic(
 );
 
 export default function HomePage() {
-  const [locale, setLocale] = useState<Locale>("nl");
+  const locale: Locale = "nl";
+  const [selectedLanguage, setSelectedLanguage] = useState<"nl" | "en">("nl");
   const [zoom, setZoom] = useState(12);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [resetKey, setResetKey] = useState(0);
@@ -62,10 +63,6 @@ export default function HomePage() {
     mapAtStartRef.current = true;
     setResetKey((currentKey) => currentKey + 1);
   }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
 
   useEffect(() => {
     let idleTimeout: ReturnType<typeof setTimeout>;
@@ -142,7 +139,6 @@ export default function HomePage() {
           key={resetKey}
           opleidingen={opleidingen}
           labels={labels}
-          locale={locale}
           messages={messages}
           isMenuOpen={isMenuOpen}
           onMenuOpenChange={setIsMenuOpen}
@@ -170,8 +166,8 @@ export default function HomePage() {
               <button
                 type="button"
                 className="Language_Switcher_Button"
-                aria-pressed={locale === "nl"}
-                onClick={() => setLocale("nl")}
+                aria-pressed={selectedLanguage === "nl"}
+                onClick={() => setSelectedLanguage("nl")}
               >
                 <Image
                   src="/flag-nl.svg"
@@ -185,8 +181,8 @@ export default function HomePage() {
               <button
                 type="button"
                 className="Language_Switcher_Button"
-                aria-pressed={locale === "en"}
-                onClick={() => setLocale("en")}
+                aria-pressed={selectedLanguage === "en"}
+                onClick={() => setSelectedLanguage("en")}
               >
                 <Image
                   src="/flag-uk.svg"
