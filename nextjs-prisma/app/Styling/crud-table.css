@@ -1,0 +1,272 @@
+
+/* ========================================
+   CRUD CONTAINER
+======================================== */
+
+.crud-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-medium);
+  padding: var(--spacing-large);
+  box-sizing: border-box;
+
+  color: var(--white);
+  font-family: var(--font-primary);
+}
+
+/* ========================================
+   HEADER: CENTERED TITLE + ADD BUTTON
+======================================== */
+
+.crud-header {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-medium);
+}
+
+.crud-title {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4vw, 60px);
+  font-weight: 400;
+  margin: 0;
+  text-align: center;
+  color: var(--white);
+}
+
+/* ========================================
+   TOP ADD BUTTON: GREY CIRCLE
+======================================== */
+
+.crud-add-top {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  background: #666666;
+  color: var(--white);
+
+  transition: all 0.2s ease;
+}
+
+.crud-add-top:hover {
+  background: #888888;
+  transform: scale(1.08);
+}
+
+/* ========================================
+   TABLE WRAPPER
+======================================== */
+
+.crud-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: var(--primary);
+}
+
+/* ========================================
+   TABLE
+======================================== */
+
+.crud-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--primary);
+}
+
+/* TABLE HEADERS */
+
+.crud-table th {
+  text-align: left;
+  padding: var(--spacing-medium);
+
+  background: var(--secondary);
+  color: var(--glr-green);
+
+  font-family: var(--font-bold);
+  font-size: 14px;
+  font-weight: 400;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+/* TABLE CELLS */
+
+.crud-table td {
+  padding: 13px var(--spacing-medium);
+
+  color: var(--white);
+  font-family: var(--font-primary);
+  font-size: 14px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.crud-table tbody tr {
+  height: 45px;
+  transition: background 0.2s ease;
+}
+
+.crud-table tbody tr:hover {
+  background: #222222;
+}
+
+.crud-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.crud-actions {
+  text-align: center;
+  vertical-align: middle;
+  padding: 5px 12px;
+}
+
+.crud-actions button {
+  width: 34px;
+  height: 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+
+  margin: 0 4px;
+  padding: 0;
+
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+/* UPDATE */
+
+.crud-update {
+  background: var(--glr-green);
+  color: var(--primary);
+}
+
+.crud-update:hover {
+  background: var(--white);
+}
+
+/* ARCHIVE */
+
+.crud-archive {
+  background: #FDE474;
+  color: var(--primary);
+}
+
+.crud-archive:hover {
+  background: #E8CA4F;
+}
+
+/* ========================================
+   BOTTOM ADD BUTTON
+======================================== */
+
+.crud-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 18px;
+  min-height: 42px;
+
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+
+  background: var(--glr-green);
+  color: var(--white);
+
+  font-family: var(--font-bold);
+  font-size: 14px;
+
+  transition: all 0.2s ease;
+}
+
+.crud-add:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+.crud-add-bottom {
+  align-self: flex-start;
+}
+
+/* ========================================
+   KEYBOARD FOCUS
+======================================== */
+
+.crud-actions button:focus-visible,
+.crud-add:focus-visible,
+.crud-add-top:focus-visible {
+  outline: 2px solid var(--glr-green);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .crud-container {
+    padding: var(--spacing-medium);
+  }
+
+  .crud-title {
+    font-size: 36px;
+  }
+
+  .crud-table th,
+  .crud-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .crud-container {
+    padding: var(--spacing-small);
+  }
+
+  .crud-title {
+    font-size: 28px;
+  }
+
+  .crud-add-top {
+    width: 44px;
+    height: 44px;
+  }
+
+  .crud-actions {
+    gap: 5px;
+  }
+
+  .crud-actions button {
+    width: 30px;
+    height: 30px;
+  }
+}

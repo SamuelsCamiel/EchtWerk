@@ -229,6 +229,20 @@ main {
   color: var(--white);
 }
 
+/* ADMIN LAYOUT */
+
+.admin-layout {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.admin-content {
+  margin-left: max(15vw, 220px);
+  width: calc(100% - max(15vw, 220px));
+  padding: 40px;
+  box-sizing: border-box;
+}
+
 @media (max-width: 1200px) {
   .Home_Layout {
     padding-left: 220px;
