@@ -37,6 +37,8 @@ model PinPoints {
   ShortDesc   String @db.VarChar(191)
   CompName    String @db.VarChar(191)
   StudentName String @db.VarChar(191)
+  latitude    Float?
+  longitude   Float?
   accountId   Int    @unique
   courseId    Int    @unique
   labelId     Int    @unique
