@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, X } from "lucide-react";
@@ -21,6 +21,14 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
   const [notice, setNotice] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  const handleClose = useCallback(() => {
+    setIdentifier("");
+    setPassword("");
+    setNotice("");
+    setShowPassword(false);
+    onClose();
+  }, [onClose]);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -30,15 +38,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
-
-  const handleClose = () => {
-    setIdentifier("");
-    setPassword("");
-    setNotice("");
-    setShowPassword(false);
-    onClose();
-  };
+  }, [handleClose, isOpen]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

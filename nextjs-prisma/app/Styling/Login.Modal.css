@@ -122,6 +122,35 @@
   line-height: 1.5;
 }
 
+.Idle_Reset_Modal .Login_Modal_Content {
+  text-align: center;
+}
+
+.Idle_Reset_Modal .Login_Modal_Description {
+  margin-bottom: 16px;
+}
+
+.Idle_Reset_Prompt {
+  margin: 0 0 8px;
+  font-family: var(--font-bold);
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.Idle_Reset_Label {
+  color: var(--glr-green);
+}
+
+.Idle_Reset_Countdown {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 10vw, 64px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
 .Login_Modal_Content form {
   display: flex;
   flex-direction: column;

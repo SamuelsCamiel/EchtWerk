@@ -25,6 +25,8 @@ interface FrontendNavbarProps {
   messages: Translations;
   isMenuOpen: boolean;
   onMenuOpenChange: (isOpen: boolean) => void;
+  onFilterSelectionChange: (hasSelectedFilters: boolean) => void;
+  onResetAll: () => void;
 }
 
 type FilterTab = "opleidingen" | "labels";
@@ -36,6 +38,8 @@ export function Frontend_Navbar({
   messages,
   isMenuOpen,
   onMenuOpenChange,
+  onFilterSelectionChange,
+  onResetAll,
 }: FrontendNavbarProps) {
   const [activeTab, setActiveTab] =
     useState<FilterTab>("opleidingen");
@@ -65,9 +69,17 @@ export function Frontend_Navbar({
         : [...previous, id];
 
     if (isOpleidingen) {
-      setSelectedOpleidingen(updateSelection);
+      const nextSelection = updateSelection(selectedOpleidingen);
+      setSelectedOpleidingen(nextSelection);
+      onFilterSelectionChange(
+        nextSelection.length > 0 || selectedLabels.length > 0
+      );
     } else {
-      setSelectedLabels(updateSelection);
+      const nextSelection = updateSelection(selectedLabels);
+      setSelectedLabels(nextSelection);
+      onFilterSelectionChange(
+        nextSelection.length > 0 || selectedOpleidingen.length > 0
+      );
     }
   };
 
@@ -75,6 +87,7 @@ export function Frontend_Navbar({
   const resetFilters = () => {
     setSelectedOpleidingen([]);
     setSelectedLabels([]);
+    onFilterSelectionChange(false);
   };
 
   return (
@@ -206,13 +219,22 @@ export function Frontend_Navbar({
           </div>
 
           {/* RESET BUTTON */}
-          <button
-            className="Frontend_Navbar_Reset"
-            onClick={resetFilters}
-            type="button"
-          >
-            {messages.resetFilters}
-          </button>
+          <div className="Frontend_Navbar_ResetButtons">
+            <button
+              className="Frontend_Navbar_Reset"
+              onClick={resetFilters}
+              type="button"
+            >
+              {messages.resetFilters}
+            </button>
+            <button
+              className="Frontend_Navbar_Reset Frontend_Navbar_ResetAll"
+              onClick={onResetAll}
+              type="button"
+            >
+              {messages.resetMapAndFilters}
+            </button>
+          </div>
         </section>
 
         {/* FOOTER */}
