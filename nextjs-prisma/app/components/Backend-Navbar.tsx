@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: 'Pinpoints', href: '/admin/pinpoints' },
   { label: 'Filters', href: '/admin/opleidingen' },
   { label: 'Admin overview', href: '/admin/adminoverview' },
-  { label: 'Archief', href: '/admin/archief/pinpoints' },
+  { label: 'Archief', href: '/admin/pinpoints-archief' },
 ];
 
 export function BackendNavbar() {
