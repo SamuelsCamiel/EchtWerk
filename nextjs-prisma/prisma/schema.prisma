@@ -30,20 +30,17 @@ model Permissions {
 }
 
 model PinPoints {
-  id          Int       @id @default(autoincrement())
-  Title       String    @db.VarChar(191)
-  Description String    @db.VarChar(191)
-  ShortDesc   String    @db.VarChar(191)
-  CompName    String    @db.VarChar(191)
-  StudentName String    @db.VarChar(191)
-  archivedAt  DateTime?
-  langitude 
-  longitude
-  accountId   Int
-  courseId    Int
-  labelId     Int
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id          Int    @id @default(autoincrement())
+  Title       String @db.VarChar(191)
+  Description String @db.VarChar(191)
+  ShortDesc   String @db.VarChar(191)
+  CompName    String @db.VarChar(191)
+  StudentName String @db.VarChar(191)
+  latitude    Float?
+  longitude   Float?
+  accountId   Int    @unique
+  courseId    Int    @unique
+  labelId     Int    @unique
 
   account Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   course  Course  @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)

@@ -10,39 +10,31 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAdmin();
-  if (!auth.ok) return auth.response;
-
-  const body = await readBody(request);
-  if (
-    !body ||
-    !isNonEmptyString(body.Title) ||
-    !isNonEmptyString(body.Description) ||
-    !isNonEmptyString(body.ShortDesc) ||
-    !isNonEmptyString(body.CompName) ||
-    !isNonEmptyString(body.StudentName)
-  ) {
-    return json({ error: "Alle pinpoint-velden zijn verplicht." }, 400);
-  }
-  const courseId = Number(body.courseId);
-  const labelId = Number(body.labelId);
-  if (
-    !Number.isInteger(courseId) ||
-    courseId <= 0 ||
-    !Number.isInteger(labelId) ||
-    labelId <= 0
-  ) {
-    return json({ error: "Kies een geldige opleiding en een geldig label." }, 400);
-  }
-
-  const pinpoint = await prisma.pinPoints.create({
+  // Parse the request body
+  const body = await request.json();
+  const {
+    Title,
+    Description,
+    ShortDesc,
+    CompName,
+    StudentName,
+    latitude,
+    longitude,
+    accountId,
+    courseId,
+    labelId,
+  } = body;
+ 
+  const newPinpoint = await prisma.pinPoints.create({
     data: {
-      Title: body.Title.trim(),
-      Description: body.Description.trim(),
-      ShortDesc: body.ShortDesc.trim(),
-      CompName: body.CompName.trim(),
-      StudentName: body.StudentName.trim(),
-      accountId: Number(auth.session.user.id),
+      Title,
+      Description,
+      ShortDesc,
+      CompName,
+      StudentName,
+      latitude,
+      longitude,
+      accountId,
       courseId,
       labelId,
     },
