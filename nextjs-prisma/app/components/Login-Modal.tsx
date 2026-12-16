@@ -59,8 +59,8 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
       }
 
       handleClose();
-      router.push("/admin");
-      router.refresh();
+      router.replace("/admin/pinpoints");
+router.refresh();
     } catch {
       setNotice("Er is iets misgegaan. Probeer het opnieuw.");
     } finally {
