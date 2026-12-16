@@ -37,18 +37,27 @@ model PinPoints {
   ShortDesc   String @db.VarChar(191)
   CompName    String @db.VarChar(191)
   StudentName String @db.VarChar(191)
-  Course      String @db.VarChar(191)
   accountId   Int    @unique
   courseId    Int    @unique
+  labelId     Int    @unique
 
   account Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   course  Course  @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  label   Label   @relation(fields: [labelId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 }
 
 model Course {
   id          Int    @id @default(autoincrement())
   FilterColor String @db.VarChar(191)
   FilterName  String @db.VarChar(191)
+  accountId   Int    @unique
+  pinPoints PinPoints?
+}
+
+model Label {
+  id          Int    @id @default(autoincrement())
+  LabelColor String @db.VarChar(191)
+  LabelName  String @db.VarChar(191)
   accountId   Int    @unique
   pinPoints PinPoints?
 }

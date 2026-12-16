@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma"
  
 export async function GET(request: Request) {
-  const course = await prisma.Course.findMany();
+  const course = await prisma.course.findMany();
   return new Response(JSON.stringify(course), {
     status: 200,
     headers: { 'Content-Type': 'application/json' }
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   accountId
   } = body;
  
-  const newFilter = await prisma.Course.create({
+  const newCourse = await prisma.course.create({
     data: {
   FilterColor,
   FilterName,
