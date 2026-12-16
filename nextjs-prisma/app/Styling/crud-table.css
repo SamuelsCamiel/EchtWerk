@@ -231,6 +231,7 @@
 }
 
 .archive-confirmation {
+  position: relative;
   width: 100%;
   max-width: 440px;
   overflow: hidden;
@@ -260,9 +261,107 @@
   text-transform: uppercase;
 }
 
+.add-user-modal .archive-confirmation-header {
+  padding-right: 60px;
+  padding-left: 60px;
+}
+
+.add-user-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  background: var(--primary);
+  color: var(--white);
+  border: 1px solid var(--secondary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.add-user-modal-close:hover {
+  color: var(--glr-green);
+  border-color: var(--glr-green);
+}
+
+.add-user-modal-close:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
 .archive-confirmation-content {
   padding: 28px;
   text-align: center;
+}
+
+.add-user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.add-user-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.add-user-form input,
+.add-user-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+
+  background: #171717;
+  color: var(--white);
+  border: 1px solid var(--secondary);
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 14px;
+}
+
+.add-user-form input:focus,
+.add-user-form select:focus {
+  outline: 2px solid var(--glr-green);
+  outline-offset: 2px;
+}
+
+.add-user-submit {
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 11px 18px;
+
+  background: var(--glr-green);
+  color: var(--primary);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: var(--font-bold);
+  font-size: 14px;
+  font-weight: 700;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.add-user-submit:hover {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+}
+
+.add-user-submit:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
 }
 
 .archive-confirmation-content p {
