@@ -1,8 +1,23 @@
 
 "use client";
 
+import { useState } from "react";
 import { Pencil, Archive, Plus } from "lucide-react";
+import type { ReactNode } from "react";
 import "../Styling/crud-table.css";
+
+interface CrudTableRow extends Record<string, ReactNode> {
+  id?: number | string;
+}
+
+interface CrudTableProps {
+  title: string;
+  columns?: { label: string; key: string }[];
+  data?: CrudTableRow[];
+  onUpdate?: (item: CrudTableRow) => void;
+  onArchive?: (item: CrudTableRow) => void;
+  onAdd?: () => void;
+}
 
 export default function CrudTable({
   title,
@@ -11,7 +26,9 @@ export default function CrudTable({
   onUpdate,
   onArchive,
   onAdd,
-}: any) {
+}: CrudTableProps) {
+  const [archiveItem, setArchiveItem] = useState<CrudTableRow | null>(null);
+
   return (
     <div className="crud-container">
 
@@ -35,7 +52,7 @@ export default function CrudTable({
 
           <thead>
             <tr>
-              {columns.map((column: any, index: number) => (
+              {columns.map((column, index) => (
                 <th key={index}>{column.label}</th>
               ))}
 
@@ -44,10 +61,10 @@ export default function CrudTable({
           </thead>
 
           <tbody>
-            {data.map((item: any, index: number) => (
+            {data.map((item, index) => (
               <tr key={item.id ?? index}>
 
-                {columns.map((column: any, colIndex: number) => (
+                {columns.map((column, colIndex) => (
                   <td key={colIndex}>
                     {item[column.key]}
                   </td>
@@ -65,7 +82,7 @@ export default function CrudTable({
 
                   <button
                     className="crud-archive"
-                    onClick={() => onArchive?.(item)}
+                    onClick={() => setArchiveItem(item)}
                     title="Archive"
                     aria-label="Archive"
                   >
@@ -86,6 +103,55 @@ export default function CrudTable({
 
         </table>
       </div>
+
+      {archiveItem !== null && (
+        <div
+          className="archive-confirmation-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setArchiveItem(null);
+            }
+          }}
+        >
+          <section
+            className="archive-confirmation"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="archive-confirmation-title"
+            aria-describedby="archive-confirmation-description"
+          >
+            <header className="archive-confirmation-header">
+              <h2 id="archive-confirmation-title">Archiveren</h2>
+            </header>
+
+            <div className="archive-confirmation-content">
+              <p id="archive-confirmation-description">
+                Weet je zeker dat je dit wilt archiveren?
+              </p>
+
+              <div className="archive-confirmation-actions">
+                <button
+                  type="button"
+                  className="archive-confirmation-yes"
+                  onClick={() => {
+                    onArchive?.(archiveItem);
+                    setArchiveItem(null);
+                  }}
+                >
+                  Ja
+                </button>
+                <button
+                  type="button"
+                  className="archive-confirmation-no"
+                  onClick={() => setArchiveItem(null)}
+                >
+                  Nee, terug
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
 
       {/* BOTTOM ADD BUTTON */}
       <button
