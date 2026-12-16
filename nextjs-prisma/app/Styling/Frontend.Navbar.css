@@ -36,7 +36,7 @@
 
 .Frontend_Navbar_Header {
   flex-shrink: 0;
-  padding-bottom: 18px;
+  padding-bottom: 10px;
 }
 
 /* LOGO */
@@ -64,7 +64,7 @@
 
 @media (min-width: 769px) {
   .Frontend_Navbar_TopText {
-    padding-top: 40px;
+    padding-top: 20px;
   }
 }
 
@@ -73,14 +73,24 @@
   color: var(--white);
 
   font-family: var(--font-heading);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 900;
   line-height: 1.2;
   text-transform: uppercase;
 }
 
-.Frontend_Navbar_TopText span {
+.Frontend_Navbar_IntroHighlight,
+.Frontend_Navbar_IntroTalent {
   color: var(--glr-green);
+}
+
+.Frontend_Navbar_IntroContinuation {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-bold);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: none;
 }
 
 /* ========================================
@@ -102,9 +112,9 @@
   margin: 0 0 8px;
 
   font-family: var(--font-bold);
-  font-size: 27px;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: none;
 }
 
 /* ========================================
@@ -129,7 +139,7 @@
 
   font-family: var(--font-bold);
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 700;
   text-transform: uppercase;
 
   cursor: pointer;
@@ -252,6 +262,7 @@
   font-family: var(--font-bold);
   font-size: 14px;
   font-weight: 700;
+  text-align: left;
 
   cursor: pointer;
   transition: opacity 0.2s ease;
@@ -264,7 +275,7 @@
 .Frontend_Navbar_ResetButtons {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   width: fit-content;
   max-width: 100%;
 }
@@ -276,7 +287,7 @@
 .Frontend_Navbar_Footer {
   flex-shrink: 0;
 
-  padding: 8px 0;
+  padding: 8px 7px;
   border-top: 2px dashed var(--secondary);
 }
 
@@ -295,6 +306,7 @@
   font-family: var(--font-bold);
   font-size: 14px;
   font-weight: 700;
+  text-align: left;
 
   cursor: pointer;
   transition: opacity 0.2s ease;
@@ -450,7 +462,7 @@
   }
 
   .Frontend_Navbar_Header {
-    padding-top: 104px;
+    padding-top: 84px;
     padding-bottom: 4px;
   }
 
@@ -476,15 +488,15 @@
   .Frontend_Navbar_ResetAll {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     height: 38px;
-    padding: 6px 10px;
+    padding: 6px 12px;
     white-space: nowrap;
+    text-align: left;
   }
 
   .Frontend_Navbar_ResetButtons {
     align-self: flex-start;
-    align-items: stretch;
   }
 
   .Frontend_Navbar_ResetAll {

@@ -98,8 +98,8 @@
   color: var(--glr-green);
 
   font-family: var(--font-bold);
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 700;
 
   border-bottom: 1px solid rgba(255, 255, 255, 0.5);
   white-space: nowrap;
@@ -203,13 +203,14 @@
 
   font-family: var(--font-bold);
   font-size: 14px;
+  font-weight: 700;
 
   transition: all 0.2s ease;
 }
 
 .crud-add:hover {
-  background: var(--white);
-  transform: translateY(-2px);
+  filter: brightness(0.9);
+  transform: translateY(-1px);
 }
 
 .crud-add-bottom {
@@ -257,7 +258,7 @@
 .archive-confirmation-header h2 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 24px;
+  font-size: 22px;
   text-transform: uppercase;
 }
 
@@ -314,6 +315,7 @@
   flex-direction: column;
   gap: 6px;
   color: var(--white);
+  font-family: var(--font-bold);
   font-size: 14px;
   font-weight: 700;
 }
@@ -366,7 +368,7 @@
 
 .archive-confirmation-content p {
   margin: 0;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -438,6 +440,10 @@
   .crud-table td {
     padding: 10px;
     font-size: 13px;
+  }
+
+  .crud-table th {
+    font-size: 15px;
   }
 }
 

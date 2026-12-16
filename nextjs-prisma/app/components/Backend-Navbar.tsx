@@ -4,10 +4,41 @@ import '../Styling/Backend.Navbar.css';
 import { signOut } from "next-auth/react";
 
 const NAV_ITEMS = [
-  { label: 'Pinpoints' },
-  { label: 'Filters' },
-  { label: 'Admin overview' },
-  { label: 'Archief' },
+  {
+    label: 'Pinpoints',
+    description: (
+      <>
+        Bekijk en beheer de <span>pinpoints</span> die op de kaart worden
+        getoond.
+      </>
+    ),
+  },
+  {
+    label: 'Filters',
+    description: (
+      <>
+        Beheer de beschikbare <span>filters</span> voor opleidingen en labels.
+      </>
+    ),
+  },
+  {
+    label: 'Admin overview',
+    description: (
+      <>
+        Bekijk het <span>overzicht</span> van de verschillende onderdelen in de
+        beheeromgeving.
+      </>
+    ),
+  },
+  {
+    label: 'Archief',
+    description: (
+      <>
+        Bekijk items die eerder zijn <span>gearchiveerd</span> en houd het
+        archief overzichtelijk.
+      </>
+    ),
+  },
 ];
 
 export function BackendNavbar() {
@@ -28,10 +59,7 @@ export function BackendNavbar() {
             <button type="button" className="Backend_Navbar_Button">
               {item.label}
             </button>
-            <p className="Backend_Navbar_Text">
-              Jouw <span>creatieve</span> toekomst begint hier! Kies je
-              richting en ontdek welke plek bij jouw <span>talent</span> past.
-            </p>
+            <p className="Backend_Navbar_Text">{item.description}</p>
           </div>
         ))}
       </section>
