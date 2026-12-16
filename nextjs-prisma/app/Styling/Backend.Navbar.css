@@ -111,10 +111,11 @@
   padding: 0 4px;
 
   color: var(--white);
-  font-family: var(--font-heading);
+  font-family: var(--font-bold);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 900;
   line-height: 1.25;
+  text-transform: uppercase;
 }
 
 .Backend_Navbar_Text span {

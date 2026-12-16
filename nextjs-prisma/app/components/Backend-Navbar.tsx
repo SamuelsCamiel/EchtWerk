@@ -2,11 +2,8 @@
 'use client';
 
 import '../Styling/Backend.Navbar.css';
-<<<<<<< Updated upstream
-=======
 import { signOut } from 'next-auth/react';
 import { usePathname, useRouter } from 'next/navigation';
->>>>>>> Stashed changes
 
 const NAV_ITEMS = [
   { label: 'Pinpoints', href: '/admin/pinpoints' },
@@ -57,15 +54,11 @@ export function BackendNavbar() {
 
       {/* FOOTER */}
       <footer className="Backend_Navbar_Footer">
-<<<<<<< Updated upstream
-        <button type="button" onClick={() => {location.href = '/';}} className="Backend_Navbar_Logout">
-=======
         <button
           type="button"
           onClick={() => signOut({ callbackUrl: '/' })}
           className="Backend_Navbar_Logout"
         >
->>>>>>> Stashed changes
           Uitloggen →
         </button>
       </footer>

@@ -62,14 +62,21 @@
   border-top: 2px dashed var(--secondary);
 }
 
+@media (min-width: 769px) {
+  .Frontend_Navbar_TopText {
+    padding-top: 40px;
+  }
+}
+
 .Frontend_Navbar_TopText h1 {
   margin: 0;
   color: var(--white);
 
   font-family: var(--font-heading);
   font-size: 17px;
-  font-weight: 400;
+  font-weight: 900;
   line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .Frontend_Navbar_TopText span {
@@ -94,9 +101,10 @@
 .Frontend_Navbar_Section h2 {
   margin: 0 0 8px;
 
-  font-family: var(--font-condensed);
+  font-family: var(--font-bold);
   font-size: 27px;
   font-weight: 900;
+  text-transform: uppercase;
 }
 
 /* ========================================
@@ -121,7 +129,8 @@
 
   font-family: var(--font-bold);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 900;
+  text-transform: uppercase;
 
   cursor: pointer;
   transition: color 0.2s ease;
@@ -248,6 +257,18 @@
   transition: opacity 0.2s ease;
 }
 
+.Frontend_Navbar_ResetAll {
+  margin-top: 10px;
+}
+
+.Frontend_Navbar_ResetButtons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+}
+
 /* ========================================
    FOOTER
 ======================================== */
@@ -296,4 +317,183 @@
 
 .Frontend_Navbar_FilterItem input:checked::after {
   pointer-events: none;
+}
+
+/* ========================================
+   MOBILE MENU
+======================================== */
+
+.Frontend_Navbar_MobileLogo,
+.Frontend_Navbar_MenuToggle,
+.Frontend_Navbar_Backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .Frontend_Navbar_MobileLogo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1101;
+
+    display: block;
+    width: clamp(133px, calc(35vw + 15px), 175px);
+    padding: 10px 12px;
+
+    background: var(--glr-green);
+    border-radius: 0 0 12px 0;
+  }
+
+  .Frontend_Navbar_MobileLogo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .Frontend_Navbar_MenuToggle {
+    position: fixed;
+    top: 36px;
+    right: 12px;
+    z-index: 1202;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+
+    background: var(--primary);
+    border: 2px solid var(--glr-green);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .Frontend_Navbar_MenuToggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--white);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .Frontend_Navbar_MenuToggle.is-open {
+    background: var(--glr-green);
+    border-color: var(--glr-green);
+  }
+
+  .Frontend_Navbar_MenuToggle.is-open span {
+    background: var(--primary);
+  }
+
+  .Frontend_Navbar_MenuToggle.is-open span:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .Frontend_Navbar_MenuToggle.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .Frontend_Navbar_MenuToggle.is-open span:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .Frontend_Navbar_MenuToggle:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+  }
+
+  .Frontend_Navbar_Backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+
+    background: rgb(0 0 0 / 55%);
+    border: 0;
+  }
+
+  .Frontend_Navbar_Body {
+    top: 0;
+    right: 0;
+    left: auto;
+    z-index: 1001;
+
+    width: min(78vw, 300px);
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    border-right: 0;
+    border-left: 3px solid var(--secondary);
+    border-radius: 24px 0 0 24px;
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  .Frontend_Navbar_Body.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.25s ease;
+  }
+
+  .Frontend_Navbar_Header {
+    padding-top: 104px;
+    padding-bottom: 4px;
+  }
+
+  .Frontend_Navbar_TopImage {
+    display: none;
+  }
+
+  .Frontend_Navbar_TopText {
+    border-top: 0;
+  }
+
+  .Frontend_Navbar_Section {
+    display: flex;
+    flex-direction: column;
+    padding-top: 4px;
+  }
+
+  .Frontend_Navbar_FilterList {
+    flex: 1 0 auto;
+  }
+
+  .Frontend_Navbar_Reset,
+  .Frontend_Navbar_ResetAll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .Frontend_Navbar_ResetButtons {
+    align-self: flex-start;
+    align-items: stretch;
+  }
+
+  .Frontend_Navbar_ResetAll {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
+
+  .Frontend_Navbar_Footer {
+    display: none;
+  }
 }

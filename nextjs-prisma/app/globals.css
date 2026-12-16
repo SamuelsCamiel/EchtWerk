@@ -1,6 +1,28 @@
-/* GOOGLE FONTS (must come before other rules) */
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@900&family=Inter:wght@300;400;700;800&family=Michroma&display=swap");
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Sequel Black";
+  src: local("Sequel Sans Black"), local("Sequel Sans Heavy"), local("Sequel");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nimbus Sans";
+  src: local("Nimbus Sans"), local("Nimbus Sans L"), local("NimbusSans-Regular");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nimbus Sans";
+  src: local("Nimbus Sans Black"), local("Nimbus Sans Bold"), local("Nimbus Sans L Bold");
+  font-style: normal;
+  font-weight: 800 900;
+  font-display: swap;
+}
 
 :root {
   /* COLORS */
@@ -12,11 +34,13 @@
   --red: #ff0000;
 
   /* FONTS */
-  --font-primary: "Inter", sans-serif;
-  --font-heading: "Archivo Black", sans-serif;
-  --font-bold: "Archivo Black", sans-serif;
-  --font-extended: "Michroma", sans-serif;
-  --font-condensed: "Barlow Condensed", sans-serif;
+  --font-primary: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Sequel Black", "Arial Black", Arial, sans-serif;
+  --font-bold: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-arial: Arial, "Helvetica Neue", sans-serif;
+  --font-extended: "Sequel Black", "Arial Black", Arial, sans-serif;
+  --font-condensed: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
 
   /* SPACING */
   --spacing-small: 8px;
@@ -43,6 +67,31 @@ body {
   background: var(--primary);
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-bold);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
 main {
   width: 100%;
   min-height: 100vh;
@@ -67,15 +116,131 @@ main {
   overflow: hidden;
 }
 
-.Map_Container {
+.Map_Frame {
   position: relative;
   flex: 0 0 auto;
 
   width: 80vw;
   height: 94vh;
+}
+
+.Map_Container {
+  position: relative;
+  width: 100%;
+  height: 100%;
 
   overflow: hidden;
   border-radius: 10px;
+}
+
+.Language_Switcher {
+  position: absolute;
+  top: clamp(8px, 2vh, 20px);
+  right: clamp(8px, 2vw, 20px);
+  z-index: 1100;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.Language_Switcher_Button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+
+  background: transparent;
+  border: none;
+  color: var(--white);
+
+  font-family: var(--font-bold);
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.Language_Switcher_Button img {
+  display: block;
+  width: 30px;
+  height: 20px;
+  object-fit: cover;
+  border: 1px solid var(--primary);
+  border-radius: 2px;
+}
+
+.Language_Switcher_Button span {
+  -webkit-text-stroke: 0.75px var(--primary);
+  paint-order: stroke fill;
+}
+
+.Language_Switcher_Button[aria-pressed="true"] {
+  color: var(--glr-green);
+}
+
+.Language_Switcher_Button:focus-visible {
+  outline: 2px solid var(--glr-green);
+  outline-offset: 3px;
+}
+
+@media (min-width: 769px) {
+  .Language_Switcher_Button {
+    gap: 4px;
+    padding: 6px 8px;
+    font-size: 17px;
+  }
+
+  .Language_Switcher_Button img {
+    width: 36px;
+    height: 24px;
+  }
+}
+
+.Echtwerk_SiteLink {
+  position: fixed;
+  bottom: calc(clamp(8px, 2vh, 20px) - 10px);
+  left: 50%;
+  z-index: 1001;
+
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: calc(100vw - 24px);
+  color: var(--white);
+  white-space: nowrap;
+
+  font-family: var(--font-bold);
+  font-size: clamp(11px, 1.1vw, 14px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.Echtwerk_SiteLink a {
+  color: var(--glr-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.Echtwerk_SiteLink a:hover,
+.Echtwerk_SiteLink a:focus-visible {
+  color: var(--white);
+}
+
+/* ADMIN LAYOUT */
+
+.admin-layout {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.admin-content {
+  margin-left: max(15vw, 220px);
+  width: calc(100% - max(15vw, 220px));
+  padding: 40px;
+  box-sizing: border-box;
 }
 
 @media (max-width: 1200px) {
@@ -83,19 +248,69 @@ main {
     padding-left: 220px;
   }
 
-  .Map_Container {
+  .Map_Frame {
     width: calc(100vw - 240px);
   }
 }
 
 @media (max-width: 768px) {
   .Home_Layout {
-    padding-left: 200px;
+    padding-left: 0;
+  }
+
+  .Echtwerk_SiteLink {
+    padding: 4px 8px;
+    background: var(--primary);
+    border-radius: 6px;
+  }
+
+  .Map_Frame {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
   }
 
   .Map_Container {
-    width: calc(100vw - 220px);
-    height: 100vh;
     border-radius: 0;
+  }
+
+  .Language_Switcher {
+    top: auto;
+    right: auto;
+    bottom: clamp(8px, 2vh, 20px);
+    left: clamp(8px, 2vw, 20px);
+  }
+}
+
+@media (pointer: coarse) {
+  .Language_Switcher {
+    position: fixed;
+    top: auto;
+    right: auto;
+    bottom: clamp(8px, 2vh, 20px);
+    left: clamp(8px, 2vw, 20px);
+  }
+}
+
+@media (max-width: 480px) {
+  .Echtwerk_SiteLink {
+    left: calc(50% + 50px);
+    max-width: calc(100vw - 112px);
+    font-size: clamp(8px, 2.5vw, 11px);
+  }
+
+  .Language_Switcher {
+    gap: 6px;
+  }
+
+  .Language_Switcher_Button {
+    gap: 2px;
+    padding: 3px 4px;
+    font-size: 13px;
+  }
+
+  .Language_Switcher_Button img {
+    width: 26px;
+    height: 17px;
   }
 }
