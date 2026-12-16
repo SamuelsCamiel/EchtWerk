@@ -167,7 +167,8 @@
 }
 
 .crud-update:hover {
-  background: var(--white);
+  filter: brightness(0.9);
+  transform: translateY(-1px);
 }
 
 /* ARCHIVE */
