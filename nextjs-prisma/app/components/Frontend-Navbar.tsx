@@ -134,11 +134,20 @@ export function Frontend_Navbar({
 
           <div className="Frontend_Navbar_TopText">
             <h1>
-              {messages.introStart}{" "}
-              <span>{messages.introHighlight}</span>
-              {messages.introMiddle}{" "}
-              <span>{messages.introTalent}</span>
-              {messages.introEnd}
+              <span className="Frontend_Navbar_IntroOpening">
+                {messages.introStart}{" "}
+                <span className="Frontend_Navbar_IntroHighlight">
+                  {messages.introHighlight}
+                </span>
+                {messages.introMiddle}
+              </span>
+              <span className="Frontend_Navbar_IntroContinuation">
+                {messages.introDirection}{" "}
+                <span className="Frontend_Navbar_IntroTalent">
+                  {messages.introTalent}
+                </span>
+                {messages.introEnd}
+              </span>
             </h1>
           </div>
         </header>

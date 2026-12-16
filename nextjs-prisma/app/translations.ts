@@ -6,6 +6,7 @@ export interface Translations {
   introStart: string;
   introHighlight: string;
   introMiddle: string;
+  introDirection: string;
   introTalent: string;
   introEnd: string;
   filtersHeading: string;
@@ -29,8 +30,8 @@ export const translations: Record<Locale, Translations> = {
     logoAlt: "GLR Echtwerk",
     introStart: "Jouw",
     introHighlight: "creatieve",
-    introMiddle:
-      " toekomst begint hier! Kies je richting en ontdek welke plek bij jouw",
+    introMiddle: " toekomst begint hier!",
+    introDirection: " Kies je richting en ontdek welke plek bij jouw",
     introTalent: "talent",
     introEnd: " past.",
     filtersHeading: "Filters:",
@@ -52,8 +53,8 @@ export const translations: Record<Locale, Translations> = {
     logoAlt: "GLR Echtwerk",
     introStart: "Your",
     introHighlight: "creative",
-    introMiddle:
-      " future starts here! Choose your path and discover which place suits your",
+    introMiddle: " future starts here!",
+    introDirection: " Choose your path and discover which place suits your",
     introTalent: "talent",
     introEnd: ".",
     filtersHeading: "Filters:",

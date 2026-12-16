@@ -6,10 +6,45 @@ import { signOut } from 'next-auth/react';
 import { usePathname, useRouter } from 'next/navigation';
 
 const NAV_ITEMS = [
-  { label: 'Pinpoints', href: '/admin/pinpoints' },
-  { label: 'Filters', href: '/admin/opleidingen' },
-  { label: 'Admin overview', href: '/admin/adminoverview' },
-  { label: 'Archief', href: '/admin/pinpoints-archief' },
+  {
+    label: 'Pinpoints',
+    href: '/admin/pinpoints',
+    description: (
+      <>
+        Bekijk en beheer de <span>pinpoints</span> die op de kaart worden
+        getoond.
+      </>
+    ),
+  },
+  {
+    label: 'Filters',
+    href: '/admin/opleidingen',
+    description: (
+      <>
+        Beheer de beschikbare <span>filters</span> voor opleidingen en labels.
+      </>
+    ),
+  },
+  {
+    label: 'Admin overview',
+    href: '/admin/adminoverview',
+    description: (
+      <>
+        Bekijk het <span>overzicht</span> van de verschillende onderdelen in de
+        beheeromgeving.
+      </>
+    ),
+  },
+  {
+    label: 'Archief',
+    href: '/admin/pinpoints-archief',
+    description: (
+      <>
+        Bekijk items die eerder zijn <span>gearchiveerd</span> en houd het
+        archief overzichtelijk.
+      </>
+    ),
+  },
 ];
 
 export function BackendNavbar() {
@@ -43,10 +78,7 @@ export function BackendNavbar() {
                 {item.label}
               </button>
 
-              <p className="Backend_Navbar_Text">
-                Jouw <span>creatieve</span> toekomst begint hier! Kies je
-                richting en ontdek welke plek bij jouw <span>talent</span> past.
-              </p>
+              <p className="Backend_Navbar_Text">{item.description}</p>
             </div>
           );
         })}
