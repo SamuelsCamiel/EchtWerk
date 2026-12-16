@@ -134,9 +134,13 @@
 ======================================== */
 
 .crud-actions {
-  text-align: center;
+  text-align: left;
   vertical-align: middle;
   padding: 5px 12px;
+}
+
+.crud-table td.crud-actions {
+  padding-left: 8px;
 }
 
 .crud-actions button {
@@ -156,6 +160,10 @@
   cursor: pointer;
 
   transition: all 0.2s ease;
+}
+
+.crud-actions button:first-child {
+  margin-left: 0;
 }
 
 /* UPDATE */
@@ -179,6 +187,26 @@
 
 .crud-archive:hover {
   background: #E8CA4F;
+}
+
+.crud-restore {
+  background: var(--glr-green);
+  color: var(--primary);
+}
+
+.crud-restore:hover {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+}
+
+.crud-delete {
+  background: var(--glr-red);
+  color: var(--primary);
+}
+
+.crud-delete:hover {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
 }
 
 /* ========================================
