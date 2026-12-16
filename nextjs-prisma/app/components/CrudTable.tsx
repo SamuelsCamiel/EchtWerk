@@ -65,6 +65,7 @@ export default function CrudTable({
   const [tableData, setTableData] = useState(data);
   const [deleteItem, setDeleteItem] = useState<CrudTableRow | null>(null);
   const [editItem, setEditItem] = useState<CrudTableRow | null>(null);
+  const [restoreItem, setRestoreItem] = useState<CrudTableRow | null>(null);
 
   const handleAddSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -196,7 +197,7 @@ export default function CrudTable({
                     <>
                       <button
                         className="crud-restore"
-                        onClick={() => onRestore?.(item)}
+                        onClick={() => setRestoreItem(item)}
                         title="Terugzetten"
                         aria-label="Terugzetten"
                       >
@@ -327,6 +328,59 @@ export default function CrudTable({
                   type="button"
                   className="delete-confirmation-cancel"
                   onClick={() => setDeleteItem(null)}
+                >
+                  Annuleren
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {restoreItem !== null && (
+        <div
+          className="archive-confirmation-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setRestoreItem(null);
+            }
+          }}
+        >
+          <section
+            className="archive-confirmation"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="restore-confirmation-title"
+            aria-describedby="restore-confirmation-description"
+          >
+            <header className="archive-confirmation-header">
+              <h2 id="restore-confirmation-title">Terugzetten</h2>
+            </header>
+
+            <div className="archive-confirmation-content">
+              <p id="restore-confirmation-description">
+                Weet je zeker dat je dit item wilt terugzetten?
+              </p>
+
+              <div className="archive-confirmation-actions">
+                <button
+                  type="button"
+                  className="archive-confirmation-yes"
+                  onClick={() => {
+                    onRestore?.(restoreItem);
+                    setTableData((currentData) =>
+                      currentData.filter((item) => item !== restoreItem)
+                    );
+                    setRestoreItem(null);
+                  }}
+                >
+                  Ja, terugzetten
+                </button>
+
+                <button
+                  type="button"
+                  className="restore-confirmation-cancel"
+                  onClick={() => setRestoreItem(null)}
                 >
                   Annuleren
                 </button>
