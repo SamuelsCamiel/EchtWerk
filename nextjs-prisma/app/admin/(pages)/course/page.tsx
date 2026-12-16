@@ -41,6 +41,16 @@ export default async function Backend() {
           title="Opleidingen"
           columns={columns}
           data={data}
+          navigationLinks={[
+            {
+              label: "Opleidingen",
+              href: "/admin/course",
+            },
+            {
+              label: "Labels",
+              href: "/admin/label",
+            },
+          ]}
         />
       </div>
 

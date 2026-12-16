@@ -15,20 +15,20 @@ export default async function Backend() {
 
   // Temporary example data
   const data = [
-    {
-      id: 1,
-      name: "Jan",
-      email: "jan@test.nl",
-      wachtwoord: "#fh6bnbr00weviwrb3nrf",
-      role: "Admin",
-    },
-    {
-      id: 2,
-      name: "Piet",
-      email: "piet@test.nl",
-      wachtwoord: "&$#HTNjrhbe489*3",
-      role: "Administrator",
-    },
+{
+  id: 1,
+  name: "Jan",
+  email: "jan@test.nl",
+  wachtwoord: "****************",
+  role: "Admin",
+},
+{
+  id: 2,
+  name: "Piet",
+  email: "piet@test.nl",
+  wachtwoord: "****************",
+  role: "Administrator",
+},
   ];
 
   return (

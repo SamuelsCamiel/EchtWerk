@@ -1,8 +1,14 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Pencil, Archive, Plus, X } from "lucide-react";
+import {
+  Pencil,
+  Archive,
+  Plus,
+  X,
+  RotateCcw,
+  Trash2,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import "../Styling/crud-table.css";
 
@@ -10,12 +16,24 @@ interface CrudTableRow extends Record<string, ReactNode> {
   id?: number | string;
 }
 
+type CrudActionMode = "default" | "archive";
+
 interface CrudTableProps {
   title: string;
   columns?: { label: string; key: string }[];
   data?: CrudTableRow[];
+
+  // Bepaalt welke actieknoppen worden getoond
+  actionMode?: CrudActionMode;
+
+  // Normale CRUD-acties
   onUpdate?: (item: CrudTableRow) => void;
   onArchive?: (item: CrudTableRow) => void;
+
+  // Archiefacties
+  onRestore?: (item: CrudTableRow) => void;
+  onDelete?: (item: CrudTableRow) => void;
+
   onAdd?: (item: {
     name: string;
     email: string;
@@ -34,8 +52,11 @@ export default function CrudTable({
   title,
   columns = [],
   data = [],
+  actionMode = "default",
   onUpdate,
   onArchive,
+  onRestore,
+  onDelete,
   onAdd,
   navigationLinks = [],
 }: CrudTableProps) {
@@ -44,6 +65,7 @@ export default function CrudTable({
 
   const handleAddSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
     const formData = new FormData(event.currentTarget);
 
     onAdd?.({
@@ -59,18 +81,20 @@ export default function CrudTable({
   return (
     <div className="crud-container">
 
-      {/* HEADER: CENTERED TITLE + ADD BUTTON */}
+      {/* HEADER */}
       <div className="crud-header">
         <h1 className="crud-title">{title}</h1>
 
-        <button
-          className="crud-add-top"
-          onClick={() => setIsAddOpen(true)}
-          title="Toevoegen"
-          aria-label="Toevoegen"
-        >
-          <Plus size={24} />
-        </button>
+        {onAdd && (
+          <button
+            className="crud-add-top"
+            onClick={() => setIsAddOpen(true)}
+            title="Toevoegen"
+            aria-label="Toevoegen"
+          >
+            <Plus size={24} />
+          </button>
+        )}
       </div>
 
       {/* OPTIONELE NAVIGATIELINKS */}
@@ -107,23 +131,52 @@ export default function CrudTable({
                 ))}
 
                 <td className="crud-actions">
-                  <button
-                    className="crud-update"
-                    onClick={() => onUpdate?.(item)}
-                    title="Update"
-                    aria-label="Update"
-                  >
-                    <Pencil size={17} />
-                  </button>
 
-                  <button
-                    className="crud-archive"
-                    onClick={() => setArchiveItem(item)}
-                    title="Archive"
-                    aria-label="Archive"
-                  >
-                    <Archive size={17} />
-                  </button>
+                  {/* NORMALE CRUD-ACTIES */}
+                  {actionMode === "default" ? (
+                    <>
+                      <button
+                        className="crud-update"
+                        onClick={() => onUpdate?.(item)}
+                        title="Bewerken"
+                        aria-label="Bewerken"
+                      >
+                        <Pencil size={17} />
+                      </button>
+
+                      <button
+                        className="crud-archive"
+                        onClick={() => setArchiveItem(item)}
+                        title="Archiveren"
+                        aria-label="Archiveren"
+                      >
+                        <Archive size={17} />
+                      </button>
+                    </>
+                  ) : (
+
+                    /* ARCHIEF-ACTIES */
+                    <>
+                      <button
+                        className="crud-restore"
+                        onClick={() => onRestore?.(item)}
+                        title="Terugzetten"
+                        aria-label="Terugzetten"
+                      >
+                        <RotateCcw size={17} />
+                      </button>
+
+                      <button
+                        className="crud-delete"
+                        onClick={() => onDelete?.(item)}
+                        title="Verwijderen"
+                        aria-label="Verwijderen"
+                      >
+                        <Trash2 size={17} />
+                      </button>
+                    </>
+                  )}
+
                 </td>
               </tr>
             ))}
@@ -157,7 +210,9 @@ export default function CrudTable({
             aria-describedby="archive-confirmation-description"
           >
             <header className="archive-confirmation-header">
-              <h2 id="archive-confirmation-title">Archiveren</h2>
+              <h2 id="archive-confirmation-title">
+                Archiveren
+              </h2>
             </header>
 
             <div className="archive-confirmation-content">
@@ -191,15 +246,17 @@ export default function CrudTable({
       )}
 
       {/* BOTTOM ADD BUTTON */}
-      <button
-        className="crud-add crud-add-bottom"
-        onClick={() => setIsAddOpen(true)}
-        title="Toevoegen"
-        aria-label="Toevoegen"
-      >
-        <Plus size={20} />
-        Toevoegen
-      </button>
+      {onAdd && (
+        <button
+          className="crud-add crud-add-bottom"
+          onClick={() => setIsAddOpen(true)}
+          title="Toevoegen"
+          aria-label="Toevoegen"
+        >
+          <Plus size={20} />
+          Toevoegen
+        </button>
+      )}
 
       {/* ADD MODAL */}
       {isAddOpen && (
@@ -218,7 +275,9 @@ export default function CrudTable({
             aria-labelledby="add-user-title"
           >
             <header className="archive-confirmation-header">
-              <h2 id="add-user-title">Gebruiker toevoegen</h2>
+              <h2 id="add-user-title">
+                Gebruiker toevoegen
+              </h2>
 
               <button
                 type="button"
@@ -275,7 +334,10 @@ export default function CrudTable({
                 </select>
               </label>
 
-              <button className="add-user-submit" type="submit">
+              <button
+                className="add-user-submit"
+                type="submit"
+              >
                 Toevoegen
               </button>
             </form>

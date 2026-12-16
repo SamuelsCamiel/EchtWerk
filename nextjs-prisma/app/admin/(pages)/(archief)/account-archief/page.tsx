@@ -1,11 +1,10 @@
-import { redirect } from "next/navigation";
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
 import CrudTable from "@/app/components/CrudTable";
 
 export const instant = false;
 
 export default async function Backend() {
-  // Temporary column definitions
+  // Kolommen
   const columns = [
     { label: "Naam", key: "name" },
     { label: "Email", key: "email" },
@@ -13,50 +12,59 @@ export default async function Backend() {
     { label: "Rol", key: "role" },
   ];
 
-  // Temporary example data
+  // Tijdelijke voorbeelddata
   const data = [
     {
       id: 1,
       name: "Jan",
       email: "jan@test.nl",
-      wachtwoord: "#fh6bnbr00weviwrb3nrf",
+      wachtwoord: "********",
       role: "Admin",
     },
     {
       id: 2,
       name: "Piet",
       email: "piet@test.nl",
-      wachtwoord: "&$#HTNjrhbe489*3",
+      wachtwoord: "********",
       role: "Administrator",
     },
   ];
 
+  // Tijdelijke functies
+  const handleRestore = (item: { id?: number | string }) => {
+    console.log("Admin terugzetten:", item.id);
+  };
+
+  const handleDelete = (item: { id?: number | string }) => {
+    console.log("Admin verwijderen:", item.id);
+  };
+
   return (
     <main className="admin-layout">
-
       <BackendNavbar />
 
       <div className="admin-content">
         <CrudTable
-          title="Opleidingen"
+          title="Admin archief"
           columns={columns}
           data={data}
+          actionMode="archive"
           navigationLinks={[
             {
               label: "Pinpoints",
-              href: "/admin/pinpoint-archief",
+              href: "/admin/pinpoints-archief",
             },
             {
               label: "Opleidingen",
-              href: "/admin/opleiding-archief",
+              href: "/admin/course-archief",
             },
             {
               label: "Labels",
-              href: "/admin/labels-archief",
+              href: "/admin/label-archief",
             },
-                        {
+            {
               label: "Admins",
-              href: "/admin/admin-archief",
+              href: "/admin/account-archief",
             },
             {
               label: "Logboek",
@@ -65,7 +73,6 @@ export default async function Backend() {
           ]}
         />
       </div>
-
     </main>
   );
 }

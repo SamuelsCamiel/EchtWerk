@@ -7,8 +7,8 @@ import { usePathname, useRouter } from 'next/navigation';
 
 const NAV_ITEMS = [
   { label: 'Pinpoints', href: '/admin/pinpoints' },
-  { label: 'Filters', href: '/admin/opleidingen' },
-  { label: 'Admin overview', href: '/admin/adminoverview' },
+  { label: 'Filters', href: '/admin/course' },
+  { label: 'Admin overview', href: '/admin/account' },
   { label: 'Archief', href: '/admin/pinpoints-archief' },
 ];
 

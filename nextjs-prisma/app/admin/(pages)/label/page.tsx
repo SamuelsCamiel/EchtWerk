@@ -44,11 +44,11 @@ export default async function Backend() {
           navigationLinks={[
             {
               label: "Opleidingen",
-              href: "/admin/opleidingen",
+              href: "/admin/course",
             },
             {
               label: "Labels",
-              href: "/admin/labels",
+              href: "/admin/label",
             },
           ]}
         />
