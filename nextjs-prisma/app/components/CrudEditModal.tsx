@@ -2,6 +2,7 @@
 
 import type { FormEvent, ReactNode } from "react";
 import { X } from "lucide-react";
+import { CrudColorInput } from "./CrudColorInput";
 
 interface EditableRow extends Record<string, ReactNode> {
   id?: number | string;
@@ -119,7 +120,17 @@ export function CrudEditModal({
               return (
                 <label key={key}>
                   {label}:
-                  {type === "select" ? (
+                  {type === "color" ? (
+                    <CrudColorInput
+                      key={`${key}-${String(currentValue ?? "")}`}
+                      name={key}
+                      initialValue={
+                        currentValue == null || String(currentValue) === ""
+                          ? "#000000"
+                          : String(currentValue)
+                      }
+                    />
+                  ) : type === "select" ? (
                     <select
                       name={key}
                       defaultValue={currentValue == null ? "" : String(currentValue)}

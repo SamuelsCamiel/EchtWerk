@@ -11,6 +11,7 @@ import {
 import type { ReactNode } from "react";
 import { CrudConfirmationModal } from "./CrudConfirmationModal";
 import { CrudEditModal, type CrudFormField } from "./CrudEditModal";
+import { isHexColor } from "./CrudColorInput";
 import "../Styling/crud-table.css";
 
 interface CrudTableRow extends Record<string, ReactNode> {
@@ -269,11 +270,26 @@ export default function CrudTable({
           <tbody>
             {tableData.map((item, index) => (
               <tr key={item.id ?? index}>
-                {columns.map((column, colIndex) => (
-                  <td key={colIndex}>
-                    {item[column.key]}
-                  </td>
-                ))}
+                {columns.map((column, colIndex) => {
+                  const cellValue = item[column.key];
+
+                  return (
+                    <td key={colIndex}>
+                      {column.key === "color" && isHexColor(cellValue) ? (
+                        <span className="crud-color-cell">
+                          <span
+                            className="crud-color-preview"
+                            aria-hidden="true"
+                            style={{ backgroundColor: cellValue }}
+                          />
+                          {cellValue}
+                        </span>
+                      ) : (
+                        cellValue
+                      )}
+                    </td>
+                  );
+                })}
 
                 <td className="crud-actions">
 

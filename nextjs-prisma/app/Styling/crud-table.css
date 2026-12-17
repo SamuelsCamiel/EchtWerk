@@ -391,6 +391,33 @@
   outline-offset: 2px;
 }
 
+.crud-color-control,
+.crud-color-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.add-user-form .crud-color-control input[type="text"] {
+  flex: 1;
+}
+
+.crud-color-preview {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+}
+
+.add-user-form .crud-color-picker {
+  width: 44px;
+  height: 42px;
+  flex: 0 0 44px;
+  padding: 5px;
+  cursor: pointer;
+}
+
 .add-user-submit {
   min-height: 42px;
   margin-top: 8px;
