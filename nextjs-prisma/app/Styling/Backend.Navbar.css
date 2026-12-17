@@ -104,6 +104,11 @@
   opacity: 0.85;
 }
 
+.Backend_Navbar_Button.active {
+  background: #65a500;
+}
+
+
 /* DESCRIPTION TEXT */
 
 .Backend_Navbar_Text {
