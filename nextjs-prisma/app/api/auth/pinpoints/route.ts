@@ -66,6 +66,9 @@ export async function POST(request: Request) {
       ShortDesc: shortDescription.trim(),
       CompName: componentName.trim(),
       StudentName: studentName.trim(),
+      account: { connect: { id: accountId } },
+      course: { connect: { id: courseId } },
+      label: { connect: { id: labelId } },
     },
     select: { id: true },
   });
