@@ -1,4 +1,4 @@
-import type { NextAuthOptions } from "next-auth";
+import type  { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
@@ -37,6 +37,7 @@ export const authOptions: NextAuthOptions = {
 
         const account = await prisma.account.findFirst({
           where: {
+              archivedAt: null,
             OR: [
               { Username: identifier },
               { Email: identifier },
