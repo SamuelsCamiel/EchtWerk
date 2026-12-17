@@ -11,15 +11,14 @@ datasource db {
 }
 
 model Account {
-  id            Int       @id @default(autoincrement())
-  Username      String    @db.VarChar(191)
-  Email         String    @db.VarChar(191)
-  Password      String    @db.VarChar(191)
-  archivedAt    DateTime?
+  id         Int       @id @default(autoincrement())
+  Username   String    @db.VarChar(191)
+  Email      String    @db.VarChar(191)
+  Password   String    @db.VarChar(191)
+  archivedAt DateTime?
 
   permissionsId Int
   permissions   Permissions @relation(fields: [permissionsId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  PinPoints     PinPoints[]
 }
 
 model Permissions {
@@ -30,22 +29,20 @@ model Permissions {
 }
 
 model PinPoints {
-  id          Int    @id @default(autoincrement())
-  Title       String @db.VarChar(191)
-  Description String @db.VarChar(191)
-  ShortDesc   String @db.VarChar(191)
-  CompName    String @db.VarChar(191)
-  StudentName String @db.VarChar(191)
+  id          Int       @id @default(autoincrement())
+  Title       String    @db.VarChar(191)
+  Description String    @db.VarChar(191)
+  ShortDesc   String    @db.VarChar(191)
+  CompName    String    @db.VarChar(191)
+  StudentName String    @db.VarChar(191)
   archivedAt  DateTime?
   latitude    Float?
   longitude   Float?
-  accountId   Int    @unique
-  courseId    Int    @unique
-  labelId     Int    @unique
+  courseId    Int       @unique
+  labelId     Int       @unique
 
-  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  course  Course  @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  label   Label   @relation(fields: [labelId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  label  Label  @relation(fields: [labelId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 }
 
 model Course {
@@ -53,7 +50,6 @@ model Course {
   FilterColor String    @db.VarChar(191)
   FilterName  String    @db.VarChar(191)
   archivedAt  DateTime?
-  accountId   Int
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
@@ -65,7 +61,6 @@ model Label {
   LabelColor String    @db.VarChar(191)
   LabelName  String    @db.VarChar(191)
   archivedAt DateTime?
-  accountId  Int
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt
 

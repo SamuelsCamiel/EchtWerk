@@ -3,6 +3,20 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 
+export async function isAccountActive(accountId: string) {
+  const id = Number(accountId);
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return false;
+  }
+
+  const account = await prisma.account.findFirst({
+    where: { id, archivedAt: null },
+    select: { id: true },
+  });
+
+  return account !== null;
+}
+
 export const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt",
