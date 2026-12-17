@@ -52,12 +52,20 @@ export default function HomePage() {
   const [idleSecondsRemaining, setIdleSecondsRemaining] = useState<
     number | null
   >(null);
+  const [selectedCourseIds, setSelectedCourseIds] = useState<
+    (number | string)[]
+  >([]);
+  const [selectedLabelIds, setSelectedLabelIds] = useState<
+    (number | string)[]
+  >([]);
   const hasSelectedFiltersRef = useRef(false);
   const mapAtStartRef = useRef(true);
   const messages = translations[locale];
 
   const resetToInitialState = useCallback(() => {
     setIdleSecondsRemaining(null);
+    setSelectedCourseIds([]);
+    setSelectedLabelIds([]);
     hasSelectedFiltersRef.current = false;
     mapAtStartRef.current = true;
     setResetKey((currentKey) => currentKey + 1);
@@ -139,14 +147,19 @@ export default function HomePage() {
           messages={messages}
           isMenuOpen={isMenuOpen}
           onMenuOpenChange={setIsMenuOpen}
-          onFilterSelectionChange={(hasSelectedFilters) => {
-            hasSelectedFiltersRef.current = hasSelectedFilters;
+          onFilterSelectionChange={(courseIds, labelIds) => {
+            setSelectedCourseIds(courseIds);
+            setSelectedLabelIds(labelIds);
+            hasSelectedFiltersRef.current =
+              courseIds.length > 0 || labelIds.length > 0;
           }}
           onResetAll={resetToInitialState}
         />
 
         <div className="Map_Frame">
           <MapView
+            selectedCourseIds={selectedCourseIds}
+            selectedLabelIds={selectedLabelIds}
             onZoomChange={setZoom}
             onStartLocationChange={(isAtStart) => {
               mapAtStartRef.current = isAtStart;

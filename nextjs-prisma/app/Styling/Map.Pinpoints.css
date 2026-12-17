@@ -1,0 +1,55 @@
+.Map_PinpointMarker {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.Map_PinpointMarker:hover {
+  transform: scale(1.25);
+}
+
+.Map_PinpointMarker:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.Map_PinpointPopup {
+  max-width: 260px;
+  color: #171717;
+  font-family: var(--font-primary);
+}
+
+.Map_PinpointPopup h2 {
+  margin: 0 24px 6px 0;
+  font-size: 15px;
+}
+
+.Map_PinpointPopup p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.Map_PinpointPopup p:last-child {
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+.Map_PinpointError {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 5;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--white);
+  font-size: 13px;
+}

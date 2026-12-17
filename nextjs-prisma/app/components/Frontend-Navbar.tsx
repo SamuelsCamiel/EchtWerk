@@ -18,7 +18,10 @@ interface FrontendNavbarProps {
   messages: Translations;
   isMenuOpen: boolean;
   onMenuOpenChange: (isOpen: boolean) => void;
-  onFilterSelectionChange: (hasSelectedFilters: boolean) => void;
+  onFilterSelectionChange: (
+    selectedCourseIds: (number | string)[],
+    selectedLabelIds: (number | string)[],
+  ) => void;
   onResetAll: () => void;
 }
 
@@ -176,15 +179,11 @@ export function Frontend_Navbar({
     if (isOpleidingen) {
       const nextSelection = updateSelection(selectedOpleidingen);
       setSelectedOpleidingen(nextSelection);
-      onFilterSelectionChange(
-        nextSelection.length > 0 || selectedLabels.length > 0
-      );
+      onFilterSelectionChange(nextSelection, selectedLabels);
     } else {
       const nextSelection = updateSelection(selectedLabels);
       setSelectedLabels(nextSelection);
-      onFilterSelectionChange(
-        nextSelection.length > 0 || selectedOpleidingen.length > 0
-      );
+      onFilterSelectionChange(selectedOpleidingen, nextSelection);
     }
   };
 
@@ -192,7 +191,7 @@ export function Frontend_Navbar({
   const resetFilters = () => {
     setSelectedOpleidingen([]);
     setSelectedLabels([]);
-    onFilterSelectionChange(false);
+    onFilterSelectionChange([], []);
   };
 
   return (
