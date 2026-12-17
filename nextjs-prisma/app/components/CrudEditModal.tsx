@@ -79,6 +79,7 @@ export function CrudEditModal({
           : "",
     };
   });
+  const [coordinateError, setCoordinateError] = useState<string | null>(null);
 
   const latitudeValue = locationPicker
     ? coordinateValues[locationPicker.latitudeKey] ?? ""
@@ -98,16 +99,107 @@ export function CrudEditModal({
     longitude <= 180
       ? { latitude, longitude }
       : undefined;
+  const editableFields: CrudFormField[] =
+    fields ??
+    columns.map(({ key, label }) => ({ key, label, type: "text" as const }));
+
+  const renderField = ({
+    key,
+    label,
+    type = "text",
+    required,
+    min,
+    max,
+    step,
+    options,
+  }: CrudFormField): ReactNode => {
+    const currentValue = item[key];
+    const isPasswordField = type === "password";
+    const inputType = type === "select" ? undefined : type;
+    const isCoordinateInput =
+      key === locationPicker?.latitudeKey ||
+      key === locationPicker?.longitudeKey;
+    const isRequired = isCoordinateInput
+      ? false
+      : (required ?? (!isPasswordField || mode === "create"));
+
+    return (
+      <label>
+        {label}:
+        {type === "color" ? (
+          <CrudColorInput
+            key={`${key}-${String(currentValue ?? "")}`}
+            name={key}
+            initialValue={
+              currentValue == null || String(currentValue) === ""
+                ? "#000000"
+                : String(currentValue)
+            }
+          />
+        ) : type === "select" ? (
+          <select
+            name={key}
+            defaultValue={currentValue == null ? "" : String(currentValue)}
+            required={isRequired}
+          >
+            <option value="" disabled>
+              Kies {label.toLowerCase()}
+            </option>
+            {options?.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <input
+            name={key}
+            type={inputType}
+            {...(isCoordinateInput
+              ? {
+                  value: coordinateValues[key] ?? "",
+                  onChange: (event: ChangeEvent<HTMLInputElement>) => {
+                    setCoordinateValues((current) => ({
+                      ...current,
+                      [key]: event.target.value,
+                    }));
+                    setCoordinateError(null);
+                  },
+                }
+              : {
+                  defaultValue:
+                    isPasswordField || currentValue == null
+                      ? ""
+                      : String(currentValue),
+                })}
+            placeholder={
+              isPasswordField && mode === "update"
+                ? "Laat leeg om het wachtwoord te behouden"
+                : undefined
+            }
+            autoComplete={isPasswordField ? "new-password" : undefined}
+            min={isCoordinateInput ? undefined : min}
+            max={isCoordinateInput ? undefined : max}
+            step={step}
+            required={isRequired}
+          />
+        )}
+      </label>
+    );
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    if (locationPicker && !selectedLocation) {
+      setCoordinateError("Zoek of kies een geldige locatie voordat je opslaat.");
+      return;
+    }
+    setCoordinateError(null);
+
     const formData = new FormData(event.currentTarget);
     const updatedItem = { ...item };
 
-    const editableFields: CrudFormField[] =
-      fields ??
-      columns.map(({ key, label }) => ({ key, label, type: "text" as const }));
     editableFields.forEach(({ key, type, displayKey, options }) => {
       const nextValue = String(formData.get(key) ?? "");
       const isPasswordField = type === "password" || /password|wachtwoord/i.test(key);
@@ -126,10 +218,6 @@ export function CrudEditModal({
 
     onSave(updatedItem);
   };
-
-  const editableFields: CrudFormField[] =
-    fields ??
-    columns.map(({ key, label }) => ({ key, label, type: "text" as const }));
 
   return (
     <div
@@ -171,98 +259,49 @@ export function CrudEditModal({
               {error}
             </p>
           )}
-          {editableFields.map(({ key, label, type = "text", required, min, max, step, options }) => {
-              const currentValue = item[key];
-              const isPasswordField = type === "password";
-              const inputType = type === "select" ? undefined : type;
-              const isRequired =
-                required ?? (!isPasswordField || mode === "create");
-              const isCoordinateInput =
-                key === locationPicker?.latitudeKey ||
-                key === locationPicker?.longitudeKey;
+          {editableFields.map((field) => {
+            if (locationPicker && field.key === locationPicker.latitudeKey) {
+              const longitudeField = editableFields.find(
+                ({ key }) => key === locationPicker.longitudeKey,
+              );
+              if (!longitudeField) {
+                return <Fragment key={field.key}>{renderField(field)}</Fragment>;
+              }
 
               return (
-                <Fragment key={key}>
-                  <label>
-                    {label}:
-                    {type === "color" ? (
-                      <CrudColorInput
-                        key={`${key}-${String(currentValue ?? "")}`}
-                        name={key}
-                        initialValue={
-                          currentValue == null || String(currentValue) === ""
-                            ? "#000000"
-                            : String(currentValue)
-                        }
-                      />
-                    ) : type === "select" ? (
-                      <select
-                        name={key}
-                        defaultValue={currentValue == null ? "" : String(currentValue)}
-                        required={isRequired}
-                      >
-                        <option value="" disabled>
-                          Kies {label.toLowerCase()}
-                        </option>
-                        {options?.map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </select>
-                    ) : (
-                      <input
-                        name={key}
-                        type={inputType}
-                        {...(isCoordinateInput
-                          ? {
-                              value: coordinateValues[key] ?? "",
-                              onChange: (event: ChangeEvent<HTMLInputElement>) =>
-                                setCoordinateValues((current) => ({
-                                  ...current,
-                                  [key]: event.target.value,
-                                })),
-                            }
-                          : {
-                              defaultValue:
-                                isPasswordField || currentValue == null
-                                  ? ""
-                                  : String(currentValue),
-                            })}
-                        placeholder={
-                          isPasswordField && mode === "update"
-                            ? "Laat leeg om het wachtwoord te behouden"
-                            : undefined
-                        }
-                        autoComplete={
-                          isPasswordField ? "new-password" : undefined
-                        }
-                        min={min}
-                        max={max}
-                        step={step}
-                        required={isRequired}
-                      />
-                    )}
-                  </label>
-                  {locationPicker?.longitudeKey === key && (
-                    <PinpointLocationPicker
-                      latitude={selectedLocation?.latitude}
-                      longitude={selectedLocation?.longitude}
-                      onLocationSelect={({ latitude, longitude }) => {
-                        if (!locationPicker) {
-                          return;
-                        }
-                        setCoordinateValues((current) => ({
-                          ...current,
-                          [locationPicker.latitudeKey]: String(latitude),
-                          [locationPicker.longitudeKey]: String(longitude),
-                        }));
-                      }}
-                    />
+                <Fragment key={field.key}>
+                  <PinpointLocationPicker
+                    latitude={selectedLocation?.latitude}
+                    longitude={selectedLocation?.longitude}
+                    onLocationSelect={({ latitude, longitude }) => {
+                      setCoordinateValues((current) => ({
+                        ...current,
+                        [locationPicker.latitudeKey]: String(latitude),
+                        [locationPicker.longitudeKey]: String(longitude),
+                      }));
+                      setCoordinateError(null);
+                    }}
+                  />
+                  {coordinateError && (
+                    <p className="pinpoint-location-error" role="alert">
+                      {coordinateError}
+                    </p>
                   )}
+                  <details className="pinpoint-coordinate-details">
+                    <summary>Coördinaten handmatig invoeren</summary>
+                    {renderField(field)}
+                    {renderField(longitudeField)}
+                  </details>
                 </Fragment>
               );
-            })}
+            }
+
+            if (locationPicker && field.key === locationPicker.longitudeKey) {
+              return null;
+            }
+
+            return <Fragment key={field.key}>{renderField(field)}</Fragment>;
+          })}
 
           <button className="add-user-submit" type="submit" disabled={saving}>
             {saving ? "Opslaan..." : "Opslaan"}

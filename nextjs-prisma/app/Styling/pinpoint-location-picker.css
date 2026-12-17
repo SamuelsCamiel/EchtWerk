@@ -13,6 +13,92 @@
   font-weight: 400;
 }
 
+.pinpoint-location-search {
+  display: flex;
+  gap: 8px;
+}
+
+.pinpoint-location-search input {
+  flex: 1;
+}
+
+.pinpoint-location-search button,
+.pinpoint-location-results button {
+  border: 1px solid var(--secondary);
+  border-radius: 10px;
+  background: #171717;
+  color: var(--white);
+  font: inherit;
+}
+
+.pinpoint-location-search button {
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.pinpoint-location-search button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.pinpoint-location-results {
+  display: grid;
+  gap: 6px;
+  max-height: 160px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.pinpoint-location-results button {
+  width: 100%;
+  padding: 9px 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pinpoint-location-results button:hover,
+.pinpoint-location-results button:focus-visible {
+  border-color: var(--glr-green);
+}
+
+.pinpoint-location-error {
+  margin: 0;
+  color: #ff9a9a;
+  font-family: var(--font-primary);
+  font-size: 13px;
+}
+
+.pinpoint-location-attribution {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-primary);
+  font-size: 11px;
+}
+
+.pinpoint-location-attribution a {
+  color: inherit;
+}
+
+.pinpoint-coordinate-details {
+  display: grid;
+  gap: 12px;
+  color: var(--white);
+  font-family: var(--font-primary);
+  font-size: 13px;
+}
+
+.pinpoint-coordinate-details summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.pinpoint-coordinate-details summary:focus-visible {
+  outline: 2px solid var(--glr-green);
+  outline-offset: 3px;
+}
+
 .pinpoint-location-map,
 .pinpoint-map-loading {
   width: 100%;
