@@ -1,11 +1,13 @@
 
 "use client";
 
-import ReactMap, { type MapRef } from "react-map-gl/maplibre";
-import { useEffect, useRef } from "react";
+import * as maplibregl from "maplibre-gl";
+import ReactMap, { Marker, type MapRef } from "react-map-gl/maplibre";
+import { useEffect, useRef, useState} from "react";
 import { setWorkerUrl } from "maplibre-gl";
-
+  
 import "maplibre-gl/dist/maplibre-gl.css";
+import map from "react-map-gl/maplibre";
 
 interface MapViewProps {
   onZoomChange: (zoom: number) => void;
@@ -39,7 +41,7 @@ export default function MapView({
     if (resetKey === 0 || !mapRef.current) {
       return;
     }
-
+    
     mapRef.current.flyTo({
       center: [initialViewState.longitude, initialViewState.latitude],
       zoom: initialViewState.zoom,
@@ -51,7 +53,7 @@ export default function MapView({
 
   return (
     <div className="Map_Container">
-      <ReactMap
+      <ReactMap   
         ref={mapRef}
         initialViewState={initialViewState}
         minZoom={1.5}

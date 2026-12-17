@@ -38,11 +38,14 @@ model PinPoints {
   archivedAt  DateTime?
   latitude    Float?
   longitude   Float?
-  courseId    Int       @unique
-  labelId     Int       @unique
+  courseId    Int
+  labelId     Int
 
   course Course @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   label  Label  @relation(fields: [labelId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([courseId])
+  @@index([labelId])
 }
 
 model Course {
