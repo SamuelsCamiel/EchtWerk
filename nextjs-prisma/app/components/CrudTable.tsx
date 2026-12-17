@@ -87,27 +87,59 @@ export default function CrudTable({
   const sendRequest = async (
     method: "POST" | "PUT" | "DELETE",
     payload: Record<string, unknown>,
+    uploads: Record<string, File[]> = {},
   ) => {
     if (!apiEndpoint) {
       throw new Error("Voor deze tabel is geen API-route ingesteld.");
     }
 
-    const response = await fetch(apiEndpoint, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const responseBody: unknown = await response.json();
+    const hasUploads = Object.values(uploads).some((files) => files.length > 0);
+    let body: BodyInit;
+    const headers: Record<string, string> = {};
+
+    if (hasUploads) {
+      const formData = new FormData();
+      Object.entries(payload).forEach(([key, value]) =>
+        formData.append(key, String(value)),
+      );
+      Object.entries(uploads).forEach(([key, files]) =>
+        files.forEach((file) => formData.append(key, file, file.name)),
+      );
+      body = formData;
+    } else {
+      headers["Content-Type"] = "application/json";
+      body = JSON.stringify(payload);
+    }
+
+    const response = await fetch(apiEndpoint, { method, headers, body });
+    const responseText = await response.text();
+    let responseBody: unknown = null;
+    let hasValidJson = false;
+    if (responseText.trim()) {
+      try {
+        responseBody = JSON.parse(responseText);
+        hasValidJson = true;
+      } catch {
+        hasValidJson = false;
+      }
+    }
 
     if (!response.ok) {
       const message =
+        hasValidJson &&
         typeof responseBody === "object" &&
         responseBody !== null &&
         "error" in responseBody &&
         typeof responseBody.error === "string"
           ? responseBody.error
-          : `De aanvraag is mislukt (${response.status}).`;
+          : `De server kon de aanvraag niet verwerken (${response.status}). Controleer de serverlog voor details.`;
       throw new Error(message);
+    }
+
+    if (!hasValidJson) {
+      throw new Error(
+        `De server gaf geen geldige JSON-respons terug (${response.status}). Controleer de serverlog voor details.`,
+      );
     }
 
     return responseBody;
@@ -117,18 +149,53 @@ export default function CrudTable({
     Object.fromEntries(
       editableFields.flatMap(({ key }) => {
         const value = item[key];
-        if (value === undefined || value === null || value === "") {
+        if (
+          value === undefined ||
+          value === null ||
+          (value === "" && key !== "address")
+        ) {
           return [];
         }
         return [[apiFieldMap[key] ?? key, value]];
       }),
     );
 
-  const handleCreate = async (item: CrudTableRow) => {
+  const withUploadLabels = (
+    item: CrudTableRow,
+    uploads: Record<string, File[]>,
+  ): CrudTableRow => {
+    const result = { ...item };
+    const hoverImage = uploads.hoverImage?.[0];
+    if (hoverImage) {
+      result.hoverImage = hoverImage.name;
+    } else if (result.hoverImage == null) {
+      result.hoverImage = "—";
+    }
+
+    const newMediaNames = uploads.mediaFiles?.map(({ name }) => name) ?? [];
+    if (newMediaNames.length > 0) {
+      const previousNames =
+        typeof result.mediaFiles === "string" && result.mediaFiles !== "—"
+          ? result.mediaFiles
+          : "";
+      result.mediaFiles = [previousNames, ...newMediaNames]
+        .filter(Boolean)
+        .join(", ");
+    } else if (result.mediaFiles == null) {
+      result.mediaFiles = "—";
+    }
+
+    return result;
+  };
+
+  const handleCreate = async (
+    item: CrudTableRow,
+    uploads: Record<string, File[]> = {},
+  ) => {
     setSaving(true);
     setError(null);
     try {
-      const created = await sendRequest("POST", toApiPayload(item));
+      const created = await sendRequest("POST", toApiPayload(item), uploads);
       const createdId =
         typeof created === "object" &&
         created !== null &&
@@ -139,7 +206,10 @@ export default function CrudTable({
       if (createdId === undefined) {
         throw new Error("De API heeft geen ID teruggegeven voor het nieuwe item.");
       }
-      setTableData((currentData) => [...currentData, { ...item, id: createdId }]);
+      setTableData((currentData) => [
+        ...currentData,
+        { ...withUploadLabels(item, uploads), id: createdId },
+      ]);
       setCreating(false);
     } catch (requestError) {
       setError(
@@ -152,7 +222,10 @@ export default function CrudTable({
     }
   };
 
-  const handleUpdate = async (item: CrudTableRow) => {
+  const handleUpdate = async (
+    item: CrudTableRow,
+    uploads: Record<string, File[]> = {},
+  ) => {
     if (item.id === undefined) {
       setError("Dit item kan niet worden bijgewerkt omdat het geen ID heeft.");
       return;
@@ -160,10 +233,15 @@ export default function CrudTable({
     setSaving(true);
     setError(null);
     try {
-      await sendRequest("PUT", { Id: item.id, ...toApiPayload(item) });
+      await sendRequest(
+        "PUT",
+        { Id: item.id, ...toApiPayload(item) },
+        uploads,
+      );
+      const updatedItem = withUploadLabels(item, uploads);
       setTableData((currentData) =>
         currentData.map((currentItem) =>
-          currentItem.id === item.id ? item : currentItem,
+          currentItem.id === item.id ? updatedItem : currentItem,
         ),
       );
       onUpdate?.(item);
@@ -402,7 +480,9 @@ export default function CrudTable({
           error={error}
           saving={saving}
           onClose={() => setEditItem(null)}
-          onSave={(updatedItem) => void handleUpdate(updatedItem)}
+          onSave={(updatedItem, uploads) =>
+            void handleUpdate(updatedItem, uploads)
+          }
           mode="update"
         />
       )}
@@ -416,7 +496,7 @@ export default function CrudTable({
           error={error}
           saving={saving}
           onClose={() => setCreating(false)}
-          onSave={(newItem) => void handleCreate(newItem)}
+          onSave={(newItem, uploads) => void handleCreate(newItem, uploads)}
           mode="create"
         />
       )}

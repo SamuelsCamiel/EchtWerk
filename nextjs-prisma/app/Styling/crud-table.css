@@ -117,6 +117,8 @@
   color: var(--white);
   font-family: var(--font-primary);
   font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 
   border-bottom: 1px solid rgba(255, 255, 255, 0.5);
 }
@@ -378,7 +380,8 @@
 }
 
 .add-user-form input,
-.add-user-form select {
+.add-user-form select,
+.add-user-form textarea {
   width: 100%;
   min-width: 0;
   padding: 11px 12px;
@@ -392,9 +395,23 @@
 }
 
 .add-user-form input:focus,
-.add-user-form select:focus {
+.add-user-form select:focus,
+.add-user-form textarea:focus {
   outline: 2px solid var(--glr-green);
   outline-offset: 2px;
+}
+
+.add-user-form textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.crud-form-help {
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .crud-color-control,

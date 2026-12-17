@@ -9,9 +9,15 @@ export interface MapPinpoint {
   id: number;
   title: string;
   description: string;
-  shortDescription: string;
-  companyName: string;
-  studentName: string;
+  hoverText: string | null;
+  hoverImageUrl: string | null;
+  address: string | null;
+  media: {
+    id: number;
+    url: string;
+    fileName: string;
+    mimeType: string;
+  }[];
   latitude: number;
   longitude: number;
   courseId: number;

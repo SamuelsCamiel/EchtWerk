@@ -31,10 +31,12 @@ model Permissions {
 model PinPoints {
   id          Int       @id @default(autoincrement())
   Title       String    @db.VarChar(191)
-  Description String    @db.VarChar(191)
-  ShortDesc   String    @db.VarChar(191)
-  CompName    String    @db.VarChar(191)
-  StudentName String    @db.VarChar(191)
+  Description String    @db.Text
+  HoverText   String?   @db.Text
+  Address     String?   @db.VarChar(255)
+  ShortDesc   String?   @db.VarChar(191)
+  CompName    String?   @db.VarChar(191)
+  StudentName String?   @db.VarChar(191)
   archivedAt  DateTime?
   latitude    Float?
   longitude   Float?
@@ -43,9 +45,36 @@ model PinPoints {
 
   course Course @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   label  Label  @relation(fields: [labelId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  media  PinpointMedia[]
 
   @@index([courseId])
   @@index([labelId])
+}
+
+model PinpointMedia {
+  id           Int       @id @default(autoincrement())
+  pinpointId   Int
+  fileName     String    @db.VarChar(255)
+  mimeType     String    @db.VarChar(100)
+  fileSize     Int
+  data         Bytes     @db.LongBlob
+  isHoverImage Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  pinpoint     PinPoints @relation(fields: [pinpointId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  chunks       PinpointMediaChunk[]
+
+  @@index([pinpointId])
+}
+
+model PinpointMediaChunk {
+  id        Int           @id @default(autoincrement())
+  mediaId   Int
+  sequence  Int
+  data      Bytes         @db.MediumBlob
+  media     PinpointMedia @relation(fields: [mediaId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([mediaId, sequence])
+  @@index([mediaId])
 }
 
 model Course {

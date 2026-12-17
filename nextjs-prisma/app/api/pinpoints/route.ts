@@ -16,13 +16,21 @@ export async function GET() {
         id: true,
         Title: true,
         Description: true,
-        ShortDesc: true,
-        CompName: true,
-        StudentName: true,
+        HoverText: true,
+        Address: true,
         latitude: true,
         longitude: true,
         courseId: true,
         labelId: true,
+        media: {
+          select: {
+            id: true,
+            fileName: true,
+            mimeType: true,
+            isHoverImage: true,
+          },
+          orderBy: { id: "asc" },
+        },
         course: {
           select: { FilterName: true, FilterColor: true },
         },
@@ -49,13 +57,25 @@ export async function GET() {
       return [];
     }
 
+    const hoverImage = row.media.find(({ isHoverImage }) => isHoverImage);
+
     return [{
       id: row.id,
       title: row.Title,
       description: row.Description,
-      shortDescription: row.ShortDesc,
-      companyName: row.CompName,
-      studentName: row.StudentName,
+      hoverText: row.HoverText,
+      hoverImageUrl: hoverImage
+        ? `/api/pinpoint-media/${hoverImage.id}`
+        : null,
+      address: row.Address,
+      media: row.media
+        .filter(({ isHoverImage }) => !isHoverImage)
+        .map(({ id, fileName, mimeType }) => ({
+          id,
+          url: `/api/pinpoint-media/${id}`,
+          fileName,
+          mimeType,
+        })),
       latitude: row.latitude,
       longitude: row.longitude,
       courseId: row.courseId,

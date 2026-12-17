@@ -3,10 +3,11 @@
 
 import ReactMap, {
   Marker,
-  Popup,
   type MapRef,
 } from "react-map-gl/maplibre";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { setWorkerUrl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { MapPinpoint, PublicPinpointsResponse } from "@/lib/map-pinpoints";
@@ -32,12 +33,27 @@ function isMapPinpoint(value: unknown): value is MapPinpoint {
     typeof value.title === "string" &&
     "description" in value &&
     typeof value.description === "string" &&
-    "shortDescription" in value &&
-    typeof value.shortDescription === "string" &&
-    "companyName" in value &&
-    typeof value.companyName === "string" &&
-    "studentName" in value &&
-    typeof value.studentName === "string" &&
+    "hoverText" in value &&
+    (typeof value.hoverText === "string" || value.hoverText === null) &&
+    "hoverImageUrl" in value &&
+    (typeof value.hoverImageUrl === "string" || value.hoverImageUrl === null) &&
+    "address" in value &&
+    (typeof value.address === "string" || value.address === null) &&
+    "media" in value &&
+    Array.isArray(value.media) &&
+    value.media.every(
+      (media) =>
+        typeof media === "object" &&
+        media !== null &&
+        "id" in media &&
+        typeof media.id === "number" &&
+        "url" in media &&
+        typeof media.url === "string" &&
+        "fileName" in media &&
+        typeof media.fileName === "string" &&
+        "mimeType" in media &&
+        typeof media.mimeType === "string",
+    ) &&
     "latitude" in value &&
     typeof value.latitude === "number" &&
     Number.isFinite(value.latitude) &&
@@ -76,6 +92,11 @@ interface MapPinpointGroup {
   latitude: number;
   longitude: number;
   pinpoints: MapPinpoint[];
+}
+
+interface MapStorySlide {
+  pinpoint: MapPinpoint;
+  media: MapPinpoint["media"][number] | null;
 }
 
 function groupPinpoints(pinpoints: MapPinpoint[]): MapPinpointGroup[] {
@@ -129,6 +150,7 @@ export default function MapView({
     key: string;
     filterState: string;
   } | null>(null);
+  const [selectedStoryIndex, setSelectedStoryIndex] = useState(0);
   const [pinpointLoadError, setPinpointLoadError] = useState<string | null>(
     null,
   );
@@ -189,6 +211,45 @@ export default function MapView({
     selectedGroup?.filterState === filterState
       ? pinpointGroups.find((group) => group.key === selectedGroup.key) ?? null
       : null;
+  const storySlides = useMemo<MapStorySlide[]>(() => {
+    if (!activeSelectedGroup) return [];
+
+    const slides: MapStorySlide[] = [];
+    for (const pinpoint of activeSelectedGroup.pinpoints) {
+      if (pinpoint.media.length === 0) {
+        slides.push({ pinpoint, media: null });
+      } else {
+        pinpoint.media.forEach((media) => slides.push({ pinpoint, media }));
+      }
+    }
+    return slides;
+  }, [activeSelectedGroup]);
+  const activeStoryIndex =
+    storySlides.length === 0
+      ? 0
+      : Math.min(selectedStoryIndex, storySlides.length - 1);
+  const currentStory = storySlides[activeStoryIndex] ?? null;
+
+  useEffect(() => {
+    if (!activeSelectedGroup) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedGroup(null);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setSelectedStoryIndex(
+          Math.min(activeStoryIndex + 1, storySlides.length - 1),
+        );
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setSelectedStoryIndex(Math.max(activeStoryIndex - 1, 0));
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeSelectedGroup, activeStoryIndex, storySlides.length]);
 
   useEffect(() => {
     if (resetKey === 0 || !mapRef.current) {
@@ -259,12 +320,31 @@ export default function MapView({
                   }
                   onClick={(event) => {
                     event.stopPropagation();
+                    setSelectedStoryIndex(0);
                     setSelectedGroup({ key: group.key, filterState });
                   }}
                 />
-                <span className="Map_PinpointTooltip" aria-hidden="true">
-                  {group.pinpoints.map(({ title }) => title).join(" · ")}
-                </span>
+                <div className="Map_PinpointTooltip" role="tooltip">
+                  {group.pinpoints.map((pinpoint) => (
+                    <div
+                      className="Map_PinpointTooltipItem"
+                      key={pinpoint.id}
+                      style={{ backgroundColor: pinpoint.courseColor }}
+                    >
+                      <strong>{pinpoint.title}</strong>
+                      {pinpoint.hoverText && <p>{pinpoint.hoverText}</p>}
+                      {pinpoint.hoverImageUrl && (
+                        <Image
+                          src={pinpoint.hoverImageUrl}
+                          alt={`Hoverafbeelding voor ${pinpoint.title}`}
+                          width={560}
+                          height={280}
+                          unoptimized
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
                 {group.pinpoints.length > 1 && (
                   <span className="Map_PinpointCount" aria-hidden="true">
                     {group.pinpoints.length}
@@ -275,61 +355,135 @@ export default function MapView({
           );
         })}
 
-        {activeSelectedGroup && (
-          <Popup
-            longitude={activeSelectedGroup.longitude}
-            latitude={activeSelectedGroup.latitude}
-            anchor="bottom"
-            offset={18}
-            closeOnClick={false}
-            className="Map_PinpointPopupShell"
-            style={
-              {
-                "--pinpoint-popup-color":
-                  activeSelectedGroup.pinpoints[0].courseColor,
-              } as CSSProperties
-            }
-            onClose={() => setSelectedGroup(null)}
+      </ReactMap>
+      {activeSelectedGroup && currentStory && (
+        <div
+          className="Map_StoryOverlay"
+          onClick={() => setSelectedGroup(null)}
+        >
+          <section
+            className="Map_Story"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="map-story-title"
+            onClick={(event) => event.stopPropagation()}
           >
-            <div className="Map_PinpointPopupList">
-              {activeSelectedGroup.pinpoints.map((pinpoint) => (
-                <article
-                  key={pinpoint.id}
-                  className="Map_PinpointPopupItem"
-                  style={{ backgroundColor: pinpoint.courseColor }}
-                >
-                  <h2>{pinpoint.title}</h2>
-                  <dl>
-                    <dt>Omschrijving</dt>
-                    <dd>{pinpoint.description}</dd>
-                    <dt>Korte omschrijving</dt>
-                    <dd>{pinpoint.shortDescription}</dd>
-                    <dt>Bedrijf / component</dt>
-                    <dd>{pinpoint.companyName}</dd>
-                    <dt>Student</dt>
-                    <dd>{pinpoint.studentName}</dd>
-                    <dt>Opleiding</dt>
-                    <dd>{pinpoint.courseName}</dd>
-                    <dt>Label</dt>
-                    <dd>
-                      <span
-                        className="Map_PinpointLabelPill"
-                        style={{ backgroundColor: pinpoint.labelColor }}
-                      >
-                        {pinpoint.labelName}
-                      </span>
-                    </dd>
-                    <dt>Coördinaten</dt>
-                    <dd>
-                      {pinpoint.latitude}, {pinpoint.longitude}
-                    </dd>
-                  </dl>
-                </article>
+            <div className="Map_StoryProgress" aria-hidden="true">
+              {storySlides.map((slide, index) => (
+                <span
+                  className={
+                    index <= activeStoryIndex
+                      ? "Map_StoryProgressSegment is-active"
+                      : "Map_StoryProgressSegment"
+                  }
+                  key={`${slide.pinpoint.id}-${slide.media?.id ?? "text"}`}
+                />
               ))}
             </div>
-          </Popup>
-        )}
-      </ReactMap>
+            <header className="Map_StoryHeader">
+              <div>
+                <h2 id="map-story-title">{currentStory.pinpoint.title}</h2>
+                <span>{currentStory.pinpoint.courseName}</span>
+              </div>
+              <button
+                type="button"
+                className="Map_StoryClose"
+                aria-label="Story sluiten"
+                onClick={() => setSelectedGroup(null)}
+              >
+                <X size={22} />
+              </button>
+            </header>
+
+            <div className="Map_StoryStage">
+              {currentStory.media ? (
+                currentStory.media.mimeType.startsWith("video/") ? (
+                  <video
+                    key={currentStory.media.id}
+                    className="Map_StoryMedia"
+                    src={currentStory.media.url}
+                    controls
+                    autoPlay
+                    muted
+                    playsInline
+                  >
+                    Je browser ondersteunt deze video niet.
+                  </video>
+                ) : (
+                  <Image
+                    key={currentStory.media.id}
+                    className="Map_StoryMedia"
+                    src={currentStory.media.url}
+                    alt={`${currentStory.pinpoint.title}: ${currentStory.media.fileName}`}
+                    width={720}
+                    height={1280}
+                    unoptimized
+                  />
+                )
+              ) : (
+                <div className="Map_StoryTextOnly">
+                  <p>{currentStory.pinpoint.description}</p>
+                </div>
+              )}
+
+              {activeStoryIndex > 0 && (
+                <button
+                  type="button"
+                  className="Map_StoryNavigation Map_StoryPrevious"
+                  aria-label="Vorige story"
+                  onClick={() =>
+                    setSelectedStoryIndex(Math.max(activeStoryIndex - 1, 0))
+                  }
+                >
+                  <ChevronLeft size={24} />
+                </button>
+              )}
+              {activeStoryIndex < storySlides.length - 1 && (
+                <button
+                  type="button"
+                  className="Map_StoryNavigation Map_StoryNext"
+                  aria-label="Volgende story"
+                  onClick={() =>
+                    setSelectedStoryIndex(
+                      Math.min(activeStoryIndex + 1, storySlides.length - 1),
+                    )
+                  }
+                >
+                  <ChevronRight size={24} />
+                </button>
+              )}
+
+              <div className="Map_StoryDetails">
+                {currentStory.media && (
+                  <p className="Map_StoryDescription">
+                    {currentStory.pinpoint.description}
+                  </p>
+                )}
+                <div className="Map_StoryMeta">
+                  <span
+                    className="Map_PinpointLabelPill"
+                    style={{
+                      backgroundColor: currentStory.pinpoint.labelColor,
+                    }}
+                  >
+                    {currentStory.pinpoint.labelName}
+                  </span>
+                  {currentStory.pinpoint.address && (
+                    <span>{currentStory.pinpoint.address}</span>
+                  )}
+                  <span className="Map_StoryCoordinates">
+                    {currentStory.pinpoint.latitude},{" "}
+                    {currentStory.pinpoint.longitude}
+                  </span>
+                </div>
+                <span className="Map_StoryCounter">
+                  {activeStoryIndex + 1} / {storySlides.length}
+                </span>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
       {pinpointLoadError && (
         <p className="Map_PinpointError" role="alert">
           {pinpointLoadError}

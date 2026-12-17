@@ -21,12 +21,25 @@ interface EditableRow extends Record<string, ReactNode> {
 export interface CrudFormField {
   key: string;
   label: string;
-  type?: "text" | "email" | "password" | "color" | "number" | "select";
+  type?:
+    | "text"
+    | "textarea"
+    | "email"
+    | "password"
+    | "color"
+    | "number"
+    | "select"
+    | "file";
   required?: boolean;
   displayKey?: string;
+  description?: string;
   min?: number;
   max?: number;
   step?: number | "any";
+  accept?: string;
+  multiple?: boolean;
+  maxFileSize?: number;
+  maxFiles?: number;
   options?: { label: string; value: string | number }[];
 }
 
@@ -44,7 +57,7 @@ interface CrudEditModalProps {
   error?: string | null;
   saving?: boolean;
   onClose: () => void;
-  onSave: (item: EditableRow) => void;
+  onSave: (item: EditableRow, uploads?: Record<string, File[]>) => void;
 }
 
 export function CrudEditModal({
@@ -58,6 +71,7 @@ export function CrudEditModal({
   onClose,
   onSave,
 }: CrudEditModalProps) {
+  const [formError, setFormError] = useState<string | null>(null);
   const [coordinateValues, setCoordinateValues] = useState<
     Record<string, string>
   >(() => {
@@ -111,6 +125,9 @@ export function CrudEditModal({
     min,
     max,
     step,
+    accept,
+    multiple,
+    description,
     options,
   }: CrudFormField): ReactNode => {
     const currentValue = item[key];
@@ -151,6 +168,21 @@ export function CrudEditModal({
               </option>
             ))}
           </select>
+        ) : type === "file" ? (
+          <input
+            name={key}
+            type="file"
+            accept={accept}
+            multiple={multiple}
+            required={isRequired}
+          />
+        ) : type === "textarea" ? (
+          <textarea
+            name={key}
+            defaultValue={currentValue == null ? "" : String(currentValue)}
+            required={isRequired}
+            rows={4}
+          />
         ) : (
           <input
             name={key}
@@ -184,6 +216,7 @@ export function CrudEditModal({
             required={isRequired}
           />
         )}
+        {description && <span className="crud-form-help">{description}</span>}
       </label>
     );
   };
@@ -199,13 +232,45 @@ export function CrudEditModal({
 
     const formData = new FormData(event.currentTarget);
     const updatedItem = { ...item };
+    const uploads: Record<string, File[]> = {};
 
-    editableFields.forEach(({ key, type, displayKey, options }) => {
+    for (const {
+      key,
+      type,
+      displayKey,
+      options,
+      maxFileSize,
+      maxFiles,
+    } of editableFields) {
+      if (type === "file") {
+        const files = formData
+          .getAll(key)
+          .filter(
+            (entry): entry is File =>
+              entry instanceof File && entry.size > 0,
+          );
+        if (maxFiles !== undefined && files.length > maxFiles) {
+          setFormError(`Je kunt maximaal ${maxFiles} bestanden toevoegen.`);
+          return;
+        }
+        if (
+          maxFileSize !== undefined &&
+          files.some((file) => file.size > maxFileSize)
+        ) {
+          setFormError(
+            `Elk bestand mag maximaal ${Math.floor(maxFileSize / (1024 * 1024))} MB zijn.`,
+          );
+          return;
+        }
+        uploads[key] = files;
+        continue;
+      }
+
       const nextValue = String(formData.get(key) ?? "");
       const isPasswordField = type === "password" || /password|wachtwoord/i.test(key);
 
       if (isPasswordField && nextValue === "") {
-        return;
+        continue;
       }
 
       updatedItem[key] = type === "number" ? Number(nextValue) : nextValue;
@@ -214,9 +279,10 @@ export function CrudEditModal({
           (option) => String(option.value) === nextValue,
         )?.label;
       }
-    });
+    }
 
-    onSave(updatedItem);
+    setFormError(null);
+    onSave(updatedItem, uploads);
   };
 
   return (
@@ -254,9 +320,9 @@ export function CrudEditModal({
           className={`archive-confirmation-content add-user-form${locationPicker ? " pinpoint-edit-form" : ""}`}
           onSubmit={handleSubmit}
         >
-          {error && (
+          {(error || formError) && (
             <p className="crud-error" role="alert">
-              {error}
+              {formError ?? error}
             </p>
           )}
           {editableFields.map((field) => {
