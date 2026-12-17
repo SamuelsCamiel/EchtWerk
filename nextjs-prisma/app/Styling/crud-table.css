@@ -361,6 +361,12 @@
   text-align: left;
 }
 
+.pinpoint-edit-form {
+  max-height: calc(100dvh - 140px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .add-user-form label {
   display: flex;
   flex-direction: column;

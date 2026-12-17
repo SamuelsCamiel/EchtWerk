@@ -6,6 +6,16 @@ import {
   requireAdmin,
 } from "@/lib/api-auth";
 
+const isCoordinate = (
+  value: unknown,
+  min: number,
+  max: number,
+): value is number =>
+  typeof value === "number" &&
+  Number.isFinite(value) &&
+  value >= min &&
+  value <= max;
+
 export async function GET() {
   const auth = await requireAdmin();
   if (!auth.ok) return auth.response;
@@ -19,6 +29,8 @@ export async function GET() {
       ShortDesc: true,
       CompName: true,
       StudentName: true,
+      latitude: true,
+      longitude: true,
       courseId: true,
       labelId: true,
     },
@@ -39,6 +51,19 @@ export async function POST(request: Request) {
   const shortDescription = body?.ShortDesc;
   const componentName = body?.CompName;
   const studentName = body?.StudentName;
+
+  if (
+    !isCoordinate(body?.latitude, -90, 90) ||
+    !isCoordinate(body?.longitude, -180, 180)
+  ) {
+    return json(
+      {
+        error:
+          "Vul een geldige breedtegraad (-90 tot 90) en lengtegraad (-180 tot 180) in.",
+      },
+      400,
+    );
+  }
 
   if (
     !body ||
@@ -62,6 +87,8 @@ export async function POST(request: Request) {
       ShortDesc: shortDescription.trim(),
       CompName: componentName.trim(),
       StudentName: studentName.trim(),
+      latitude: body.latitude,
+      longitude: body.longitude,
       course: { connect: { id: courseId } },
       label: { connect: { id: labelId } },
     },
@@ -86,6 +113,8 @@ export async function PUT(request: Request) {
     ShortDesc?: string;
     CompName?: string;
     StudentName?: string;
+    latitude?: number;
+    longitude?: number;
     courseId?: number;
     labelId?: number;
     archivedAt?: Date | null;
@@ -116,6 +145,22 @@ export async function PUT(request: Request) {
       }
       data[field] = relatedId;
     }
+  }
+  if (body.latitude !== undefined || body.longitude !== undefined) {
+    if (
+      !isCoordinate(body.latitude, -90, 90) ||
+      !isCoordinate(body.longitude, -180, 180)
+    ) {
+      return json(
+        {
+          error:
+            "Vul een geldige breedtegraad (-90 tot 90) en lengtegraad (-180 tot 180) in.",
+        },
+        400,
+      );
+    }
+    data.latitude = body.latitude;
+    data.longitude = body.longitude;
   }
   if (body.archivedAt !== undefined) {
     if (body.archivedAt === null) {

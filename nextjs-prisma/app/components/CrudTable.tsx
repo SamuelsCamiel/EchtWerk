@@ -10,7 +10,11 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { CrudConfirmationModal } from "./CrudConfirmationModal";
-import { CrudEditModal, type CrudFormField } from "./CrudEditModal";
+import {
+  CrudEditModal,
+  type CrudFormField,
+  type LocationPickerFields,
+} from "./CrudEditModal";
 import { isHexColor } from "./CrudColorInput";
 import "../Styling/crud-table.css";
 
@@ -27,6 +31,7 @@ interface CrudTableProps {
   apiEndpoint?: string;
   apiFieldMap?: Record<string, string>;
   formFields?: CrudFormField[];
+  locationPicker?: LocationPickerFields;
 
   // Bepaalt welke actieknoppen worden getoond
   actionMode?: CrudActionMode;
@@ -55,6 +60,7 @@ export default function CrudTable({
   apiEndpoint,
   apiFieldMap = {},
   formFields,
+  locationPicker,
   actionMode = "default",
   onUpdate,
   onArchive,
@@ -388,6 +394,7 @@ export default function CrudTable({
           item={editItem}
           columns={columns}
           fields={editableFields}
+          locationPicker={locationPicker}
           error={error}
           saving={saving}
           onClose={() => setEditItem(null)}
@@ -401,6 +408,7 @@ export default function CrudTable({
           item={{}}
           columns={columns}
           fields={editableFields}
+          locationPicker={locationPicker}
           error={error}
           saving={saving}
           onClose={() => setCreating(false)}

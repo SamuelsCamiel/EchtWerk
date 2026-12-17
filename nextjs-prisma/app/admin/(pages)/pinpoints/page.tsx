@@ -40,6 +40,8 @@ async function PinPointsTable() {
       ShortDesc: true,
       CompName: true,
       StudentName: true,
+      latitude: true,
+      longitude: true,
       courseId: true,
       labelId: true,
       course: { select: { FilterName: true } },
@@ -63,6 +65,8 @@ async function PinPointsTable() {
       ShortDesc,
       CompName,
       StudentName,
+      latitude,
+      longitude,
       courseId,
       labelId,
       course,
@@ -74,6 +78,8 @@ async function PinPointsTable() {
       shortDesc: ShortDesc,
       compName: CompName,
       student: StudentName,
+      latitude,
+      longitude,
       courseId,
       labelId,
       course: course.FilterName,
@@ -87,12 +93,18 @@ async function PinPointsTable() {
       columns={columns}
       data={data}
       apiEndpoint="/api/auth/pinpoints"
+      locationPicker={{
+        latitudeKey: "latitude",
+        longitudeKey: "longitude",
+      }}
       apiFieldMap={{
         title: "Title",
         description: "Description",
         shortDesc: "ShortDesc",
         compName: "CompName",
         student: "StudentName",
+        latitude: "latitude",
+        longitude: "longitude",
         courseId: "courseId",
         labelId: "labelId",
       }}
@@ -102,6 +114,24 @@ async function PinPointsTable() {
         { key: "shortDesc", label: "Korte omschrijving", required: true },
         { key: "compName", label: "Componentnaam", required: true },
         { key: "student", label: "Student", required: true },
+        {
+          key: "latitude",
+          label: "Breedtegraad (latitude)",
+          type: "number",
+          required: true,
+          min: -90,
+          max: 90,
+          step: "any",
+        },
+        {
+          key: "longitude",
+          label: "Lengtegraad (longitude)",
+          type: "number",
+          required: true,
+          min: -180,
+          max: 180,
+          step: "any",
+        },
         {
           key: "courseId",
           label: "Opleiding",
