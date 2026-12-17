@@ -136,6 +136,91 @@
   border-bottom: none;
 }
 
+.admin-content:has(.pinpoints-crud-container) {
+  padding: 16px 8px 16px 0;
+}
+
+.pinpoints-crud-container {
+  padding: 10px 8px 10px 6px;
+}
+
+.pinpoints-crud-container .crud-table {
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.pinpoints-crud-container .crud-table th,
+.pinpoints-crud-container .crud-table td {
+  padding: 8px 6px;
+  vertical-align: top;
+}
+
+.pinpoints-crud-container .crud-table th {
+  font-size: 13px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pinpoints-crud-container .crud-table td {
+  font-size: 13px;
+}
+
+.pinpoints-crud-container .crud-table td.crud-actions {
+  vertical-align: middle;
+}
+
+.pinpoints-crud-container .crud-table th:nth-child(1),
+.pinpoints-crud-container .crud-table td:nth-child(1) {
+  width: 8%;
+}
+
+.pinpoints-crud-container .crud-table th:nth-child(2),
+.pinpoints-crud-container .crud-table td:nth-child(2) {
+  width: 12%;
+}
+
+.pinpoints-crud-container .crud-table th:nth-child(3),
+.pinpoints-crud-container .crud-table td:nth-child(3) {
+  width: 9%;
+}
+
+.pinpoints-crud-container .crud-table th:nth-child(4),
+.pinpoints-crud-container .crud-table td:nth-child(4) {
+  width: 14%;
+}
+
+.pinpoints-crud-container .crud-table th:nth-child(5),
+.pinpoints-crud-container .crud-table td:nth-child(5) {
+  width: 13%;
+}
+
+.pinpoints-crud-container .crud-table th:nth-child(6),
+.pinpoints-crud-container .crud-table td:nth-child(6) {
+  width: 8%;
+}
+
+.pinpoints-crud-container .crud-table th:nth-child(7),
+.pinpoints-crud-container .crud-table td:nth-child(7) {
+  width: 7%;
+}
+
+.pinpoints-crud-container .crud-table th:nth-child(8),
+.pinpoints-crud-container .crud-table td:nth-child(8) {
+  width: 10%;
+}
+
+.pinpoints-crud-container .crud-table th:nth-child(9),
+.pinpoints-crud-container .crud-table td:nth-child(9),
+.pinpoints-crud-container .crud-table th:nth-child(10),
+.pinpoints-crud-container .crud-table td:nth-child(10) {
+  width: 5%;
+}
+
+.pinpoints-crud-container .crud-table th:nth-child(11),
+.pinpoints-crud-container .crud-table td:nth-child(11) {
+  width: 9%;
+}
+
 /* ========================================
    ACTION BUTTONS
 ======================================== */

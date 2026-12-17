@@ -107,6 +107,7 @@ async function PinPointsTable() {
       columns={columns}
       data={data}
       apiEndpoint="/api/auth/pinpoints"
+      containerClassName="pinpoints-crud-container"
       locationPicker={{
         latitudeKey: "latitude",
         longitudeKey: "longitude",
@@ -209,7 +210,10 @@ async function PinPointsTable() {
 
 function PinPointsFallback() {
   return (
-    <div className="crud-container" aria-busy="true">
+    <div
+      className="crud-container pinpoints-crud-container"
+      aria-busy="true"
+    >
       <div className="crud-header">
         <h1 className="crud-title">Pinpoints</h1>
       </div>

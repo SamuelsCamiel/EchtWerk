@@ -30,6 +30,7 @@ interface CrudTableProps {
   data?: CrudTableRow[];
   apiEndpoint?: string;
   apiFieldMap?: Record<string, string>;
+  containerClassName?: string;
   formFields?: CrudFormField[];
   locationPicker?: LocationPickerFields;
 
@@ -60,6 +61,7 @@ export default function CrudTable({
   data = [],
   apiEndpoint,
   apiFieldMap = {},
+  containerClassName,
   formFields,
   locationPicker,
   actionMode = "default",
@@ -147,7 +149,10 @@ export default function CrudTable({
 
   const toApiPayload = (item: CrudTableRow) =>
     Object.fromEntries(
-      editableFields.flatMap(({ key }) => {
+      editableFields.flatMap(({ key, type }) => {
+        if (type === "file") {
+          return [];
+        }
         const value = item[key];
         if (
           value === undefined ||
@@ -302,7 +307,9 @@ export default function CrudTable({
   };
 
   return (
-    <div className="crud-container">
+    <div
+      className={`crud-container${containerClassName ? ` ${containerClassName}` : ""}`}
+    >
 
       {/* HEADER */}
       <div className="crud-header">
