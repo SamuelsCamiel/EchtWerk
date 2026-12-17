@@ -1,5 +1,5 @@
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { authOptions, isAccountActive } from "@/lib/auth";
 
 export function json(data: unknown, status = 200) {
   return Response.json(data, { status });
@@ -25,6 +25,13 @@ export async function requireAdmin() {
     return {
       ok: false as const,
       response: json({ error: "Geen toegang" }, 403),
+    };
+  }
+
+  if (!(await isAccountActive(session.user.id))) {
+    return {
+      ok: false as const,
+      response: json({ error: "Niet ingelogd" }, 401),
     };
   }
 
