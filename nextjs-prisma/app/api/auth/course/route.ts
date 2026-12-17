@@ -27,7 +27,6 @@ export async function POST(request: Request) {
     data: {
       FilterName: body.FilterName.trim(),
       FilterColor: body.FilterColor,
-      accountId: Number(auth.session.user.id),
     },
     select: { id: true },
   });

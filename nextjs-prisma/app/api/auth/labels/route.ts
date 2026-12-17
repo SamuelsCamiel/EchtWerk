@@ -15,7 +15,6 @@ export async function POST(request: Request) {
   LabelColor,
   LabelName,
   archivedAt,
-  accountId,
   createdAt,
   updatedAt,
   } = body;
@@ -25,7 +24,6 @@ export async function POST(request: Request) {
     LabelColor,
     LabelName,
   archivedAt,
-  accountId,
   createdAt,
   updatedAt,
     }

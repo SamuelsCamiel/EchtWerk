@@ -26,7 +26,6 @@ export async function POST(request: Request) {
     data: {
       LabelName: body.LabelName.trim(),
       LabelColor: body.LabelColor,
-      accountId: Number(auth.session.user.id),
     },
     select: { id: true },
   });
