@@ -6,7 +6,7 @@ import ReactMap, {
   Popup,
   type MapRef,
 } from "react-map-gl/maplibre";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { setWorkerUrl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { MapPinpoint, PublicPinpointsResponse } from "@/lib/map-pinpoints";
@@ -71,6 +71,36 @@ function isPinpointsResponse(
   );
 }
 
+interface MapPinpointGroup {
+  key: string;
+  latitude: number;
+  longitude: number;
+  pinpoints: MapPinpoint[];
+}
+
+function groupPinpoints(pinpoints: MapPinpoint[]): MapPinpointGroup[] {
+  const groups = new Map<string, MapPinpointGroup>();
+
+  pinpoints.forEach((pinpoint) => {
+    const key = `${pinpoint.latitude.toFixed(6)},${pinpoint.longitude.toFixed(6)}`;
+    const existingGroup = groups.get(key);
+
+    if (existingGroup) {
+      existingGroup.pinpoints.push(pinpoint);
+      return;
+    }
+
+    groups.set(key, {
+      key,
+      latitude: pinpoint.latitude,
+      longitude: pinpoint.longitude,
+      pinpoints: [pinpoint],
+    });
+  });
+
+  return Array.from(groups.values());
+}
+
 const initialViewState = {
   longitude: 4.488208488130745,
   latitude: 51.88916870965964,
@@ -95,9 +125,10 @@ export default function MapView({
   const mapRef = useRef<MapRef>(null);
   const isAtStartRef = useRef(true);
   const [pinpoints, setPinpoints] = useState<MapPinpoint[]>([]);
-  const [selectedPinpointId, setSelectedPinpointId] = useState<number | null>(
-    null,
-  );
+  const [selectedGroup, setSelectedGroup] = useState<{
+    key: string;
+    filterState: string;
+  } | null>(null);
   const [pinpointLoadError, setPinpointLoadError] = useState<string | null>(
     null,
   );
@@ -138,16 +169,26 @@ export default function MapView({
     };
   }, []);
 
-  const visiblePinpoints = pinpoints.filter(
-    (pinpoint) =>
-      (selectedCourseIds.length === 0 ||
-        selectedCourseIds.includes(pinpoint.courseId)) &&
-      (selectedLabelIds.length === 0 ||
-        selectedLabelIds.includes(pinpoint.labelId)),
+  const visiblePinpoints = useMemo(
+    () =>
+      pinpoints.filter(
+        (pinpoint) =>
+          (selectedCourseIds.length === 0 ||
+            selectedCourseIds.includes(pinpoint.courseId)) &&
+          (selectedLabelIds.length === 0 ||
+            selectedLabelIds.includes(pinpoint.labelId)),
+      ),
+    [pinpoints, selectedCourseIds, selectedLabelIds],
   );
-  const selectedPinpoint =
-    visiblePinpoints.find((pinpoint) => pinpoint.id === selectedPinpointId) ??
-    null;
+  const pinpointGroups = useMemo(
+    () => groupPinpoints(visiblePinpoints),
+    [visiblePinpoints],
+  );
+  const filterState = JSON.stringify([selectedCourseIds, selectedLabelIds]);
+  const activeSelectedGroup =
+    selectedGroup?.filterState === filterState
+      ? pinpointGroups.find((group) => group.key === selectedGroup.key) ?? null
+      : null;
 
   useEffect(() => {
     if (resetKey === 0 || !mapRef.current) {
@@ -177,7 +218,7 @@ export default function MapView({
         mapStyle="./map1.json"
         maxTileCacheSize={9000000}
         refreshExpiredTiles={false}
-        onClick={() => setSelectedPinpointId(null)}
+        onClick={() => setSelectedGroup(null)}
         onMove={(event) => {
           onZoomChange(event.viewState.zoom);
 
@@ -196,42 +237,95 @@ export default function MapView({
           }
         }}
       >
-        {visiblePinpoints.map((pinpoint) => (
-          <Marker
-            key={pinpoint.id}
-            longitude={pinpoint.longitude}
-            latitude={pinpoint.latitude}
-            anchor="center"
-          >
-            <button
-              type="button"
-              className="Map_PinpointMarker"
-              style={{ backgroundColor: pinpoint.courseColor }}
-              aria-label={`${pinpoint.title}, ${pinpoint.courseName}`}
-              title={`${pinpoint.title} - ${pinpoint.courseName}`}
-              onClick={(event) => {
-                event.stopPropagation();
-                setSelectedPinpointId(pinpoint.id);
-              }}
-            />
-          </Marker>
-        ))}
+        {pinpointGroups.map((group) => {
+          const firstPinpoint = group.pinpoints[0];
 
-        {selectedPinpoint && (
+          return (
+            <Marker
+              key={group.key}
+              longitude={group.longitude}
+              latitude={group.latitude}
+              anchor="center"
+            >
+              <div className="Map_PinpointMarkerWrapper">
+                <button
+                  type="button"
+                  className="Map_PinpointMarker"
+                  style={{ backgroundColor: firstPinpoint.courseColor }}
+                  aria-label={
+                    group.pinpoints.length > 1
+                      ? `${group.pinpoints.length} pinpoints op deze plek: ${group.pinpoints.map(({ title }) => title).join(", ")}`
+                      : `${firstPinpoint.title}, ${firstPinpoint.courseName}`
+                  }
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setSelectedGroup({ key: group.key, filterState });
+                  }}
+                />
+                <span className="Map_PinpointTooltip" aria-hidden="true">
+                  {group.pinpoints.map(({ title }) => title).join(" · ")}
+                </span>
+                {group.pinpoints.length > 1 && (
+                  <span className="Map_PinpointCount" aria-hidden="true">
+                    {group.pinpoints.length}
+                  </span>
+                )}
+              </div>
+            </Marker>
+          );
+        })}
+
+        {activeSelectedGroup && (
           <Popup
-            longitude={selectedPinpoint.longitude}
-            latitude={selectedPinpoint.latitude}
+            longitude={activeSelectedGroup.longitude}
+            latitude={activeSelectedGroup.latitude}
             anchor="bottom"
             offset={18}
             closeOnClick={false}
-            onClose={() => setSelectedPinpointId(null)}
+            className="Map_PinpointPopupShell"
+            style={
+              {
+                "--pinpoint-popup-color":
+                  activeSelectedGroup.pinpoints[0].courseColor,
+              } as CSSProperties
+            }
+            onClose={() => setSelectedGroup(null)}
           >
-            <div className="Map_PinpointPopup">
-              <h2>{selectedPinpoint.title}</h2>
-              <p>{selectedPinpoint.description}</p>
-              <p>
-                {selectedPinpoint.courseName} · {selectedPinpoint.labelName}
-              </p>
+            <div className="Map_PinpointPopupList">
+              {activeSelectedGroup.pinpoints.map((pinpoint) => (
+                <article
+                  key={pinpoint.id}
+                  className="Map_PinpointPopupItem"
+                  style={{ backgroundColor: pinpoint.courseColor }}
+                >
+                  <h2>{pinpoint.title}</h2>
+                  <dl>
+                    <dt>Omschrijving</dt>
+                    <dd>{pinpoint.description}</dd>
+                    <dt>Korte omschrijving</dt>
+                    <dd>{pinpoint.shortDescription}</dd>
+                    <dt>Bedrijf / component</dt>
+                    <dd>{pinpoint.companyName}</dd>
+                    <dt>Student</dt>
+                    <dd>{pinpoint.studentName}</dd>
+                    <dt>Opleiding</dt>
+                    <dd>{pinpoint.courseName}</dd>
+                    <dt>Label</dt>
+                    <dd>
+                      <span
+                        className="Map_PinpointLabelPill"
+                        style={{ backgroundColor: pinpoint.labelColor }}
+                      >
+                        {pinpoint.labelName}
+                      </span>
+                    </dd>
+                    <dt>Coördinaten</dt>
+                    <dd>
+                      {pinpoint.latitude}, {pinpoint.longitude}
+                    </dd>
+                  </dl>
+                </article>
+              ))}
             </div>
           </Popup>
         )}

@@ -1,43 +1,180 @@
 .Map_PinpointMarker {
-  width: 20px;
-  height: 20px;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border: 3px solid var(--white);
-  border-radius: 50%;
+  border: 2px solid var(--white);
+  border-radius: 50% 50% 50% 0;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
   cursor: pointer;
-  transition: transform 0.15s ease;
+  transform: rotate(-45deg);
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.Map_PinpointMarker:hover {
-  transform: scale(1.25);
+.Map_PinpointMarker::after {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--white);
+  content: "";
+}
+
+.Map_PinpointMarkerWrapper {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  transform: translateY(-5px);
+}
+
+.Map_PinpointCount {
+  position: absolute;
+  top: -4px;
+  right: -7px;
+  z-index: 1;
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0 4px;
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  background: #171717;
+  color: var(--white);
+  font-family: var(--font-bold);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.Map_PinpointMarkerWrapper:hover .Map_PinpointMarker {
+  filter: brightness(1.15);
+  transform: rotate(-45deg) scale(1.2);
+  transition-delay: 3s;
 }
 
 .Map_PinpointMarker:focus-visible {
+  filter: brightness(1.15);
   outline: 2px solid var(--white);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
-.Map_PinpointPopup {
-  max-width: 260px;
-  color: #171717;
+.Map_PinpointTooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 2;
+  max-width: 220px;
+  padding: 6px 9px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.9);
+  color: var(--white);
   font-family: var(--font-primary);
+  font-size: 12px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.15s ease,
+    visibility 0s linear 0.15s;
 }
 
-.Map_PinpointPopup h2 {
+.Map_PinpointMarkerWrapper:hover .Map_PinpointTooltip {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 3s, 3s;
+}
+
+.Map_PinpointMarker:focus-visible + .Map_PinpointTooltip {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.Map_PinpointPopupShell .maplibregl-popup-content {
+  overflow: hidden;
+  padding: 0;
+  border-radius: 8px;
+  background: var(--pinpoint-popup-color);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.Map_PinpointPopupShell.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--pinpoint-popup-color);
+}
+
+.Map_PinpointPopupShell .maplibregl-popup-close-button {
+  z-index: 1;
+  padding: 4px 8px;
+  color: var(--white);
+  font-size: 22px;
+}
+
+.Map_PinpointPopupList {
+  display: flex;
+  max-width: 320px;
+  max-height: 320px;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 10px;
+  background: var(--pinpoint-popup-color);
+}
+
+.Map_PinpointPopupItem {
+  padding: 10px;
+  border-radius: 6px;
+  color: var(--white);
+  font-family: var(--font-primary);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.Map_PinpointPopupItem h2 {
   margin: 0 24px 6px 0;
   font-size: 15px;
 }
 
-.Map_PinpointPopup p {
-  margin: 0 0 6px;
+.Map_PinpointPopupItem dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 10px;
+  margin: 0;
+}
+
+.Map_PinpointPopupItem dt,
+.Map_PinpointPopupItem dd {
+  margin: 0;
   font-size: 13px;
   line-height: 1.4;
 }
 
-.Map_PinpointPopup p:last-child {
-  margin-bottom: 0;
+.Map_PinpointPopupItem dt {
   font-weight: 700;
+}
+
+.Map_PinpointLabelPill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .Map_PinpointError {

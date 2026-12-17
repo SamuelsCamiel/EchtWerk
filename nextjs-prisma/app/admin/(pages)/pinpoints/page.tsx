@@ -110,10 +110,26 @@ async function PinPointsTable() {
       }}
       formFields={[
         { key: "title", label: "Pinpoint", required: true },
-        { key: "description", label: "Omschrijving", required: true },
-        { key: "shortDesc", label: "Korte omschrijving", required: true },
-        { key: "compName", label: "Componentnaam", required: true },
-        { key: "student", label: "Student", required: true },
+        {
+          key: "description",
+          label: "Omschrijving",
+          required: true,
+        },
+        {
+          key: "shortDesc",
+          label: "Korte omschrijving",
+          required: true,
+        },
+        {
+          key: "compName",
+          label: "Componentnaam",
+          required: true,
+        },
+        {
+          key: "student",
+          label: "Student",
+          required: true,
+        },
         {
           key: "latitude",
           label: "Breedtegraad (latitude)",
