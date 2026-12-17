@@ -19,7 +19,6 @@ export async function GET() {
       ShortDesc: true,
       CompName: true,
       StudentName: true,
-      accountId: true,
       courseId: true,
       labelId: true,
     },
@@ -33,7 +32,6 @@ export async function POST(request: Request) {
   if (!auth.ok) return auth.response;
 
   const body = await readBody(request);
-  const accountId = Number(auth.session.user.id);
   const courseId = Number(body?.courseId);
   const labelId = Number(body?.labelId);
   const title = body?.Title;
@@ -44,8 +42,6 @@ export async function POST(request: Request) {
 
   if (
     !body ||
-    !Number.isInteger(accountId) ||
-    accountId <= 0 ||
     !Number.isInteger(courseId) ||
     courseId <= 0 ||
     !Number.isInteger(labelId) ||
@@ -66,7 +62,6 @@ export async function POST(request: Request) {
       ShortDesc: shortDescription.trim(),
       CompName: componentName.trim(),
       StudentName: studentName.trim(),
-      account: { connect: { id: accountId } },
       course: { connect: { id: courseId } },
       label: { connect: { id: labelId } },
     },
