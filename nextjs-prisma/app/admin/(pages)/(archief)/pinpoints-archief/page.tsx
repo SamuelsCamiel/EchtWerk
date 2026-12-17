@@ -1,13 +1,17 @@
 import { connection } from "next/server";
+import { getServerSession } from "next-auth";
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
 import CrudTable from "@/app/components/CrudTable";
+import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { ADMINISTRATOR_PERMISSION_ID } from "@/lib/permissions";
 
 export const instant = false;
 
 export default async function Backend() {
   await connection();
 
+  const session = await getServerSession(authOptions);
   const columns = [
     { label: "Pinpoint", key: "title" },
     { label: "Omschrijving", key: "description" },
@@ -49,6 +53,9 @@ export default async function Backend() {
           data={data}
           apiEndpoint="/api/auth/pinpoints"
           actionMode="archive"
+          showDeleteButton={
+            session?.user.permissionsId === ADMINISTRATOR_PERMISSION_ID
+          }
           navigationLinks={[
             {
               label: "Pinpoints",

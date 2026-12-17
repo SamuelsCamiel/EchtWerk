@@ -1,8 +1,11 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { getServerSession } from "next-auth";
 import { BackendNavbar } from "@/app/components/Backend-Navbar";
 import CrudTable from "@/app/components/CrudTable";
+import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { ADMINISTRATOR_PERMISSION_ID } from "@/lib/permissions";
 
 export const instant = false;
 
@@ -29,6 +32,7 @@ export default function Backend() {
 async function ArchivedCourses() {
   await connection();
 
+  const session = await getServerSession(authOptions);
   const columns = [
     { label: "Naam", key: "name" },
     { label: "Kleur", key: "color" },
@@ -51,6 +55,9 @@ async function ArchivedCourses() {
       data={data}
       apiEndpoint="/api/auth/course"
       actionMode="archive"
+      showDeleteButton={
+        session?.user.permissionsId === ADMINISTRATOR_PERMISSION_ID
+      }
       navigationLinks={[
         {
           label: "Pinpoints",

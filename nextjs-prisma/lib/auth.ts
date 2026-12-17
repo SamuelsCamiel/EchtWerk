@@ -3,18 +3,18 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 
-export async function isAccountActive(accountId: string) {
+export async function getActiveAccountPermissionsId(accountId: string) {
   const id = Number(accountId);
   if (!Number.isSafeInteger(id) || id <= 0) {
-    return false;
+    return null;
   }
 
   const account = await prisma.account.findFirst({
     where: { id, archivedAt: null },
-    select: { id: true },
+    select: { permissionsId: true },
   });
 
-  return account !== null;
+  return account?.permissionsId ?? null;
 }
 
 export const authOptions: NextAuthOptions = {
@@ -84,6 +84,7 @@ export const authOptions: NextAuthOptions = {
           name: account.Username,
           email: account.Email,
           role: account.permissions?.PermissionsDesc,
+          permissionsId: account.permissionsId,
         };
       },
     }),
@@ -96,6 +97,11 @@ export const authOptions: NextAuthOptions = {
         token.role = user.role;
       }
 
+      if (typeof token.id === "string") {
+        token.permissionsId =
+          (await getActiveAccountPermissionsId(token.id)) ?? undefined;
+      }
+
       return token;
     },
 
@@ -103,6 +109,7 @@ export const authOptions: NextAuthOptions = {
       if (session.user) {
         session.user.id = token.id as string;
         session.user.role = token.role as string;
+        session.user.permissionsId = token.permissionsId ?? 0;
       }
 
       return session;

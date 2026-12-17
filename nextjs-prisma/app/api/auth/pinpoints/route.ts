@@ -4,6 +4,7 @@ import {
   json,
   readBody,
   requireAdmin,
+  requireAdministrator,
 } from "@/lib/api-auth";
 
 const isCoordinate = (
@@ -188,7 +189,7 @@ export async function PUT(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdministrator();
   if (!auth.ok) return auth.response;
 
   const body = await readBody(request);

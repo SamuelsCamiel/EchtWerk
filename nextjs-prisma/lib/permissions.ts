@@ -1,0 +1,2 @@
+export const ADMIN_PERMISSION_ID = 1;
+export const ADMINISTRATOR_PERMISSION_ID = 2;
