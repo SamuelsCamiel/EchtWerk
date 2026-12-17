@@ -1,7 +1,8 @@
 "use client";
 
 import { setWorkerUrl } from "maplibre-gl";
-import Map, { Marker } from "react-map-gl/maplibre";
+import Map, { Marker, type MapRef } from "react-map-gl/maplibre";
+import { useEffect, useRef } from "react";
 import type { PinpointLocationMapProps } from "./PinpointLocationPicker";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "../Styling/pinpoint-location-picker.css";
@@ -23,14 +24,25 @@ export default function PinpointLocationMap({
   longitude,
   onLocationSelect,
 }: PinpointLocationMapProps) {
+  const mapRef = useRef<MapRef>(null);
   const hasLocation =
     latitude !== undefined &&
     longitude !== undefined &&
     Number.isFinite(latitude) &&
     Number.isFinite(longitude);
 
+  useEffect(() => {
+    if (hasLocation) {
+      mapRef.current?.flyTo({
+        center: [longitude, latitude],
+        zoom: 14,
+      });
+    }
+  }, [hasLocation, latitude, longitude]);
+
   return (
     <Map
+      ref={mapRef}
       initialViewState={{
         longitude: hasLocation ? longitude : defaultLocation.longitude,
         latitude: hasLocation ? latitude : defaultLocation.latitude,
