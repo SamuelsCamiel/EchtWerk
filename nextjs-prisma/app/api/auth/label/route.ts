@@ -1,5 +1,11 @@
 import { prisma } from "@/lib/prisma";
-import { isNonEmptyString, json, readBody, requireAdmin } from "@/lib/api-auth";
+import {
+  isNonEmptyString,
+  json,
+  readBody,
+  requireAdmin,
+  requireAdministrator,
+} from "@/lib/api-auth";
 
 export async function GET() {
   const auth = await requireAdmin();
@@ -81,7 +87,7 @@ export async function PUT(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdministrator();
   if (!auth.ok) return auth.response;
 
   const body = await readBody(request);

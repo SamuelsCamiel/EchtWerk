@@ -45,6 +45,7 @@ interface CrudTableProps {
   onDelete?: (item: CrudTableRow) => void;
 
   showAddButtons?: boolean;
+  showDeleteButton?: boolean;
 
   // Optionele navigatielinks
   navigationLinks?: {
@@ -67,6 +68,7 @@ export default function CrudTable({
   onRestore,
   onDelete,
   showAddButtons = false,
+  showDeleteButton = true,
   navigationLinks = [],
 }: CrudTableProps) {
   const [archiveItem, setArchiveItem] = useState<CrudTableRow | null>(null);
@@ -333,14 +335,16 @@ export default function CrudTable({
                         <RotateCcw size={17} />
                       </button>
 
-                      <button
-                        className="crud-delete"
-                        onClick={() => setDeleteItem(item)}
-                        title="Verwijderen"
-                        aria-label="Verwijderen"
-                      >
-                        <Trash2 size={17} />
-                      </button>
+                      {showDeleteButton && (
+                        <button
+                          className="crud-delete"
+                          onClick={() => setDeleteItem(item)}
+                          title="Verwijderen"
+                          aria-label="Verwijderen"
+                        >
+                          <Trash2 size={17} />
+                        </button>
+                      )}
                     </>
                   )}
 

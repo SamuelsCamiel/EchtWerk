@@ -1,9 +1,16 @@
 import { hash } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { isNonEmptyString, json, readBody, requireAdmin } from "@/lib/api-auth";
+import {
+  isNonEmptyString,
+  json,
+  readBody,
+  requireAdmin,
+  requireAdministrator,
+} from "@/lib/api-auth";
+import { ADMIN_PERMISSION_ID } from "@/lib/permissions";
 
 export async function GET() {
-  const auth = await requireAdmin();
+  const auth = await requireAdministrator();
   if (!auth.ok) return auth.response;
 
   const accounts = await prisma.account.findMany({
@@ -19,7 +26,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdministrator();
   if (!auth.ok) return auth.response;
 
   const body = await readBody(request);
@@ -57,6 +64,12 @@ export async function PUT(request: Request) {
   const id = Number(body?.Id);
   if (!body || !Number.isInteger(id) || id <= 0) {
     return json({ error: "Een geldig account-ID is verplicht." }, 400);
+  }
+  if (
+    auth.permissionsId === ADMIN_PERMISSION_ID &&
+    Object.keys(body).some((key) => key !== "Id" && key !== "archivedAt")
+  ) {
+    return json({ error: "Geen toegang" }, 403);
   }
 
   const data: {
@@ -114,7 +127,7 @@ export async function PUT(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const auth = await requireAdmin();
+  const auth = await requireAdministrator();
   if (!auth.ok) return auth.response;
 
   const body = await readBody(request);
