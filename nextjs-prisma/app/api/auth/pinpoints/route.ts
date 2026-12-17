@@ -1,55 +1,73 @@
 import { prisma } from "@/lib/prisma";
 import {
-  toMapPinpoint,
-  type PublicPinpointsResponse,
-} from "@/lib/map-pinpoints";
-import { NextResponse } from "next/server";
+  isNonEmptyString,
+  json,
+  readBody,
+  requireAdmin,
+} from "@/lib/api-auth";
 
 export async function GET() {
-  const [rows, courses, labels] = await Promise.all([
-    prisma.pinPoints.findMany({
-      where: {
-        archivedAt: null,
-        latitude: { not: null },
-        longitude: { not: null },
-        course: { is: { archivedAt: null } },
-        label: { is: { archivedAt: null } },
-      },
-      select: {
-        id: true,
-        Title: true,
-        Description: true,
-        ShortDesc: true,
-        CompName: true,
-        StudentName: true,
-        latitude: true,
-        longitude: true,
-        courseId: true,
-        labelId: true,
-        course: {
-          select: { FilterName: true, FilterColor: true },
-        },
-        label: {
-          select: { LabelName: true, LabelColor: true },
-        },
-      },
-      orderBy: { id: "asc" },
-    }),
-    prisma.course.findMany({
-      where: { archivedAt: null },
-      select: { id: true, FilterName: true, FilterColor: true },
-      orderBy: { FilterName: "asc" },
-    }),
-    prisma.label.findMany({
-      where: { archivedAt: null },
-      select: { id: true, LabelName: true, LabelColor: true },
-      orderBy: { LabelName: "asc" },
-    }),
-  ]);
+  const auth = await requireAdmin();
+  if (!auth.ok) return auth.response;
 
-  const pinpoints = rows.flatMap((row) => {
-    const pinpoint = toMapPinpoint(row);
-    return pinpoint ? [pinpoint] : [];
+  const pinPoints = await prisma.pinPoints.findMany({
+    where: { archivedAt: null },
+    select: {
+      id: true,
+      Title: true,
+      Description: true,
+      ShortDesc: true,
+      CompName: true,
+      StudentName: true,
+      accountId: true,
+      courseId: true,
+      labelId: true,
+    },
+    orderBy: { id: "asc" },
+  });
+  return json(pinPoints);
+}
+
+export async function POST(request: Request) {
+  const auth = await requireAdmin();
+  if (!auth.ok) return auth.response;
+
+  const body = await readBody(request);
+  const accountId = Number(auth.session.user.id);
+  const courseId = Number(body?.courseId);
+  const labelId = Number(body?.labelId);
+  const title = body?.Title;
+  const description = body?.Description;
+  const shortDescription = body?.ShortDesc;
+  const componentName = body?.CompName;
+  const studentName = body?.StudentName;
+
+  if (
+    !body ||
+    !Number.isInteger(accountId) ||
+    accountId <= 0 ||
+    !Number.isInteger(courseId) ||
+    courseId <= 0 ||
+    !Number.isInteger(labelId) ||
+    labelId <= 0 ||
+    !isNonEmptyString(title) ||
+    !isNonEmptyString(description) ||
+    !isNonEmptyString(shortDescription) ||
+    !isNonEmptyString(componentName) ||
+    !isNonEmptyString(studentName)
+  ) {
+    return json({ error: "Vul alle pinpoint-velden geldig in." }, 400);
+  }
+
+  const pinpoint = await prisma.pinPoints.create({
+    data: {
+      Title: title.trim(),
+      Description: description.trim(),
+      ShortDesc: shortDescription.trim(),
+      CompName: componentName.trim(),
+      StudentName: studentName.trim(),
+    },
+    select: { id: true },
   });
   return json(pinpoint, 201);
 }
@@ -93,7 +111,10 @@ export async function PUT(request: Request) {
     if (body[field] !== undefined) {
       const relatedId = Number(body[field]);
       if (!Number.isInteger(relatedId) || relatedId <= 0) {
-        return json({ error: "Kies een geldige opleiding en een geldig label." }, 400);
+        return json(
+          { error: "Kies een geldige opleiding en een geldig label." },
+          400,
+        );
       }
       data[field] = relatedId;
     }
