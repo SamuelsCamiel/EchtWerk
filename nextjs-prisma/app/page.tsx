@@ -167,44 +167,9 @@ export default function HomePage() {
             resetKey={resetKey}
           />
 
-          {zoom < 15 && (
-            <div
-              className="Language_Switcher"
-              role="group"
-              aria-label={messages.languageSwitcher}
-            >
-              <button
-                type="button"
-                className="Language_Switcher_Button"
-                aria-pressed={selectedLanguage === "nl"}
-                onClick={() => setSelectedLanguage("nl")}
-              >
-                <Image
-                  src="/flag-nl.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={30}
-                  height={20}
-                />
-                <span>NL</span>
-              </button>
-              <button
-                type="button"
-                className="Language_Switcher_Button"
-                aria-pressed={selectedLanguage === "en"}
-                onClick={() => setSelectedLanguage("en")}
-              >
-                <Image
-                  src="/flag-uk.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={30}
-                  height={20}
-                />
-                <span>ENG</span>
-              </button>
-            </div>
-          )}
+        
+            
+          
         </div>
 
         {idleSecondsRemaining !== null && (
